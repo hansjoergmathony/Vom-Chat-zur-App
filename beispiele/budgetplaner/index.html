@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Budgetplaner – Vom Chat zur App</title>
+<link rel="canonical" href="https://www.vomchatzurapp.de/beispiele/budgetplaner/">
+<style>:root{color-scheme:light dark}
+body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem}
+h1{line-height:1.2}h2{margin-top:2rem;border-bottom:2px solid;font-size:1.2rem}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.14);padding:.8rem;border-radius:6px;font-size:.9rem}
+button,.btn{font:inherit;padding:.35rem .9rem;cursor:pointer}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid rgba(127,127,127,.4);padding:.4rem .5rem;text-align:left;vertical-align:top}
+.meta{font-size:.9rem;opacity:.85}.box{border:2px solid;border-radius:6px;padding:.6rem .9rem;margin:1rem 0}
+iframe{width:100%;height:32rem;border:1px solid rgba(127,127,127,.5);border-radius:6px}
+footer{margin-top:3rem;font-size:.85rem;border-top:1px solid;padding-top:1rem}</style></head><body>
+<p class="meta"><a href="../../index.html">Alle Prompts zum Buch</a> · <a href="../../beispiele/">Beispiel-Apps</a></p>
+<h1>Beispiel-App 4: Budgetplaner</h1>
+<p class="meta">Rechnen und Auswerten · Stufe: Mittel · Technik: React</p>
+<h2>Ziel</h2><p>Ich behalte Einnahmen, Ausgaben und Sparen im Blick.</p>
+<h2>Ausprobieren</h2><p class="meta">Die Demo folgt.</p>
+<h2>Prompt</h2>
+<pre id="prompt">Baue mir einen Budgetplaner als Artefakt. Ziel: Ich behalte Einnahmen, Ausgaben und Sparen im Blick. Inhalte: Drei Reiter: Übersicht, Ausgaben verwalten und Verlauf. Die Übersicht zeigt ein Tortendiagramm der Ausgaben nach Kategorie und einen Finanzstatus aus der Sparquote (unter 10 Prozent rot, 10 bis 20 Prozent gelb, ab 20 Prozent grün). Unter Ausgaben verwalten füge ich Einträge mit Datum, Kategorie und Betrag hinzu und lösche sie wieder. Der Verlauf zeigt Einnahmen und Ausgaben pro Monat als Balken und die Sparquote als Linie. Alle Anzeigen aktualisieren sich sofort. Verwende erfundene Beispieldaten. Oberfläche: React mit Recharts und shadcn/ui, klare Karten, Einnahmen grün, Ausgaben rot. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, keine echten Kontodaten.</pre><button type="button" data-p="prompt">Prompt kopieren</button>
+<details><summary>Aufbau nach den vier Bausteinen</summary><dl><dt><strong>Auftrag</strong></dt><dd>Baue mir einen Budgetplaner als Artefakt.</dd><dt><strong>Ziel</strong></dt><dd>Ich behalte Einnahmen, Ausgaben und Sparen im Blick.</dd><dt><strong>Inhalte</strong></dt><dd>Drei Reiter: Übersicht, Ausgaben verwalten und Verlauf. Die Übersicht zeigt ein Tortendiagramm der Ausgaben nach Kategorie und einen Finanzstatus aus der Sparquote (unter 10 Prozent rot, 10 bis 20 Prozent gelb, ab 20 Prozent grün). Unter Ausgaben verwalten füge ich Einträge mit Datum, Kategorie und Betrag hinzu und lösche sie wieder. Der Verlauf zeigt Einnahmen und Ausgaben pro Monat als Balken und die Sparquote als Linie. Alle Anzeigen aktualisieren sich sofort. Verwende erfundene Beispieldaten.</dd><dt><strong>Oberfläche</strong></dt><dd>React mit Recharts und shadcn/ui, klare Karten, Einnahmen grün, Ausgaben rot.</dd><dt><strong>Grenzen</strong></dt><dd>Keine Anmeldung, keine Werbung, keine externen Daten, keine echten Kontodaten.</dd></dl></details>
+<h2>Probe</h2><p class="meta">Entwurf, noch nicht mit dem Prompt getestet.</p><ul><li>Einnahmen 2.000 €, Ausgaben 1.500 €: Sparquote 25 %, Finanzstatus grün.</li></ul><div class="box"><strong>Hinweise</strong><ul><li>Keine Finanzberatung: Ergebnisse immer nachrechnen und keine echten Kontodaten eingeben.</li></ul></div>
+<p class="meta">Stand der Seite: 17.12.2026</p>
+<footer><p>Dieses Angebot ist nicht von Anthropic autorisiert, gesponsert oder geprüft.</p>
+<p><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></p></footer>
+<script>
+document.addEventListener('click',function(ev){var b=ev.target.closest('button[data-p]');if(!b)return;
+var el=document.getElementById(b.dataset.p),old=b.textContent;
+function done(m){b.textContent=m;setTimeout(function(){b.textContent=old},1800)}
+function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);done('Markiert – jetzt Strg+C bzw. Cmd+C')}
+if(navigator.clipboard){navigator.clipboard.writeText(el.textContent).then(function(){done('Kopiert')},sel)}else sel()});
+</script></body></html>

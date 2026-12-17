@@ -1,0 +1,263 @@
+{
+  "basisUrl": "https://www.vomchatzurapp.de",
+  "stand": "17.12.2026",
+  "beispiele": [
+    {
+      "slug": "umsatz-diagramm",
+      "nr": 1,
+      "name": "Umsatz-Diagramm",
+      "gruppe": "Rechnen und Auswerten",
+      "schwierigkeit": 1,
+      "technik": "React",
+      "probe": [
+        "Prozent-Ansicht eines Monats mit dem Taschenrechner prüfen: (Ist − Vorjahr) / Vorjahr."
+      ],
+      "hinweise": [],
+      "ziel": "Ich vergleiche den Monatsumsatz mit dem Vorjahr.",
+      "prompt": "Baue mir ein Umsatz-Diagramm als Artefakt. Ziel: Ich vergleiche den Monatsumsatz mit dem Vorjahr. Inhalte: Ein Balkendiagramm mit dem Umsatz pro Monat und eine Linie für den Vorjahreswert, dazu ein Umschalter zwischen Absolutwerten in Euro und prozentualer Veränderung zum Vorjahr. Verwende erfundene Beispieldaten für 24 Monate. Nutze Chart.js oder eine andere Diagrammbibliothek, die im Artefakt verfügbar ist. Oberfläche: Das Diagramm füllt die Breite, der Umschalter steht darüber, die Achsen sind beschriftet. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.",
+      "variante": [],
+      "getestet": null,
+      "entwurf": true
+    },
+    {
+      "slug": "kreditrechner",
+      "nr": 2,
+      "name": "Kreditrechner",
+      "gruppe": "Rechnen und Auswerten",
+      "schwierigkeit": 2,
+      "technik": "HTML",
+      "probe": [
+        "10.000 €, 5 % Zinsen, 10 Jahre: Monatsrate 106,07 €, Gesamtzinsen 2.727,86 €."
+      ],
+      "hinweise": [
+        "Keine Finanzberatung: Ergebnisse immer nachrechnen und keine echten Kontodaten eingeben."
+      ],
+      "ziel": "Ich rechne die Monatsrate und die Zinskosten eines Darlehens aus.",
+      "prompt": "Baue mir einen Kreditrechner als Artefakt. Ziel: Ich rechne die Monatsrate und die Zinskosten eines Darlehens aus. Inhalte: Eingabefelder für Darlehenssumme, Zinssatz pro Jahr, Laufzeit in Jahren und eine optionale monatliche Sondertilgung. Das Artefakt zeigt Monatsrate, Gesamtzinsen, Enddatum und eine Tilgungstabelle mit einer Zeile pro Jahr (Restschuld, Zinsen, Tilgung). Oberfläche: Eingaben oben, Ergebnisse groß darunter, Beträge mit zwei Nachkommastellen und Euro-Zeichen. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, keine Finanzberatung.",
+      "variante": [],
+      "getestet": null,
+      "entwurf": true
+    },
+    {
+      "slug": "verkaufs-dashboard",
+      "nr": 3,
+      "name": "Verkaufs-Dashboard",
+      "gruppe": "Rechnen und Auswerten",
+      "schwierigkeit": 2,
+      "technik": "React",
+      "probe": [
+        "Die Summe der Kennzahlen-Karten stimmt mit der Summe der Monatswerte überein.",
+        "Druckvorschau als PDF speichern: Layout passt auf A4."
+      ],
+      "hinweise": [
+        "Keine echten Kunden-, Personen- oder Gesundheitsdaten eingeben (siehe Kapitel 8)."
+      ],
+      "ziel": "Ich verschaffe mir einen Überblick über das erste Quartal.",
+      "prompt": "Baue mir ein Verkaufs-Dashboard als Artefakt. Ziel: Ich verschaffe mir einen Überblick über das erste Quartal. Inhalte: Erfinde Beispieldaten für drei Monate. Das Dashboard zeigt vier Kennzahlen-Karten (Umsatz, Zahl der Abschlüsse, durchschnittlicher Auftragswert, Abschlussquote), ein Liniendiagramm des Monatstrends, eine Tabelle der zehn größten Kunden und ein Trichter-Diagramm der Verkaufsstufen von der Anfrage bis zum Abschluss. Oberfläche: Karten oben, darunter Diagramm und Tabelle. Das Layout soll sich sauber auf A4 drucken und als PDF speichern lassen. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, nur erfundene Kundennamen.",
+      "variante": [],
+      "getestet": null,
+      "entwurf": true
+    },
+    {
+      "slug": "budgetplaner",
+      "nr": 4,
+      "name": "Budgetplaner",
+      "gruppe": "Rechnen und Auswerten",
+      "schwierigkeit": 2,
+      "technik": "React",
+      "probe": [
+        "Einnahmen 2.000 €, Ausgaben 1.500 €: Sparquote 25 %, Finanzstatus grün."
+      ],
+      "hinweise": [
+        "Keine Finanzberatung: Ergebnisse immer nachrechnen und keine echten Kontodaten eingeben."
+      ],
+      "ziel": "Ich behalte Einnahmen, Ausgaben und Sparen im Blick.",
+      "prompt": "Baue mir einen Budgetplaner als Artefakt. Ziel: Ich behalte Einnahmen, Ausgaben und Sparen im Blick. Inhalte: Drei Reiter: Übersicht, Ausgaben verwalten und Verlauf. Die Übersicht zeigt ein Tortendiagramm der Ausgaben nach Kategorie und einen Finanzstatus aus der Sparquote (unter 10 Prozent rot, 10 bis 20 Prozent gelb, ab 20 Prozent grün). Unter Ausgaben verwalten füge ich Einträge mit Datum, Kategorie und Betrag hinzu und lösche sie wieder. Der Verlauf zeigt Einnahmen und Ausgaben pro Monat als Balken und die Sparquote als Linie. Alle Anzeigen aktualisieren sich sofort. Verwende erfundene Beispieldaten. Oberfläche: React mit Recharts und shadcn/ui, klare Karten, Einnahmen grün, Ausgaben rot. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, keine echten Kontodaten.",
+      "variante": [],
+      "getestet": null,
+      "entwurf": true
+    },
+    {
+      "slug": "landingpage",
+      "nr": 5,
+      "name": "Landingpage",
+      "gruppe": "Webseiten und Formulare",
+      "schwierigkeit": 1,
+      "technik": "HTML",
+      "probe": [
+        "Fenster verkleinern: Die drei Preisstufen bleiben lesbar."
+      ],
+      "hinweise": [],
+      "ziel": "Ich stelle ein erfundenes Projektmanagement-Werkzeug für Freelancer vor.",
+      "prompt": "Baue mir eine Landingpage als Artefakt. Ziel: Ich stelle ein erfundenes Projektmanagement-Werkzeug für Freelancer vor. Inhalte: Ein Kopfbereich mit Überschrift und Knopf, eine Reihe mit drei Vorzügen, zwei Kundenstimmen, ein Preisvergleich mit drei Stufen, häufige Fragen zum Aufklappen und eine Fußzeile. Kennzeichne die Kundenstimmen als erfundenes Beispiel. Oberfläche: Reines HTML und CSS, ruhige Farben, gut lesbar auch am Handy. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, keine echten Firmen- oder Personennamen.",
+      "variante": [],
+      "getestet": null,
+      "entwurf": true
+    },
+    {
+      "slug": "beratungsformular",
+      "nr": 6,
+      "name": "Beratungsformular",
+      "gruppe": "Webseiten und Formulare",
+      "schwierigkeit": 2,
+      "technik": "HTML",
+      "probe": [
+        "„Weiter“ bei leerem Pflichtfeld wird blockiert.",
+        "Zurück behält die Eingaben."
+      ],
+      "hinweise": [
+        "Keine echten Kunden-, Personen- oder Gesundheitsdaten eingeben (siehe Kapitel 8).",
+        "Den Platzhalter-Endpunkt im Code nie produktiv verwenden."
+      ],
+      "ziel": "Eine Unternehmensberatung nimmt die Angaben neuer Kunden auf.",
+      "prompt": "Baue mir ein Formular in vier Schritten als Artefakt. Ziel: Eine Unternehmensberatung nimmt die Angaben neuer Kunden auf. Inhalte: Vier Schritte (Kontakt, Unternehmen, Anliegen, Zusammenfassung), ein Fortschrittsbalken, die Knöpfe Zurück und Weiter und eine Prüfung der Pflichtfelder in jedem Schritt. Der Knopf Absenden zeigt nur eine Bestätigung. Im Code steht ein Platzhalter für den Endpunkt, an den später gesendet werden könnte. Oberfläche: Eine Spalte, große Felder, Fehlermeldungen in Rot direkt am Feld. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, es wird nichts wirklich versendet.",
+      "variante": [],
+      "getestet": null,
+      "entwurf": true
+    },
+    {
+      "slug": "fuenf-buchstaben-raetsel",
+      "nr": 7,
+      "name": "Fünf-Buchstaben-Rätsel",
+      "gruppe": "Spielen, Lernen, Entspannen",
+      "schwierigkeit": 3,
+      "technik": "HTML",
+      "probe": [
+        "Ein Wort mit doppeltem Buchstaben eingeben und die Farben prüfen.",
+        "Nur Wörter aus der Liste sind erlaubt."
+      ],
+      "hinweise": [],
+      "ziel": "Ich errate ein deutsches Wort mit fünf Buchstaben in sechs Versuchen.",
+      "prompt": "Baue mir ein Worträtsel als Artefakt. Ziel: Ich errate ein deutsches Wort mit fünf Buchstaben in sechs Versuchen. Inhalte: Eine eigene Wortliste mit 100 deutschen Wörtern aus genau fünf Buchstaben, ein Raster mit sechs Zeilen, eine Bildschirmtastatur, die nach jedem Versuch die Buchstaben einfärbt (grün: richtig platziert, gelb: im Wort, grau: nicht im Wort), und ein Knopf, der das Ergebnis als Emoji-Quadrate zum Kopieren erzeugt. Eine Statistikseite zeigt Spiele und Siege und speichert ihre Daten in den Parametern der Webadresse. Oberfläche: Große Felder, Tastatur unten, Buchstaben auch ohne Farbe lesbar. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.",
+      "variante": [],
+      "getestet": null,
+      "entwurf": true
+    },
+    {
+      "slug": "rezept-wuerfel",
+      "nr": 8,
+      "name": "Rezept-Würfel",
+      "gruppe": "Spielen, Lernen, Entspannen",
+      "schwierigkeit": 1,
+      "technik": "HTML",
+      "probe": [
+        "Von 4 auf 6 Portionen umstellen: 200 g werden 300 g."
+      ],
+      "hinweise": [],
+      "ziel": "Ich lasse mir ein zufälliges Rezept vorschlagen.",
+      "prompt": "Baue mir eine App namens Rezept-Würfel als Artefakt. Ziel: Ich lasse mir ein zufälliges Rezept vorschlagen. Inhalte: Mindestens zehn Rezepte aus verschiedenen Küchen mit Name, Herkunft, Kochzeit, Zutaten und Schritten. Ein Knopf wählt ein zufälliges Rezept. Ich ändere die Portionen, und die Mengen rechnen sich um. Ich bewerte das Rezept mit Sternen von 1 bis 5. Oberfläche: Große Rezeptkarte, Portionsregler mit Plus und Minus, Sterne zum Anklicken. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, keine zusätzlichen Bibliotheken.",
+      "variante": [],
+      "getestet": null,
+      "entwurf": true
+    },
+    {
+      "slug": "pixel-animator",
+      "nr": 9,
+      "name": "Pixel-Animator",
+      "gruppe": "Spielen, Lernen, Entspannen",
+      "schwierigkeit": 3,
+      "technik": "HTML",
+      "probe": [
+        "Bild speichern, Seite neu laden, Textcode einfügen: Das Bild ist identisch.",
+        "Zweimal spiegeln ergibt wieder das Original."
+      ],
+      "hinweise": [],
+      "ziel": "Ich zeichne kleine Pixelbilder und lasse sie als Trickfilm laufen.",
+      "prompt": "Baue mir einen Pixel-Animator als Artefakt. Ziel: Ich zeichne kleine Pixelbilder und lasse sie als Trickfilm laufen. Inhalte: Ein Raster mit 16 mal 16 Feldern, mindestens acht Farben, die Werkzeuge Zeichnen, Radieren und Füllen, mehrere Bilder mit einer Vorschau als Endlosschleife, Kopieren und Einfügen eines Bildes, Spiegeln und eine einstellbare Geschwindigkeit. Speichern und Laden laufen über einen kurzen Textcode, den ich kopieren und wieder einfügen kann. Oberfläche: Raster groß in der Mitte, Werkzeuge und Farben links, Bilderleiste unten. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.",
+      "variante": [],
+      "getestet": null,
+      "entwurf": true
+    },
+    {
+      "slug": "atempause",
+      "nr": 10,
+      "name": "Atempause",
+      "gruppe": "Spielen, Lernen, Entspannen",
+      "schwierigkeit": 3,
+      "technik": "HTML",
+      "probe": [
+        "Muster 4-7-8 mit der Stoppuhr prüfen: Die Phasen dauern 4, 7 und 8 Sekunden."
+      ],
+      "hinweise": [
+        "Keine Gesundheitsversprechen; die App ersetzt keine ärztliche Beratung.",
+        "Keine echten Stimmungs- oder Gesundheitsdaten eingeben."
+      ],
+      "ziel": "Ich mache kurze Atemübungen.",
+      "prompt": "Baue mir eine Atem-App namens Atempause als Artefakt. Ziel: Ich mache kurze Atemübungen. Inhalte: Drei Muster: 4-7-8, Box (viermal vier Sekunden) und gleichmäßiges Atmen, jeweils mit einem animierten Kreis, der beim Einatmen wächst und beim Ausatmen schrumpft. Dazu ein Timer für die Sitzung (1, 3 oder 5 Minuten), Schalter für Hintergrundgeräusche, die das Artefakt selbst erzeugt, eine Stimmungsauswahl vor und nach der Sitzung, ein Zähler für Tage in Folge und Farben, die zur Tageszeit passen. Oberfläche: Ruhige Farben, großer Kreis in der Mitte, Schalter klein am Rand. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, keine Gesundheitsversprechen.",
+      "variante": [],
+      "getestet": null,
+      "entwurf": true
+    },
+    {
+      "slug": "zen-garten",
+      "nr": 11,
+      "name": "Zen-Garten",
+      "gruppe": "Spielen, Lernen, Entspannen",
+      "schwierigkeit": 3,
+      "technik": "HTML",
+      "probe": [
+        "Rückgängig und Wiederholen funktionieren.",
+        "Speichern und Laden über den Textcode ergibt denselben Garten."
+      ],
+      "hinweise": [],
+      "ziel": "Ich gestalte ein ruhiges Gartenbild.",
+      "prompt": "Baue mir einen Zen-Garten als Artefakt. Ziel: Ich gestalte ein ruhiges Gartenbild. Inhalte: Ein Raster mit 16 mal 16 Feldern. Ich platziere mindestens sechs Elemente als SVG-Grafiken (zum Beispiel Steine, Bambus, Moos, Laterne, Bonsai, Brücke), drehe und vergrößere oder verkleinere sie und ziehe mit einem Rechen Muster in den Sand. Dazu Rückgängig und Wiederholen, Speichern und Laden über einen Textcode, ein Wechsel zwischen Tag und Nacht und schaltbare Hintergrundgeräusche. Oberfläche: Garten groß in der Mitte, Elemente als Leiste am Rand, helle Sandfarbe. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.",
+      "variante": [],
+      "getestet": null,
+      "entwurf": true
+    },
+    {
+      "slug": "vokabel-karteikarten",
+      "nr": 12,
+      "name": "Vokabel-Karteikarten",
+      "gruppe": "Spielen, Lernen, Entspannen",
+      "schwierigkeit": 2,
+      "technik": "HTML",
+      "probe": [
+        "Eine mit „nicht gewusst“ bewertete Karte kommt früher wieder als eine „gewusste“."
+      ],
+      "hinweise": [],
+      "ziel": "Ich lerne Wörter in mehreren Sprachen.",
+      "prompt": "Baue mir Vokabel-Karteikarten als Artefakt. Ziel: Ich lerne Wörter in mehreren Sprachen. Inhalte: Mindestens fünf Sprachen (zum Beispiel Englisch, Französisch, Spanisch, Italienisch und Latein) mit je etwa zehn Beispielkarten, geordnet nach Kategorien und Schwierigkeitsstufen. Die Karte dreht sich beim Anklicken um. Nach jeder Karte bewerte ich, wie gut ich sie wusste. Ein vereinfachtes Wiederholungsverfahren nach SuperMemo-2 entscheidet, wann die Karte wiederkommt. Es gibt einen Lernmodus und einen Quizmodus, eine Fortschrittsanzeige und die Möglichkeit, eigene Karten hinzuzufügen. Oberfläche: Große Karte in der Mitte, Bewertungstasten darunter, Sprache und Kategorie oben wählbar. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.",
+      "variante": [],
+      "getestet": null,
+      "entwurf": true
+    }
+  ],
+  "begleitprojekt": [
+    {
+      "slug": "akkordkarten",
+      "nr": "A",
+      "name": "Akkordkarten",
+      "gruppe": "Begleitprojekt Übungsbegleiter",
+      "schwierigkeit": 1,
+      "technik": "HTML",
+      "probe": [
+        "Die fünf Griffbilder stimmen mit den Griffen im Prompt überein."
+      ],
+      "hinweise": [],
+      "ziel": "Ich lerne Gitarrenakkorde.",
+      "prompt": "Baue mir Akkordkarten als Artefakt. Ziel: Ich lerne Gitarrenakkorde. Inhalte: Fünf Karten für Em, G, C, D und Am mit Griffbild aus sechs Saiten und vier Bünden. Nutze diese Griffe, von der tiefen E-Saite zur hohen e-Saite, x bedeutet nicht gespielt, 0 bedeutet leer: Em 022000, G 320003, C x32010, D xx0232, Am x02210. Oberfläche: Karten nebeneinander, Name groß über dem Griffbild, schwarze Punkte für gegriffene Töne. Grenzen: Nur Schwarz und Weiß, keine Anmeldung, keine Werbung, keine externen Daten.",
+      "variante": [],
+      "getestet": null,
+      "entwurf": true
+    },
+    {
+      "slug": "uebungslog",
+      "nr": "B",
+      "name": "Übungslog",
+      "gruppe": "Begleitprojekt Übungsbegleiter",
+      "schwierigkeit": 1,
+      "technik": "HTML",
+      "probe": [
+        "Einen Eintrag speichern: Er erscheint in der Tabelle, die Wochensumme stimmt."
+      ],
+      "hinweise": [],
+      "ziel": "Ich halte meine Gitarrenübungen fest.",
+      "prompt": "Baue mir einen Übungslog als Artefakt. Ziel: Ich halte meine Gitarrenübungen fest. Inhalte: Eingabefelder für Datum, Übung und Minuten sowie eine Notiz. Eine Tabelle zeigt alle Einträge, darunter steht die Summe der Minuten dieser Woche. Speichere die Einträge, falls das in Artefakten möglich ist, und sage mir danach, wo sie liegen und was passiert, wenn ich das Artefakt schließe. Oberfläche: Formular oben, Tabelle darunter, gut lesbar. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.",
+      "variante": [],
+      "getestet": null,
+      "entwurf": true
+    }
+  ]
+}

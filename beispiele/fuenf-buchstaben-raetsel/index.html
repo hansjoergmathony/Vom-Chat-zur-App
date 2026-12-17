@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fünf-Buchstaben-Rätsel – Vom Chat zur App</title>
+<link rel="canonical" href="https://www.vomchatzurapp.de/beispiele/fuenf-buchstaben-raetsel/">
+<style>:root{color-scheme:light dark}
+body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem}
+h1{line-height:1.2}h2{margin-top:2rem;border-bottom:2px solid;font-size:1.2rem}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.14);padding:.8rem;border-radius:6px;font-size:.9rem}
+button,.btn{font:inherit;padding:.35rem .9rem;cursor:pointer}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid rgba(127,127,127,.4);padding:.4rem .5rem;text-align:left;vertical-align:top}
+.meta{font-size:.9rem;opacity:.85}.box{border:2px solid;border-radius:6px;padding:.6rem .9rem;margin:1rem 0}
+iframe{width:100%;height:32rem;border:1px solid rgba(127,127,127,.5);border-radius:6px}
+footer{margin-top:3rem;font-size:.85rem;border-top:1px solid;padding-top:1rem}</style></head><body>
+<p class="meta"><a href="../../index.html">Alle Prompts zum Buch</a> · <a href="../../beispiele/">Beispiel-Apps</a></p>
+<h1>Beispiel-App 7: Fünf-Buchstaben-Rätsel</h1>
+<p class="meta">Spielen, Lernen, Entspannen · Stufe: Profi · Technik: HTML</p>
+<h2>Ziel</h2><p>Ich errate ein deutsches Wort mit fünf Buchstaben in sechs Versuchen.</p>
+<h2>Ausprobieren</h2><p class="meta">Die Demo folgt.</p>
+<h2>Prompt</h2>
+<pre id="prompt">Baue mir ein Worträtsel als Artefakt. Ziel: Ich errate ein deutsches Wort mit fünf Buchstaben in sechs Versuchen. Inhalte: Eine eigene Wortliste mit 100 deutschen Wörtern aus genau fünf Buchstaben, ein Raster mit sechs Zeilen, eine Bildschirmtastatur, die nach jedem Versuch die Buchstaben einfärbt (grün: richtig platziert, gelb: im Wort, grau: nicht im Wort), und ein Knopf, der das Ergebnis als Emoji-Quadrate zum Kopieren erzeugt. Eine Statistikseite zeigt Spiele und Siege und speichert ihre Daten in den Parametern der Webadresse. Oberfläche: Große Felder, Tastatur unten, Buchstaben auch ohne Farbe lesbar. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.</pre><button type="button" data-p="prompt">Prompt kopieren</button>
+<details><summary>Aufbau nach den vier Bausteinen</summary><dl><dt><strong>Auftrag</strong></dt><dd>Baue mir ein Worträtsel als Artefakt.</dd><dt><strong>Ziel</strong></dt><dd>Ich errate ein deutsches Wort mit fünf Buchstaben in sechs Versuchen.</dd><dt><strong>Inhalte</strong></dt><dd>Eine eigene Wortliste mit 100 deutschen Wörtern aus genau fünf Buchstaben, ein Raster mit sechs Zeilen, eine Bildschirmtastatur, die nach jedem Versuch die Buchstaben einfärbt (grün: richtig platziert, gelb: im Wort, grau: nicht im Wort), und ein Knopf, der das Ergebnis als Emoji-Quadrate zum Kopieren erzeugt. Eine Statistikseite zeigt Spiele und Siege und speichert ihre Daten in den Parametern der Webadresse.</dd><dt><strong>Oberfläche</strong></dt><dd>Große Felder, Tastatur unten, Buchstaben auch ohne Farbe lesbar.</dd><dt><strong>Grenzen</strong></dt><dd>Keine Anmeldung, keine Werbung, keine externen Daten.</dd></dl></details>
+<h2>Probe</h2><p class="meta">Entwurf, noch nicht mit dem Prompt getestet.</p><ul><li>Ein Wort mit doppeltem Buchstaben eingeben und die Farben prüfen.</li><li>Nur Wörter aus der Liste sind erlaubt.</li></ul>
+<p class="meta">Stand der Seite: 17.12.2026</p>
+<footer><p>Dieses Angebot ist nicht von Anthropic autorisiert, gesponsert oder geprüft.</p>
+<p><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></p></footer>
+<script>
+document.addEventListener('click',function(ev){var b=ev.target.closest('button[data-p]');if(!b)return;
+var el=document.getElementById(b.dataset.p),old=b.textContent;
+function done(m){b.textContent=m;setTimeout(function(){b.textContent=old},1800)}
+function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);done('Markiert – jetzt Strg+C bzw. Cmd+C')}
+if(navigator.clipboard){navigator.clipboard.writeText(el.textContent).then(function(){done('Kopiert')},sel)}else sel()});
+</script></body></html>
