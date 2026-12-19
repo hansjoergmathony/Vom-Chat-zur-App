@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kreditrechner</title>
+<style>
+  :root { --text:#1f2933; --muted:#52606d; --line:#cbd2d9; --bg:#f5f7fa; --accent:#1d4ed8; --card:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color:var(--text); background:var(--bg); line-height:1.5; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .hint { color: var(--muted); margin: 0 0 18px; font-size: .95rem; }
+  form { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  label { display:flex; flex-direction:column; font-weight:600; font-size:.95rem; gap:6px; }
+  label small { font-weight:400; color:var(--muted); }
+  input { font: inherit; padding: 10px; border:1px solid #9aa5b1; border-radius:6px; min-height:44px; }
+  input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+  #fehler { color:#b42318; font-weight:600; margin:12px 0 0; min-height:1.5em; }
+  .ergebnis { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin-top:6px; }
+  .kachel { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .kachel .name { color:var(--muted); font-size:.9rem; }
+  .kachel .wert { font-size:1.9rem; font-weight:700; font-variant-numeric: tabular-nums; }
+  .kachel .zusatz { color:var(--muted); font-size:.85rem; }
+  h2 { font-size:1.15rem; margin: 24px 0 8px; }
+  .tabelle { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+  table { width:100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 9px 12px; text-align:right; border-bottom:1px solid #e4e7eb; white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  thead th { background:#eef2f7; font-size:.9rem; }
+  tbody tr:last-child td { border-bottom:none; }
+  .note { color:var(--muted); font-size:.85rem; margin-top:18px; }
+  .sr { position:absolute; left:-9999px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kreditrechner</h1>
+  <p class="hint">Gib deine Werte ein. Die Ergebnisse erscheinen sofort. Es werden keine Daten gespeichert oder gesendet.</p>
+
+  <form id="eingabe" novalidate onsubmit="return false">
+    <label for="summe">Darlehenssumme (€)
+      <input id="summe" type="number" inputmode="decimal" min="0" step="100" value="10000">
+    </label>
+    <label for="zins">Zinssatz pro Jahr (%)
+      <input id="zins" type="number" inputmode="decimal" min="0" step="0.01" value="5">
+    </label>
+    <label for="jahre">Laufzeit (Jahre)
+      <input id="jahre" type="number" inputmode="numeric" min="1" max="50" step="1" value="10">
+    </label>
+    <label for="sonder">Sondertilgung pro Monat (€) <small>optional</small>
+      <input id="sonder" type="number" inputmode="decimal" min="0" step="10" value="0">
+    </label>
+  </form>
+  <p id="fehler" role="alert"></p>
+
+  <section id="ergebnis" class="ergebnis" aria-live="polite" aria-label="Ergebnisse">
+    <div class="kachel"><div class="name">Monatsrate</div><div class="wert" id="rate">–</div><div class="zusatz" id="rate2"></div></div>
+    <div class="kachel"><div class="name">Gesamtzinsen</div><div class="wert" id="zinsen">–</div><div class="zusatz" id="zinsen2"></div></div>
+    <div class="kachel"><div class="name">Enddatum</div><div class="wert" id="ende">–</div><div class="zusatz" id="ende2"></div></div>
+  </section>
+
+  <h2>Tilgungstabelle (eine Zeile pro Jahr)</h2>
+  <div class="tabelle">
+    <table id="tabelle">
+      <thead><tr><th scope="col">Jahr</th><th scope="col">Zinsen</th><th scope="col">Tilgung</th><th scope="col">Restschuld</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <p class="note">Hinweis: Das ist eine einfache Rechnung mit gleichbleibender Rate (Annuität), Zinsen monatlich auf die Restschuld. Keine Finanzberatung; rechne wichtige Zahlen nach und gib hier keine echten Kontodaten ein.</p>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var euro = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function berechne(summe, zinsProzent, jahre, sonder) {
+    var n = Math.round(jahre * 12);
+    var r = zinsProzent / 100 / 12;
+    var rate = r === 0 ? summe / n : summe * r / (1 - Math.pow(1 + r, -n));
+    var rest = summe, monate = 0, zinsGesamt = 0;
+    var jahreListe = [], z = 0, t = 0;
+    while (rest > 0.005 && monate < n + 1) {
+      var zins = rest * r;
+      var tilg = Math.min(rest, rate - zins + sonder);
+      rest -= tilg;
+      if (rest < 0.005) rest = 0;
+      zinsGesamt += zins;
+      z += zins; t += tilg;
+      monate++;
+      if (monate % 12 === 0 || rest === 0) {
+        jahreListe.push({ jahr: Math.ceil(monate / 12), zinsen: z, tilgung: t, rest: rest });
+        z = 0; t = 0;
+      }
+    }
+    return { rate: rate, zinsen: zinsGesamt, monate: monate, jahre: jahreListe };
+  }
+
+  function lesen(id) { var v = $(id).value; return v === '' ? NaN : parseFloat(v.replace(',', '.')); }
+
+  function aktualisieren() {
+    var summe = lesen('summe'), zins = lesen('zins'), jahre = lesen('jahre'), sonder = lesen('sonder');
+    if (isNaN(sonder)) sonder = 0;
+    var fehler = '';
+    if (!(summe > 0)) fehler = 'Bitte eine Darlehenssumme größer als 0 eingeben.';
+    else if (isNaN(zins) || zins < 0) fehler = 'Bitte einen Zinssatz von 0 oder mehr eingeben.';
+    else if (!(jahre >= 1) || jahre > 50) fehler = 'Bitte eine Laufzeit von 1 bis 50 Jahren eingeben.';
+    else if (sonder < 0) fehler = 'Die Sondertilgung darf nicht negativ sein.';
+    $('fehler').textContent = fehler;
+    var tb = $('tabelle').querySelector('tbody');
+    tb.innerHTML = '';
+    if (fehler) {
+      ['rate', 'zinsen', 'ende'].forEach(function (k) { $(k).textContent = '–'; });
+      ['rate2', 'zinsen2', 'ende2'].forEach(function (k) { $(k).textContent = ''; });
+      return;
+    }
+    var e = berechne(summe, zins, jahre, sonder);
+    $('rate').textContent = euro.format(e.rate);
+    $('rate2').textContent = sonder > 0 ? 'plus ' + euro.format(sonder) + ' Sondertilgung' : 'pro Monat';
+    $('zinsen').textContent = euro.format(e.zinsen);
+    $('zinsen2').textContent = 'bei ' + euro.format(summe) + ' Darlehen';
+    var d = new Date(); d.setMonth(d.getMonth() + e.monate);
+    $('ende').textContent = d.toLocaleDateString('de-DE', { month: '2-digit', year: 'numeric' });
+    var j = Math.floor(e.monate / 12), m = e.monate % 12;
+    $('ende2').textContent = 'nach ' + j + ' Jahren' + (m ? ' und ' + m + ' Monaten' : '') + ', Start: nächster Monat';
+    e.jahre.forEach(function (z) {
+      var tr = document.createElement('tr');
+      [z.jahr, euro.format(z.zinsen), euro.format(z.tilgung), euro.format(z.rest)].forEach(function (txt) {
+        var td = document.createElement('td'); td.textContent = txt; tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  }
+
+  ['summe', 'zins', 'jahre', 'sonder'].forEach(function (id) { $(id).addEventListener('input', aktualisieren); });
+  aktualisieren();
+})();
+</script>
+</body>
+</html>

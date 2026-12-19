@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel-Animator</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui,-apple-system,"Segoe UI",Arial,sans-serif; background:#20232a; color:#e8eaed; }
+  main { max-width:900px; margin:0 auto; padding:12px; }
+  h1 { font-size:1.2rem; margin:0 0 10px; }
+  .layout { display:grid; grid-template-columns: 130px 1fr 140px; gap:12px; align-items:start; }
+  @media (max-width:640px) { .layout { grid-template-columns:1fr; } }
+  .panel { background:#2b2f38; border-radius:10px; padding:10px; }
+  .panel h2 { font-size:.8rem; letter-spacing:.05em; text-transform:uppercase; color:#9aa5b1; margin:0 0 6px; }
+  button { font:inherit; color:#e8eaed; background:#3a4050; border:2px solid transparent; border-radius:6px; padding:8px 10px; cursor:pointer; min-height:40px; }
+  button:hover { background:#464d60; }
+  button[aria-pressed="true"] { border-color:#7dd3fc; background:#2f4b63; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible { outline:3px solid #7dd3fc; outline-offset:2px; }
+  .werkzeuge { display:grid; grid-template-columns:1fr; gap:6px; }
+  @media (max-width:640px) { .werkzeuge { grid-template-columns:repeat(3,1fr); } }
+  .farben { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin-top:6px; }
+  .farbe { height:36px; min-height:36px; padding:0; border-radius:6px; border:3px solid #555; }
+  .farbe[aria-pressed="true"] { border-color:#fff; }
+  #bild { width:100%; max-width:520px; aspect-ratio:1; display:block; margin:0 auto; image-rendering:pixelated; touch-action:none; background:#fff; border-radius:6px; cursor:crosshair; }
+  .vorschau canvas { width:100%; aspect-ratio:1; image-rendering:pixelated; background:#fff; border-radius:6px; display:block; }
+  .vorschau label { display:block; font-size:.85rem; margin-top:8px; }
+  .vorschau input[type=range] { width:100%; }
+  .leiste { display:flex; gap:8px; overflow-x:auto; padding:6px 2px; align-items:center; }
+  .mini { flex:0 0 auto; width:64px; height:64px; border:3px solid #555; border-radius:6px; padding:0; background:#fff; image-rendering:pixelated; }
+  .mini[aria-pressed="true"] { border-color:#7dd3fc; }
+  .zeile { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  textarea { width:100%; height:70px; font:12px/1.3 ui-monospace,Menlo,Consolas,monospace; background:#1b1d23; color:#e8eaed; border:1px solid #555; border-radius:6px; padding:6px; margin-top:6px; }
+  #meldung { min-height:1.4em; font-size:.9rem; color:#a7f3d0; margin-top:4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pixel-Animator</h1>
+  <div class="layout">
+    <section class="panel" aria-label="Werkzeuge und Farben">
+      <h2>Werkzeug</h2>
+      <div class="werkzeuge" id="werkzeuge">
+        <button type="button" data-w="zeichnen" aria-pressed="true">Zeichnen</button>
+        <button type="button" data-w="radieren" aria-pressed="false">Radieren</button>
+        <button type="button" data-w="fuellen" aria-pressed="false">Füllen</button>
+      </div>
+      <h2 style="margin-top:10px">Farbe</h2>
+      <div class="farben" id="farben"></div>
+    </section>
+    <section aria-label="Zeichenfläche"><canvas id="bild" width="512" height="512" aria-label="Zeichenfläche 16 mal 16"></canvas></section>
+    <section class="panel vorschau" aria-label="Vorschau">
+      <h2>Vorschau</h2>
+      <canvas id="vorschau" width="16" height="16" aria-label="Animationsvorschau"></canvas>
+      <label>Geschwindigkeit: <span id="fpsText">4</span> Bilder/s
+        <input type="range" id="fps" min="1" max="12" value="4"></label>
+    </section>
+  </div>
+
+  <section class="panel" style="margin-top:12px" aria-label="Bilder">
+    <h2>Bilder</h2>
+    <div class="leiste" id="leiste"></div>
+    <div class="zeile">
+      <button type="button" id="neuesBild">+ Neues Bild</button>
+      <button type="button" id="loeschen">Bild löschen</button>
+      <button type="button" id="kopieren">Bild kopieren</button>
+      <button type="button" id="einfuegen">Bild einfügen</button>
+      <button type="button" id="spiegeln">Spiegeln ↔</button>
+    </div>
+  </section>
+
+  <section class="panel" style="margin-top:12px" aria-label="Speichern und Laden">
+    <h2>Speichern und Laden (Textcode)</h2>
+    <div class="zeile" style="margin-top:0">
+      <button type="button" id="codeErzeugen">Code erzeugen</button>
+      <button type="button" id="codeLaden">Code laden</button>
+    </div>
+    <textarea id="code" aria-label="Textcode" placeholder="Hier steht der Textcode. Zum Laden einen Code einfügen und auf „Code laden“ klicken."></textarea>
+    <div id="meldung" role="status" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+(function () {
+  var N = 16, Z = 32;
+  var FARBEN = ['', '#000000', '#ffffff', '#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5', '#8e24aa', '#6d4c41', '#f48fb1', '#9e9e9e'];
+  var $ = function (id) { return document.getElementById(id); };
+  var bilder = [leer()], aktuell = 0, werkzeug = 'zeichnen', farbe = 1, zwischen = null, fps = 4, vorschauIdx = 0, timer = null;
+  var cv = $('bild'), cx = cv.getContext('2d');
+
+  function leer() { var a = []; for (var i = 0; i < N * N; i++) a.push(0); return a; }
+  function zeichneIn(ctx, daten, px, raster) {
+    ctx.clearRect(0, 0, N * px, N * px);
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, N * px, N * px);
+    for (var i = 0; i < daten.length; i++) {
+      if (daten[i]) { ctx.fillStyle = FARBEN[daten[i]]; ctx.fillRect((i % N) * px, Math.floor(i / N) * px, px, px); }
+    }
+    if (raster) {
+      ctx.strokeStyle = 'rgba(0,0,0,.15)'; ctx.lineWidth = 1; ctx.beginPath();
+      for (var k = 0; k <= N; k++) { ctx.moveTo(k * px + .5, 0); ctx.lineTo(k * px + .5, N * px); ctx.moveTo(0, k * px + .5); ctx.lineTo(N * px, k * px + .5); }
+      ctx.stroke();
+    }
+  }
+  function zeichneAlles() {
+    zeichneIn(cx, bilder[aktuell], Z, true);
+    leiste();
+  }
+  function leiste() {
+    var l = $('leiste'); l.innerHTML = '';
+    bilder.forEach(function (b, i) {
+      var c = document.createElement('canvas'); c.width = 64; c.height = 64;
+      var ctx = c.getContext('2d'); zeichneIn(ctx, b, 4, false);
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mini';
+      btn.setAttribute('aria-pressed', i === aktuell ? 'true' : 'false'); btn.setAttribute('aria-label', 'Bild ' + (i + 1));
+      btn.style.backgroundImage = 'url(' + c.toDataURL() + ')'; btn.style.backgroundSize = 'cover';
+      btn.addEventListener('click', function () { aktuell = i; zeichneAlles(); });
+      l.appendChild(btn);
+    });
+  }
+  function feld(e) {
+    var r = cv.getBoundingClientRect();
+    var x = Math.floor((e.clientX - r.left) / r.width * N), y = Math.floor((e.clientY - r.top) / r.height * N);
+    if (x < 0 || y < 0 || x >= N || y >= N) return -1;
+    return y * N + x;
+  }
+  function fuellen(start, neu) {
+    var d = bilder[aktuell], alt = d[start];
+    if (alt === neu) return;
+    var stapel = [start];
+    while (stapel.length) {
+      var p = stapel.pop();
+      if (d[p] !== alt) continue;
+      d[p] = neu;
+      var x = p % N, y = Math.floor(p / N);
+      if (x > 0) stapel.push(p - 1); if (x < N - 1) stapel.push(p + 1);
+      if (y > 0) stapel.push(p - N); if (y < N - 1) stapel.push(p + N);
+    }
+  }
+  function setze(i) {
+    if (i < 0) return;
+    if (werkzeug === 'zeichnen') bilder[aktuell][i] = farbe;
+    else if (werkzeug === 'radieren') bilder[aktuell][i] = 0;
+  }
+  var zieht = false;
+  cv.addEventListener('pointerdown', function (e) {
+    var i = feld(e); if (i < 0) return;
+    if (werkzeug === 'fuellen') { fuellen(i, farbe); zeichneAlles(); return; }
+    zieht = true; cv.setPointerCapture(e.pointerId); setze(i); zeichneAlles();
+  });
+  cv.addEventListener('pointermove', function (e) { if (zieht) { setze(feld(e)); zeichneIn(cx, bilder[aktuell], Z, true); } });
+  function ende() { if (zieht) { zieht = false; zeichneAlles(); } }
+  cv.addEventListener('pointerup', ende); cv.addEventListener('pointercancel', ende);
+
+  // Werkzeuge und Farben
+  document.querySelectorAll('#werkzeuge button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      werkzeug = b.getAttribute('data-w');
+      document.querySelectorAll('#werkzeuge button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+  });
+  var fb = $('farben');
+  for (var f = 1; f < FARBEN.length; f++) {
+    (function (f) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'farbe'; b.style.background = FARBEN[f];
+      b.setAttribute('aria-label', 'Farbe ' + f); b.setAttribute('aria-pressed', f === farbe ? 'true' : 'false'); b.setAttribute('data-f', f);
+      b.addEventListener('click', function () {
+        farbe = f; if (werkzeug === 'radieren') { werkzeug = 'zeichnen'; document.querySelectorAll('#werkzeuge button').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-w') === 'zeichnen' ? 'true' : 'false'); }); }
+        document.querySelectorAll('.farbe').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      });
+      fb.appendChild(b);
+    })(f);
+  }
+
+  // Bilder verwalten
+  $('neuesBild').addEventListener('click', function () { bilder.splice(aktuell + 1, 0, leer()); aktuell++; zeichneAlles(); });
+  $('loeschen').addEventListener('click', function () { if (bilder.length > 1) { bilder.splice(aktuell, 1); aktuell = Math.min(aktuell, bilder.length - 1); } else bilder[0] = leer(); zeichneAlles(); });
+  $('kopieren').addEventListener('click', function () { zwischen = bilder[aktuell].slice(); meldung('Bild kopiert.'); });
+  $('einfuegen').addEventListener('click', function () { if (!zwischen) { meldung('Zuerst ein Bild kopieren.'); return; } bilder[aktuell] = zwischen.slice(); zeichneAlles(); });
+  $('spiegeln').addEventListener('click', function () {
+    var d = bilder[aktuell], n = [];
+    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) n[y * N + x] = d[y * N + (N - 1 - x)];
+    bilder[aktuell] = n; zeichneAlles();
+  });
+
+  // Vorschau
+  function vorschauStart() {
+    clearInterval(timer);
+    timer = setInterval(function () {
+      vorschauIdx = (vorschauIdx + 1) % bilder.length;
+      zeichneIn($('vorschau').getContext('2d'), bilder[vorschauIdx], 1, false);
+    }, 1000 / fps);
+  }
+  $('fps').addEventListener('input', function () { fps = parseInt(this.value, 10); $('fpsText').textContent = fps; vorschauStart(); });
+
+  // Speichern/Laden als Textcode: PX1;<fps>;<Bild>|<Bild>...  (Bild = 256 Zeichen, Hex-Ziffer pro Feld)
+  function erzeugeCode() {
+    return 'PX1;' + fps + ';' + bilder.map(function (b) { return b.map(function (v) { return v.toString(16); }).join(''); }).join('|');
+  }
+  function ladeCode(text) {
+    var t = text.trim().split(';');
+    if (t.length !== 3 || t[0] !== 'PX1') return false;
+    var f = parseInt(t[1], 10); if (!(f >= 1 && f <= 12)) return false;
+    var teile = t[2].split('|'), neu = [];
+    for (var i = 0; i < teile.length; i++) {
+      if (!/^[0-9a-b]{256}$/.test(teile[i])) return false;
+      neu.push(teile[i].split('').map(function (c) { return parseInt(c, 16); }));
+    }
+    bilder = neu; aktuell = 0; fps = f; $('fps').value = f; $('fpsText').textContent = f; vorschauIdx = 0; zeichneAlles(); vorschauStart();
+    return true;
+  }
+  function meldung(t) { $('meldung').textContent = t; }
+  $('codeErzeugen').addEventListener('click', function () {
+    var c = erzeugeCode(); $('code').value = c;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c).then(function () { meldung('Code erzeugt und kopiert.'); }, function () { meldung('Code erzeugt. Bitte selbst kopieren.'); });
+    else meldung('Code erzeugt. Bitte selbst kopieren.');
+  });
+  $('codeLaden').addEventListener('click', function () { meldung(ladeCode($('code').value) ? 'Geladen.' : 'Der Code ist ungültig.'); });
+
+  zeichneAlles(); vorschauStart();
+})();
+</script>
+</body>
+</html>

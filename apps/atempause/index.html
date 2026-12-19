@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atempause</title>
+<style>
+  :root { --bg1:#dff0f5; --bg2:#f6f1e7; --kreis:#4a9fb5; --text:#173642; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; font-family: system-ui,-apple-system,"Segoe UI",Arial,sans-serif; color:var(--text); background:linear-gradient(160deg,var(--bg1),var(--bg2)); transition:background 1s; }
+  main { max-width:520px; margin:0 auto; padding:14px 16px 28px; text-align:center; }
+  h1 { font-size:1.3rem; margin:6px 0 2px; }
+  .sub { margin:0 0 10px; font-size:.9rem; opacity:.8; }
+  .gruppe { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:8px 0; }
+  button { font:inherit; color:var(--text); background:rgba(255,255,255,.75); border:2px solid rgba(23,54,66,.35); border-radius:22px; padding:8px 16px; cursor:pointer; min-height:44px; }
+  button[aria-pressed="true"] { background:var(--kreis); color:#fff; border-color:var(--kreis); }
+  button:focus-visible, input:focus-visible { outline:3px solid #1d4ed8; outline-offset:2px; }
+  #buehne { position:relative; width:min(320px,80vw); aspect-ratio:1; margin:14px auto; display:flex; align-items:center; justify-content:center; }
+  #kreis { position:absolute; width:100%; height:100%; border-radius:50%; background:radial-gradient(circle at 35% 30%, #ffffffaa, var(--kreis)); transform:scale(.45); box-shadow:0 0 40px rgba(74,159,181,.35); }
+  #phase { position:relative; font-size:1.5rem; font-weight:600; text-shadow:0 1px 6px rgba(255,255,255,.8); }
+  #phase small { display:block; font-size:1rem; font-weight:400; }
+  #zeit { font-size:1.1rem; font-variant-numeric:tabular-nums; }
+  .start { background:var(--kreis); color:#fff; border-color:var(--kreis); font-weight:700; padding:12px 34px; font-size:1.1rem; }
+  fieldset { border:0; padding:0; margin:10px 0; }
+  legend { font-size:.9rem; opacity:.85; }
+  .stimmung button { font-size:1.4rem; padding:4px 12px; }
+  .klein { font-size:.8rem; }
+  .schalter { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; font-size:.85rem; margin-top:8px; }
+  .schalter label { display:flex; gap:4px; align-items:center; }
+  #serie { font-weight:600; margin-top:12px; }
+  .hinweis { font-size:.8rem; opacity:.75; margin-top:14px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Atempause</h1>
+  <p class="sub">Eine kurze Pause für dich. <span id="tageszeit"></span></p>
+
+  <div class="gruppe" role="group" aria-label="Atemmuster" id="muster">
+    <button type="button" data-m="478" aria-pressed="true">4-7-8</button>
+    <button type="button" data-m="box" aria-pressed="false">Box (4-4-4-4)</button>
+    <button type="button" data-m="gleich" aria-pressed="false">Gleichmäßig</button>
+  </div>
+  <div class="gruppe" role="group" aria-label="Dauer" id="dauer">
+    <button type="button" data-d="1" aria-pressed="true">1 Minute</button>
+    <button type="button" data-d="3" aria-pressed="false">3 Minuten</button>
+    <button type="button" data-d="5" aria-pressed="false">5 Minuten</button>
+  </div>
+
+  <fieldset class="stimmung" id="vorher"><legend>Wie fühlst du dich gerade?</legend>
+    <div class="gruppe" data-wahl="vorher"></div></fieldset>
+
+  <div id="buehne" aria-live="off"><div id="kreis"></div><div id="phase"><span id="phaseText">Bereit</span><small id="phaseSek"></small></div></div>
+  <div id="zeit" aria-live="off">00:00</div>
+  <div class="gruppe"><button type="button" class="start" id="start">Start</button></div>
+
+  <fieldset class="stimmung" id="nachher" hidden><legend>Und jetzt?</legend>
+    <div class="gruppe" data-wahl="nachher"></div></fieldset>
+  <div id="rueckblick" role="status"></div>
+
+  <div class="schalter" aria-label="Hintergrundgeräusche">
+    <label><input type="checkbox" id="gRauschen"> Rauschen</label>
+    <label><input type="checkbox" id="gWellen"> Wellen</label>
+    <label><input type="checkbox" id="gTon"> Summton</label>
+  </div>
+  <div id="serie"></div>
+  <p class="hinweis">Keine Gesundheitsversprechen: Die App ersetzt keine ärztliche Beratung. Bei Schwindel oder Unwohlsein höre auf und atme normal. Es werden keine Daten gesendet; nur Serie und letzte Stimmung bleiben in deinem Browser.</p>
+</main>
+<script>
+(function () {
+  var PRE = 'vcza-atempause-';
+  var $ = function (id) { return document.getElementById(id); };
+  var MUSTER = {
+    '478': [['Einatmen', 4, 1], ['Halten', 7, 1], ['Ausatmen', 8, 0.45]],
+    'box': [['Einatmen', 4, 1], ['Halten', 4, 1], ['Ausatmen', 4, 0.45], ['Halten', 4, 0.45]],
+    'gleich': [['Einatmen', 5, 1], ['Ausatmen', 5, 0.45]]
+  };
+  var muster = '478', minuten = 1, laeuft = false, startZeit = 0, raf = 0, vorher = '', nachher = '';
+  var STIMMUNGEN = [['😟', 'angespannt'], ['😐', 'neutral'], ['🙂', 'ruhig'], ['😄', 'gut gelaunt']];
+
+  function lade(k) { try { return localStorage.getItem(PRE + k); } catch (e) { return null; } }
+  function speichere(k, v) { try { localStorage.setItem(PRE + k, v); } catch (e) {} }
+
+  // Farben je nach Tageszeit
+  function tageszeit() {
+    var h = new Date().getHours(), r = document.documentElement.style;
+    var t = 'Guten Tag.', a = ['#dff0f5', '#f6f1e7', '#4a9fb5'];
+    if (h >= 5 && h < 10) { t = 'Guten Morgen.'; a = ['#fde8d3', '#fff6e6', '#e08a4a']; }
+    else if (h >= 10 && h < 17) { t = 'Guten Tag.'; a = ['#dff0f5', '#f6f1e7', '#4a9fb5']; }
+    else if (h >= 17 && h < 21) { t = 'Guten Abend.'; a = ['#f3d9e3', '#efe3f7', '#9a6fb0']; }
+    else { t = 'Gute Nacht.'; a = ['#cdd7ec', '#dcd8ee', '#5b6fb0']; }
+    r.setProperty('--bg1', a[0]); r.setProperty('--bg2', a[1]); r.setProperty('--kreis', a[2]);
+    $('tageszeit').textContent = t;
+  }
+
+  // Stimmungsauswahl
+  function stimmungsknoepfe(art) {
+    var box = document.querySelector('[data-wahl="' + art + '"]');
+    STIMMUNGEN.forEach(function (s) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = s[0]; b.setAttribute('aria-label', s[1]); b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(box.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        if (art === 'vorher') vorher = s[0]; else { nachher = s[0]; speichere('letzte', vorher + '|' + nachher); rueckblick(); }
+      });
+      box.appendChild(b);
+    });
+  }
+  function rueckblick() {
+    var t = '';
+    if (vorher && nachher) t = 'Vorher ' + vorher + ' → nachher ' + nachher;
+    $('rueckblick').textContent = t;
+  }
+
+  // Serie: Tage in Folge mit abgeschlossener Sitzung
+  function heute() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function gestern() { var d = new Date(); d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function serieZeigen() {
+    var s = parseInt(lade('serie'), 10) || 0, l = lade('letzter');
+    if (l !== heute() && l !== gestern()) s = 0;
+    $('serie').textContent = s > 0 ? 'Serie: ' + s + (s === 1 ? ' Tag' : ' Tage') + ' in Folge' : 'Noch keine Serie. Schließe heute eine Sitzung ab.';
+  }
+  function serieZaehlen() {
+    var l = lade('letzter'), s = parseInt(lade('serie'), 10) || 0;
+    if (l === heute()) { /* schon gezählt */ }
+    else { s = (l === gestern()) ? s + 1 : 1; speichere('serie', s); speichere('letzter', heute()); }
+    serieZeigen();
+  }
+
+  // Atem-Animation, zeitgenau über performance.now()
+  function phasen() { return MUSTER[muster]; }
+  function zyklus() { return phasen().reduce(function (s, p) { return s + p[1]; }, 0); }
+  function bild(jetzt) {
+    var gesamt = minuten * 60, vergangen = (jetzt - startZeit) / 1000;
+    if (vergangen >= gesamt) { fertig(); return; }
+    var t = vergangen % zyklus(), ph = phasen(), i = 0, davor = 0;
+    while (i < ph.length - 1 && t >= davor + ph[i][1]) { davor += ph[i][1]; i++; }
+    var inP = t - davor, p = ph[i], anteil = inP / p[1];
+    var vor = i === 0 ? (ph.length > 1 ? ph[ph.length - 1][2] : 0.45) : ph[i - 1][2];
+    var skala = 0.45;
+    if (p[0] === 'Einatmen') skala = 0.45 + 0.55 * anteil;
+    else if (p[0] === 'Ausatmen') skala = 1 - 0.55 * anteil;
+    else skala = ph[i - 1] ? (ph[i - 1][0] === 'Einatmen' ? 1 : 0.45) : 0.45;
+    $('kreis').style.transform = 'scale(' + skala.toFixed(3) + ')';
+    $('phaseText').textContent = p[0];
+    $('phaseSek').textContent = Math.ceil(p[1] - inP);
+    var rest = Math.ceil(gesamt - vergangen);
+    $('zeit').textContent = ('0' + Math.floor(rest / 60)).slice(-2) + ':' + ('0' + rest % 60).slice(-2);
+    raf = requestAnimationFrame(bild);
+  }
+  function beginne() {
+    laeuft = true; $('start').textContent = 'Stopp'; nachher = ''; $('nachher').hidden = true; $('rueckblick').textContent = '';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-wahl="nachher"] button'), function (b) { b.setAttribute('aria-pressed', 'false'); });
+    startZeit = performance.now(); kontext(); raf = requestAnimationFrame(bild);
+  }
+  function stopp(abgeschlossen) {
+    cancelAnimationFrame(raf); laeuft = false; $('start').textContent = 'Start';
+    $('kreis').style.transform = 'scale(.45)'; $('phaseText').textContent = abgeschlossen ? 'Geschafft' : 'Bereit'; $('phaseSek').textContent = ''; $('zeit').textContent = '00:00';
+  }
+  function fertig() { stopp(true); serieZaehlen(); $('nachher').hidden = false; }
+  $('start').addEventListener('click', function () { if (laeuft) stopp(false); else beginne(); });
+
+  function gruppe(id, attr, fn) {
+    Array.prototype.forEach.call($(id).querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () {
+        if (laeuft) return;
+        Array.prototype.forEach.call($(id).querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        fn(b.getAttribute(attr));
+      });
+    });
+  }
+  gruppe('muster', 'data-m', function (v) { muster = v; });
+  gruppe('dauer', 'data-d', function (v) { minuten = parseInt(v, 10); });
+
+  // Hintergrundgeräusche, selbst erzeugt (Web Audio)
+  var ac = null, quellen = {};
+  function kontext() { if (!ac) { var C = window.AudioContext || window.webkitAudioContext; if (C) ac = new C(); } if (ac && ac.state === 'suspended') ac.resume(); }
+  function rauschen() {
+    var len = ac.sampleRate * 2, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0), last = 0;
+    for (var i = 0; i < len; i++) { var w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; }
+    var s = ac.createBufferSource(); s.buffer = buf; s.loop = true; return s;
+  }
+  function an(name) {
+    kontext(); if (!ac || quellen[name]) return;
+    var g = ac.createGain(), nodes = [];
+    g.gain.value = 0; g.connect(ac.destination);
+    if (name === 'rauschen') { var s = rauschen(); s.connect(g); s.start(); nodes.push(s); g.gain.value = 0.25; }
+    else if (name === 'wellen') {
+      var s2 = rauschen(), f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 500;
+      var lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 0.12; lg.gain.value = 0.18; lfo.connect(lg); lg.connect(g.gain); g.gain.value = 0.22;
+      s2.connect(f); f.connect(g); s2.start(); lfo.start(); nodes.push(s2, lfo);
+    } else {
+      var o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = 174; var o2 = ac.createOscillator(); o2.type = 'sine'; o2.frequency.value = 261.6;
+      var g2 = ac.createGain(); g2.gain.value = 0.5; o.connect(g); o2.connect(g2); g2.connect(g); g.gain.value = 0.05; o.start(); o2.start(); nodes.push(o, o2);
+    }
+    quellen[name] = { g: g, nodes: nodes };
+  }
+  function aus(name) { var q = quellen[name]; if (!q) return; q.nodes.forEach(function (n) { try { n.stop(); } catch (e) {} }); q.g.disconnect(); delete quellen[name]; }
+  [['gRauschen', 'rauschen'], ['gWellen', 'wellen'], ['gTon', 'ton']].forEach(function (p) {
+    $(p[0]).addEventListener('change', function () { if (this.checked) an(p[1]); else aus(p[1]); });
+  });
+
+  tageszeit(); stimmungsknoepfe('vorher'); stimmungsknoepfe('nachher'); serieZeigen();
+  var letzte = lade('letzte'); if (letzte) { var t = letzte.split('|'); if (t[0] && t[1]) $('rueckblick').textContent = 'Letzte Sitzung: ' + t[0] + ' → ' + t[1]; }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fünf-Buchstaben-Rätsel</title>
+<style>
+  :root { --gruen:#2e7d32; --gelb:#b7791f; --grau:#6b7280; --rand:#9aa5b1; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui,-apple-system,"Segoe UI",Arial,sans-serif; background:#f5f7fa; color:#1f2933; }
+  main { max-width:480px; margin:0 auto; padding:12px 12px 28px; text-align:center; }
+  h1 { font-size:1.3rem; margin:4px 0; }
+  .zeile-oben { display:flex; justify-content:space-between; align-items:center; }
+  .klein { font-size:.85rem; padding:6px 12px; min-height:36px; }
+  #meldung { min-height:1.6em; font-weight:600; margin:6px 0; }
+  #raster { display:grid; grid-template-rows:repeat(6,1fr); gap:6px; margin:6px auto 14px; max-width:340px; }
+  .zeile { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; }
+  .feld { aspect-ratio:1; border:2px solid var(--rand); background:#fff; display:flex; align-items:center; justify-content:center; font-size:1.8rem; font-weight:700; position:relative; border-radius:6px; }
+  .feld.voll { border-color:#52606d; }
+  .feld .marke { position:absolute; top:2px; right:5px; font-size:.7rem; font-weight:700; }
+  .gruen { background:var(--gruen); border-color:var(--gruen); color:#fff; }
+  .gelb { background:var(--gelb); border-color:var(--gelb); color:#fff; }
+  .grau { background:var(--grau); border-color:var(--grau); color:#fff; }
+  #tastatur { display:flex; flex-direction:column; gap:6px; align-items:center; }
+  .reihe { display:flex; gap:5px; justify-content:center; width:100%; }
+  .taste { flex:1; max-width:42px; min-height:52px; font:inherit; font-weight:700; border:1px solid #b6bfc9; background:#e4e9ef; border-radius:6px; cursor:pointer; padding:0; }
+  .taste.breit { max-width:64px; flex:1.5; font-size:.8rem; }
+  button { font:inherit; cursor:pointer; }
+  button:focus-visible { outline:3px solid #1d4ed8; outline-offset:2px; }
+  .aktion { margin-top:14px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .aktion button, .klein { background:#fff; border:2px solid #1d4ed8; color:#1d4ed8; border-radius:8px; font-weight:600; padding:10px 16px; }
+  #statistik { background:#fff; border:1px solid #d5dbe3; border-radius:10px; padding:14px; margin-top:14px; text-align:left; }
+  #statistik[hidden], #teilen[hidden] { display:none; }
+  .legende { font-size:.8rem; color:#52606d; margin-top:10px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="zeile-oben"><h1>Fünf-Buchstaben-Rätsel</h1><button class="klein" id="statBtn" type="button">Statistik</button></div>
+  <div id="meldung" role="status" aria-live="polite"></div>
+  <div id="raster" aria-label="Rateraster"></div>
+  <div id="tastatur"></div>
+  <div class="legende">✓ richtig platziert · ● im Wort, falscher Platz · × nicht im Wort</div>
+  <div class="aktion"><button id="teilen" type="button" hidden>Ergebnis kopieren</button><button id="neu" type="button">Neues Spiel</button></div>
+  <section id="statistik" hidden aria-label="Statistik"></section>
+</main>
+<script>
+(function () {
+  var WOERTER = "ALARM APFEL BAUCH BAUER BIRNE BLATT BLUME BRIEF BRUST BUSCH DACHS DECKE DRAHT EIMER ENGEL FARBE FEUER FLUSS FRAGE GABEL GEIST HAFEN HEUTE HONIG INSEL KARTE KATZE KERZE KLEID KRAFT LAMPE LEBEN LICHT MAUER MILCH MONAT MUSIK NACHT NADEL NEBEL NUDEL OFFEN PFERD PLATZ PUNKT RADIO REGEN REISE ROBBE SALAT SCHAF SCHAL SEIDE SONNE SPIEL STEIN STERN STROM STUHL TASSE TEICH TIGER TISCH TRAUM VOGEL WAGEN WELLE WIESE WOLKE WURST ZEBRA ZIEGE ZWERG ANGST BRAUT DAUER DRUCK FEIND FERNE GRUND HAUPT KABEL KAMEL KANAL KNOPF KOHLE KRONE KUGEL LAUBE LEHRE LINSE MAGEN MESSE OZEAN PAUSE PERLE PIRAT RAUPE RINDE RUDER".split(" ");
+  var $ = function (id) { return document.getElementById(id); };
+  var ziel, reihe, spalte, versuche, zustand, farben;
+  var TASTEN = ["QWERTZUIOP", "ASDFGHJKL", "YXCVBNM"];
+
+  // Statistik steckt in den Parametern der Webadresse: ?s=Spiele&w=Siege
+  function leseStat() {
+    var p = new URLSearchParams(location.search);
+    var s = parseInt(p.get('s'), 10), w = parseInt(p.get('w'), 10);
+    return { spiele: isNaN(s) || s < 0 ? 0 : s, siege: isNaN(w) || w < 0 ? 0 : w };
+  }
+  function schreibeStat(st) {
+    var p = new URLSearchParams(location.search);
+    p.set('s', st.spiele); p.set('w', st.siege);
+    try { history.replaceState(null, '', location.pathname + '?' + p.toString()); } catch (e) {}
+  }
+  function zeigeStat() {
+    var st = leseStat(), quote = st.spiele ? Math.round(100 * st.siege / st.spiele) : 0;
+    var el = $('statistik');
+    el.innerHTML = '<strong>Statistik</strong><br>Spiele: ' + st.spiele + '<br>Siege: ' + st.siege + '<br>Siegquote: ' + quote + ' %<p class="legende">Die Zahlen stehen in der Webadresse. Wer die Adresse als Lesezeichen speichert, behält sie.</p>';
+  }
+
+  function neuesSpiel() {
+    ziel = WOERTER[Math.floor(Math.random() * WOERTER.length)];
+    reihe = 0; spalte = 0; versuche = []; zustand = 'läuft'; farben = {};
+    $('meldung').textContent = ''; $('teilen').hidden = true;
+    var r = $('raster'); r.innerHTML = '';
+    for (var i = 0; i < 6; i++) {
+      var z = document.createElement('div'); z.className = 'zeile'; z.setAttribute('role', 'row');
+      for (var j = 0; j < 5; j++) { var f = document.createElement('div'); f.className = 'feld'; f.id = 'f' + i + j; z.appendChild(f); }
+      r.appendChild(z);
+    }
+    document.querySelectorAll('.taste[data-b]').forEach(function (t) { t.className = 'taste'; t.removeAttribute('aria-label'); });
+  }
+  function baueTastatur() {
+    var t = $('tastatur'); t.innerHTML = '';
+    TASTEN.forEach(function (zeile, i) {
+      var d = document.createElement('div'); d.className = 'reihe';
+      if (i === 2) d.appendChild(taste('ENTER', 'Enter', true));
+      zeile.split('').forEach(function (b) { d.appendChild(taste(b, b, false)); });
+      if (i === 2) d.appendChild(taste('BACK', '⌫', true));
+      t.appendChild(d);
+    });
+  }
+  function taste(wert, text, breit) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'taste' + (breit ? ' breit' : '');
+    b.textContent = text; if (!breit) b.setAttribute('data-b', wert); else b.setAttribute('aria-label', wert === 'ENTER' ? 'Eingabe' : 'Löschen');
+    b.addEventListener('click', function () { eingabe(wert); });
+    return b;
+  }
+
+  function auswerten(wort) {
+    var res = ['grau', 'grau', 'grau', 'grau', 'grau'], rest = {};
+    for (var i = 0; i < 5; i++) {
+      if (wort[i] === ziel[i]) res[i] = 'gruen'; else rest[ziel[i]] = (rest[ziel[i]] || 0) + 1;
+    }
+    for (var j = 0; j < 5; j++) {
+      if (res[j] === 'gruen') continue;
+      if (rest[wort[j]] > 0) { res[j] = 'gelb'; rest[wort[j]]--; }
+    }
+    return res;
+  }
+  var RANG = { grau: 1, gelb: 2, gruen: 3 };
+  var SYM = { gruen: '✓', gelb: '●', grau: '×' };
+
+  function eingabe(w) {
+    if (zustand !== 'läuft') return;
+    if (w === 'BACK') { if (spalte > 0) { spalte--; var f = $('f' + reihe + spalte); f.textContent = ''; f.classList.remove('voll'); } return; }
+    if (w === 'ENTER') { abschicken(); return; }
+    if (spalte < 5) { var feld = $('f' + reihe + spalte); feld.textContent = w; feld.classList.add('voll'); spalte++; }
+  }
+  function abschicken() {
+    if (spalte < 5) { $('meldung').textContent = 'Zu wenige Buchstaben.'; return; }
+    var wort = ''; for (var i = 0; i < 5; i++) wort += $('f' + reihe + i).textContent;
+    if (WOERTER.indexOf(wort) < 0) { $('meldung').textContent = 'Nicht in der Wortliste.'; return; }
+    $('meldung').textContent = '';
+    var res = auswerten(wort); versuche.push(res);
+    for (var j = 0; j < 5; j++) {
+      var f = $('f' + reihe + j); f.classList.add(res[j]);
+      var m = document.createElement('span'); m.className = 'marke'; m.textContent = SYM[res[j]]; f.appendChild(m);
+      var b = wort[j];
+      if (!farben[b] || RANG[res[j]] > RANG[farben[b]]) farben[b] = res[j];
+      var t = document.querySelector('.taste[data-b="' + b + '"]');
+      if (t) { t.className = 'taste ' + farben[b]; t.setAttribute('aria-label', b + ', ' + { gruen: 'richtig platziert', gelb: 'im Wort', grau: 'nicht im Wort' }[farben[b]]); }
+    }
+    var st = leseStat();
+    if (wort === ziel) { zustand = 'gewonnen'; st.spiele++; st.siege++; schreibeStat(st); $('meldung').textContent = 'Geschafft in ' + (reihe + 1) + ' Versuch' + (reihe ? 'en' : '') + '!'; $('teilen').hidden = false; zeigeStat(); return; }
+    reihe++; spalte = 0;
+    if (reihe === 6) { zustand = 'verloren'; st.spiele++; schreibeStat(st); $('meldung').textContent = 'Leider nicht. Das Wort war ' + ziel + '.'; $('teilen').hidden = false; zeigeStat(); }
+  }
+  function emojiText() {
+    var sym = { gruen: '🟩', gelb: '🟨', grau: '⬜' };
+    var kopf = 'Fünf-Buchstaben-Rätsel ' + (zustand === 'gewonnen' ? versuche.length : 'X') + '/6';
+    return kopf + '\n' + versuche.map(function (z) { return z.map(function (c) { return sym[c]; }).join(''); }).join('\n');
+  }
+  $('teilen').addEventListener('click', function () {
+    var text = emojiText();
+    function fertig() { $('meldung').textContent = 'Ergebnis kopiert.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(fertig, function () { window.prompt('Zum Kopieren:', text); });
+    else window.prompt('Zum Kopieren:', text);
+  });
+  $('neu').addEventListener('click', neuesSpiel);
+  $('statBtn').addEventListener('click', function () { var s = $('statistik'); zeigeStat(); s.hidden = !s.hidden; });
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Enter') { if (document.activeElement && document.activeElement.tagName === 'BUTTON') return; eingabe('ENTER'); }
+    else if (e.key === 'Backspace') eingabe('BACK');
+    else if (/^[a-zA-Z]$/.test(e.key)) eingabe(e.key.toUpperCase());
+  });
+  baueTastatur(); neuesSpiel();
+})();
+</script>
+</body>
+</html>

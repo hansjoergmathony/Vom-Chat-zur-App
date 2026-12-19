@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rezept-Würfel</title>
+<style>
+  :root { --text:#2a2118; --akzent:#c2410c; --papier:#fffaf3; --linie:#e5d6c3; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Georgia,"Times New Roman",serif; background:#f6efe5; color:var(--text); line-height:1.55; }
+  main { max-width:640px; margin:0 auto; padding:18px 14px 36px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; text-align:center; }
+  .sub { text-align:center; color:#6b5a48; margin:0 0 14px; }
+  button { font:inherit; cursor:pointer; }
+  button:focus-visible { outline:3px solid #1d4ed8; outline-offset:2px; }
+  #wuerfel { display:block; margin:0 auto 16px; background:var(--akzent); color:#fff; border:0; border-radius:10px; padding:14px 26px; font-size:1.15rem; font-weight:700; min-height:48px; font-family:system-ui,Arial,sans-serif; }
+  #wuerfel:hover { background:#9a3412; }
+  .karte { background:var(--papier); border:1px solid var(--linie); border-radius:12px; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  .karte h2 { margin:0; font-size:1.5rem; }
+  .meta { color:#6b5a48; margin:4px 0 14px; font-family:system-ui,Arial,sans-serif; font-size:.95rem; }
+  .portionen { display:flex; align-items:center; gap:10px; margin:10px 0 14px; font-family:system-ui,Arial,sans-serif; flex-wrap:wrap; }
+  .portionen button { width:44px; height:44px; border-radius:50%; border:2px solid var(--akzent); background:#fff; color:var(--akzent); font-size:1.4rem; font-weight:700; line-height:1; }
+  .portionen output { min-width:7ch; text-align:center; font-weight:700; font-size:1.1rem; }
+  h3 { font-size:1.05rem; margin:14px 0 6px; font-family:system-ui,Arial,sans-serif; }
+  ul, ol { margin:0; padding-left:1.3em; }
+  li { margin:3px 0; }
+  .sterne { display:flex; gap:4px; align-items:center; font-family:system-ui,Arial,sans-serif; }
+  .stern { background:none; border:0; font-size:2rem; line-height:1; color:#b9a88f; padding:2px 4px; min-width:44px; min-height:44px; }
+  .stern.an { color:#e08a00; }
+  .leer { text-align:center; color:#6b5a48; padding:30px 10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🎲 Rezept-Würfel</h1>
+  <p class="sub">Lass dir ein zufälliges Rezept vorschlagen.</p>
+  <button id="wuerfel" type="button">Würfeln!</button>
+  <div id="platz" aria-live="polite"><div class="karte leer">Drück auf „Würfeln!“, um ein Rezept zu bekommen.</div></div>
+</main>
+<script>
+(function () {
+  var PRE = 'vcza-rezept-wuerfel-';
+  // Mengen gelten für 4 Portionen. u: Einheit ('' = Stück/ohne Einheit)
+  var REZEPTE = [
+    { n:'Spaghetti Aglio e Olio', h:'Italien', z:20, zut:[[400,'g','Spaghetti'],[6,'','Knoblauchzehen'],[100,'ml','Olivenöl'],[1,'','Chilischote'],[1,'Bund','Petersilie']], s:['Spaghetti in Salzwasser bissfest kochen.','Knoblauch in dünne Scheiben schneiden, im Öl sanft goldgelb braten, Chili dazugeben.','Nudeln mit etwas Kochwasser in die Pfanne geben, schwenken und mit Petersilie servieren.'] },
+    { n:'Chili con Carne', h:'Mexiko/USA', z:50, zut:[[500,'g','Hackfleisch'],[1,'Dose','Kidneybohnen (400 g)'],[1,'Dose','Mais (400 g)'],[2,'','Zwiebeln'],[400,'g','gehackte Tomaten'],[2,'TL','Paprikapulver']], s:['Zwiebeln würfeln und mit dem Hackfleisch anbraten.','Gewürze, Tomaten, Bohnen und Mais zufügen.','Etwa 30 Minuten leise köcheln lassen und abschmecken.'] },
+    { n:'Gemüse-Curry', h:'Indien', z:35, zut:[[200,'g','Basmatireis'],[400,'ml','Kokosmilch'],[300,'g','Blumenkohl'],[200,'g','Kichererbsen (abgetropft)'],[2,'EL','Currypaste'],[1,'','Zwiebel']], s:['Reis nach Packungsangabe kochen.','Zwiebel anbraten, Currypaste kurz mitrösten.','Gemüse, Kichererbsen und Kokosmilch zugeben und 15 Minuten garen. Mit dem Reis servieren.'] },
+    { n:'Pfannkuchen', h:'Deutschland', z:25, zut:[[250,'g','Mehl'],[500,'ml','Milch'],[3,'','Eier'],[1,'Prise','Salz'],[2,'EL','Butter']], s:['Mehl, Milch, Eier und Salz glatt rühren und 10 Minuten quellen lassen.','Butter in der Pfanne erhitzen und eine Kelle Teig dünn verteilen.','Von beiden Seiten goldbraun backen.'] },
+    { n:'Miso-Suppe', h:'Japan', z:15, zut:[[1,'l','Wasser'],[3,'EL','Miso-Paste'],[200,'g','Tofu'],[2,'','Frühlingszwiebeln'],[10,'g','Wakame-Algen']], s:['Wasser erhitzen, aber nicht kochen.','Tofu würfeln, mit Algen im Wasser 3 Minuten ziehen lassen.','Miso in einer Kelle Brühe auflösen, zurückgeben und mit Frühlingszwiebeln servieren.'] },
+    { n:'Griechischer Bauernsalat', h:'Griechenland', z:15, zut:[[4,'','Tomaten'],[1,'','Gurke'],[200,'g','Feta'],[1,'','rote Zwiebel'],[4,'EL','Olivenöl'],[1,'TL','Oregano']], s:['Tomaten, Gurke und Zwiebel grob schneiden.','Feta in Würfeln darauflegen.','Mit Öl und Oregano beträufeln.'] },
+    { n:'Shakshuka', h:'Nordafrika', z:30, zut:[[6,'','Eier'],[800,'g','gehackte Tomaten'],[2,'','Paprika'],[1,'','Zwiebel'],[2,'TL','Kreuzkümmel'],[2,'EL','Olivenöl']], s:['Zwiebel und Paprika im Öl anbraten.','Tomaten und Kreuzkümmel zugeben und 10 Minuten köcheln.','Mulden formen, Eier hineinschlagen und zugedeckt stocken lassen.'] },
+    { n:'Guacamole mit Tortillas', h:'Mexiko', z:15, zut:[[3,'','reife Avocados'],[1,'','Limette'],[1,'','Tomate'],[1,'','kleine Zwiebel'],[1,'Prise','Salz'],[8,'','Tortillas']], s:['Avocados zerdrücken, Limettensaft zugeben.','Tomate und Zwiebel fein würfeln und unterheben.','Mit Salz abschmecken und mit Tortillas servieren.'] },
+    { n:'Ratatouille', h:'Frankreich', z:45, zut:[[1,'','Aubergine'],[2,'','Zucchini'],[2,'','Paprika'],[400,'g','Tomaten'],[3,'EL','Olivenöl'],[2,'','Knoblauchzehen']], s:['Gemüse in Würfel schneiden.','Nacheinander in Olivenöl anbraten, Knoblauch dazugeben.','Tomaten zufügen und 25 Minuten schmoren lassen.'] },
+    { n:'Linsensuppe', h:'Deutschland', z:40, zut:[[200,'g','Tellerlinsen'],[1,'l','Gemüsebrühe'],[2,'','Möhren'],[1,'','Zwiebel'],[2,'EL','Essig'],[200,'g','Kartoffeln']], s:['Zwiebel, Möhren und Kartoffeln würfeln und anschwitzen.','Linsen und Brühe zugeben, 25 Minuten garen.','Mit Essig und Salz abschmecken.'] },
+    { n:'Hummus', h:'Libanon', z:10, zut:[[400,'g','Kichererbsen (abgetropft)'],[3,'EL','Tahini'],[1,'','Zitrone'],[1,'','Knoblauchzehe'],[4,'EL','Olivenöl'],[1,'Prise','Salz']], s:['Alle Zutaten im Mixer cremig pürieren.','Bei Bedarf etwas Wasser zugeben.','Mit einem Schuss Olivenöl servieren.'] },
+    { n:'Kaiserschmarrn', h:'Österreich', z:30, zut:[[200,'g','Mehl'],[4,'','Eier'],[400,'ml','Milch'],[2,'EL','Zucker'],[40,'g','Butter'],[50,'g','Rosinen']], s:['Eigelb, Milch und Mehl verrühren, Eiweiß mit Zucker steif schlagen und unterheben.','In Butter anbacken, wenden und mit zwei Gabeln zerreißen.','Mit Rosinen und Puderzucker servieren.'] }
+  ];
+  var aktuell = -1, portionen = 4;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function lade(k) { try { return localStorage.getItem(PRE + k); } catch (e) { return null; } }
+  function speichere(k, v) { try { localStorage.setItem(PRE + k, v); } catch (e) {} }
+
+  function formatiere(x) {
+    var r = Math.round(x * 100) / 100;
+    var s = String(r).replace('.', ',');
+    return s;
+  }
+  function menge(basis, einheit) {
+    var wert = basis * portionen / 4;
+    if (einheit === 'g' && wert >= 1000) return formatiere(wert / 1000) + ' kg';
+    if (einheit === 'ml' && wert >= 1000) return formatiere(wert / 1000) + ' l';
+    if (einheit === 'Prise') return Math.max(1, Math.round(wert)) + ' Prise' + (Math.round(wert) > 1 ? 'n' : '');
+    return formatiere(wert) + (einheit ? ' ' + einheit : '');
+  }
+  function zeige() {
+    var r = REZEPTE[aktuell], p = $('platz'); p.innerHTML = '';
+    var karte = document.createElement('article'); karte.className = 'karte';
+    var h = document.createElement('h2'); h.textContent = r.n; karte.appendChild(h);
+    var m = document.createElement('div'); m.className = 'meta'; m.textContent = 'Herkunft: ' + r.h + ' · Kochzeit: ' + r.z + ' Minuten'; karte.appendChild(m);
+
+    var pb = document.createElement('div'); pb.className = 'portionen';
+    var minus = document.createElement('button'); minus.type = 'button'; minus.textContent = '−'; minus.setAttribute('aria-label', 'Eine Portion weniger');
+    var out = document.createElement('output'); out.id = 'portionen'; out.setAttribute('aria-live', 'polite');
+    var plus = document.createElement('button'); plus.type = 'button'; plus.textContent = '+'; plus.setAttribute('aria-label', 'Eine Portion mehr');
+    pb.appendChild(minus); pb.appendChild(out); pb.appendChild(plus); karte.appendChild(pb);
+
+    var h3 = document.createElement('h3'); h3.textContent = 'Zutaten'; karte.appendChild(h3);
+    var ul = document.createElement('ul'); ul.id = 'zutaten'; karte.appendChild(ul);
+    var h4 = document.createElement('h3'); h4.textContent = 'Zubereitung'; karte.appendChild(h4);
+    var ol = document.createElement('ol'); r.s.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ol.appendChild(li); }); karte.appendChild(ol);
+
+    var h5 = document.createElement('h3'); h5.textContent = 'Deine Bewertung'; karte.appendChild(h5);
+    var st = document.createElement('div'); st.className = 'sterne'; st.setAttribute('role', 'group'); st.setAttribute('aria-label', 'Bewertung von 1 bis 5 Sternen');
+    var bew = parseInt(lade('stern-' + aktuell), 10) || 0;
+    for (var i = 1; i <= 5; i++) {
+      (function (i) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'stern' + (i <= bew ? ' an' : ''); b.textContent = '★'; b.setAttribute('aria-label', i + ' von 5 Sternen'); b.setAttribute('data-stern', i);
+        b.addEventListener('click', function () { speichere('stern-' + aktuell, i); Array.prototype.forEach.call(st.children, function (c, j) { c.classList.toggle('an', j < i); }); });
+        st.appendChild(b);
+      })(i);
+    }
+    karte.appendChild(st);
+    p.appendChild(karte);
+
+    function aktualisiere() {
+      out.textContent = portionen + (portionen === 1 ? ' Portion' : ' Portionen');
+      ul.innerHTML = '';
+      r.zut.forEach(function (z) { var li = document.createElement('li'); li.textContent = menge(z[0], z[1]) + ' ' + z[2]; ul.appendChild(li); });
+    }
+    minus.addEventListener('click', function () { if (portionen > 1) { portionen--; aktualisiere(); } });
+    plus.addEventListener('click', function () { if (portionen < 20) { portionen++; aktualisiere(); } });
+    aktualisiere();
+  }
+  $('wuerfel').addEventListener('click', function () {
+    var neu; do { neu = Math.floor(Math.random() * REZEPTE.length); } while (neu === aktuell && REZEPTE.length > 1);
+    aktuell = neu; portionen = 4; zeige();
+  });
+})();
+</script>
+</body>
+</html>

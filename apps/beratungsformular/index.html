@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neukunden-Aufnahme</title>
+<style>
+  :root { --text:#1f2933; --muted:#52606d; --line:#9aa5b1; --accent:#1d4ed8; --err:#b42318; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui,-apple-system,"Segoe UI",Arial,sans-serif; color:var(--text); background:#f5f7fa; line-height:1.5; }
+  main { max-width:560px; margin:0 auto; padding:20px 16px 40px; }
+  h1 { font-size:1.4rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 14px; }
+  .balken { height:10px; background:#dde3ea; border-radius:6px; overflow:hidden; }
+  .balken div { height:100%; width:25%; background:var(--accent); transition:width .25s; }
+  .schritt-name { margin:8px 0 14px; font-weight:600; }
+  fieldset { border:0; padding:0; margin:0; }
+  .feld { margin-bottom:16px; }
+  label { display:block; font-weight:600; margin-bottom:6px; }
+  input, select, textarea { width:100%; font:inherit; padding:12px; border:1px solid var(--line); border-radius:8px; background:#fff; min-height:48px; }
+  textarea { min-height:110px; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline:3px solid var(--accent); outline-offset:1px; }
+  .hat-fehler { border-color:var(--err); border-width:2px; }
+  .fehler { color:var(--err); font-weight:600; margin-top:5px; font-size:.95rem; }
+  .knoepfe { display:flex; gap:12px; justify-content:space-between; margin-top:22px; }
+  button { font:inherit; font-weight:600; padding:12px 22px; border-radius:8px; border:2px solid var(--accent); cursor:pointer; min-height:48px; }
+  .primaer { background:var(--accent); color:#fff; }
+  .sekundaer { background:#fff; color:var(--accent); }
+  button[hidden] { display:none; }
+  dl.zusammen { background:#fff; border:1px solid #d5dbe3; border-radius:8px; padding:14px 16px; margin:0; }
+  dl.zusammen dt { color:var(--muted); font-size:.85rem; margin-top:8px; }
+  dl.zusammen dt:first-child { margin-top:0; }
+  dl.zusammen dd { margin:0; font-weight:600; word-break:break-word; }
+  .danke { background:#e6f4ea; border:1px solid #9ad0a8; border-radius:8px; padding:18px; }
+  .note { color:var(--muted); font-size:.85rem; margin-top:18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Neukunden-Aufnahme</h1>
+  <p class="sub">Beispielformular einer erfundenen Unternehmensberatung. Es wird nichts versendet.</p>
+  <div class="balken" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="pb"><div id="pbi"></div></div>
+  <div class="schritt-name" id="sname" aria-live="polite"></div>
+
+  <form id="form" novalidate>
+    <fieldset data-schritt="1">
+      <div class="feld"><label for="name">Name *</label><input id="name" autocomplete="off" data-pflicht="Bitte gib einen Namen ein."><div class="fehler" id="e-name"></div></div>
+      <div class="feld"><label for="mail">E-Mail *</label><input id="mail" type="email" autocomplete="off" data-pflicht="Bitte gib eine E-Mail-Adresse ein." data-typ="mail"><div class="fehler" id="e-mail"></div></div>
+      <div class="feld"><label for="tel">Telefon (optional)</label><input id="tel" type="tel" autocomplete="off"></div>
+    </fieldset>
+    <fieldset data-schritt="2" hidden>
+      <div class="feld"><label for="firma">Unternehmen *</label><input id="firma" autocomplete="off" data-pflicht="Bitte gib den Namen des Unternehmens ein."><div class="fehler" id="e-firma"></div></div>
+      <div class="feld"><label for="branche">Branche *</label>
+        <select id="branche" data-pflicht="Bitte wähle eine Branche."><option value="">Bitte wählen</option><option>Handel</option><option>Industrie</option><option>Dienstleistung</option><option>Gesundheit</option><option>Sonstiges</option></select><div class="fehler" id="e-branche"></div></div>
+      <div class="feld"><label for="mitarb">Mitarbeitende (Zahl) *</label><input id="mitarb" type="number" min="1" inputmode="numeric" data-pflicht="Bitte gib die Zahl der Mitarbeitenden ein." data-typ="zahl"><div class="fehler" id="e-mitarb"></div></div>
+    </fieldset>
+    <fieldset data-schritt="3" hidden>
+      <div class="feld"><label for="thema">Thema *</label>
+        <select id="thema" data-pflicht="Bitte wähle ein Thema."><option value="">Bitte wählen</option><option>Strategie</option><option>Prozesse</option><option>Digitalisierung</option><option>Finanzen</option></select><div class="fehler" id="e-thema"></div></div>
+      <div class="feld"><label for="anliegen">Dein Anliegen *</label><textarea id="anliegen" data-pflicht="Bitte beschreibe kurz dein Anliegen."></textarea><div class="fehler" id="e-anliegen"></div></div>
+    </fieldset>
+    <fieldset data-schritt="4" hidden>
+      <dl class="zusammen" id="zus"></dl>
+      <p class="note">Prüfe deine Angaben. „Absenden“ zeigt nur eine Bestätigung.</p>
+    </fieldset>
+    <div class="danke" id="danke" hidden role="status"><strong>Danke!</strong> Das ist nur eine Demo: Deine Angaben wurden weder versendet noch gespeichert.</div>
+    <div class="knoepfe" id="knoepfe">
+      <button type="button" class="sekundaer" id="zurueck" hidden>Zurück</button>
+      <button type="button" class="primaer" id="weiter" style="margin-left:auto">Weiter</button>
+      <button type="submit" class="primaer" id="senden" hidden style="margin-left:auto">Absenden</button>
+    </div>
+  </form>
+  <p class="note">Gib hier keine echten Kunden-, Personen- oder Gesundheitsdaten ein.</p>
+</main>
+<script>
+(function () {
+  // Platzhalter: Hier könnte später ein echter Endpunkt stehen. Nie produktiv verwenden.
+  var ENDPUNKT = 'https://example.invalid/anfrage'; // wird in dieser Demo nicht aufgerufen
+
+  var namen = ['Kontakt', 'Unternehmen', 'Anliegen', 'Zusammenfassung'];
+  var schritt = 1;
+  var $ = function (id) { return document.getElementById(id); };
+  var sets = Array.prototype.slice.call(document.querySelectorAll('fieldset'));
+
+  function zeige() {
+    sets.forEach(function (s) { s.hidden = Number(s.getAttribute('data-schritt')) !== schritt; });
+    $('pbi').style.width = (schritt * 25) + '%';
+    $('pb').setAttribute('aria-valuenow', schritt);
+    $('sname').textContent = 'Schritt ' + schritt + ' von 4: ' + namen[schritt - 1];
+    $('zurueck').hidden = schritt === 1;
+    $('weiter').hidden = schritt === 4;
+    $('senden').hidden = schritt !== 4;
+    if (schritt === 4) zusammenfassung();
+  }
+  function pruefe(feld) {
+    var wert = feld.value.trim(), meldung = '';
+    if (feld.hasAttribute('data-pflicht') && !wert) meldung = feld.getAttribute('data-pflicht');
+    else if (feld.getAttribute('data-typ') === 'mail' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(wert)) meldung = 'Bitte gib eine gültige E-Mail-Adresse ein.';
+    else if (feld.getAttribute('data-typ') === 'zahl' && !(Number(wert) >= 1)) meldung = 'Bitte gib eine Zahl ab 1 ein.';
+    var f = $('e-' + feld.id);
+    if (f) f.textContent = meldung;
+    feld.classList.toggle('hat-fehler', !!meldung);
+    if (meldung) feld.setAttribute('aria-invalid', 'true'); else feld.removeAttribute('aria-invalid');
+    return !meldung;
+  }
+  function schrittGueltig() {
+    var aktuell = sets[schritt - 1], ok = true, erstes = null;
+    Array.prototype.forEach.call(aktuell.querySelectorAll('input,select,textarea'), function (f) {
+      if (!pruefe(f)) { ok = false; if (!erstes) erstes = f; }
+    });
+    if (erstes) erstes.focus();
+    return ok;
+  }
+  function zusammenfassung() {
+    var zeilen = [['Name', 'name'], ['E-Mail', 'mail'], ['Telefon', 'tel'], ['Unternehmen', 'firma'], ['Branche', 'branche'], ['Mitarbeitende', 'mitarb'], ['Thema', 'thema'], ['Anliegen', 'anliegen']];
+    var dl = $('zus'); dl.innerHTML = '';
+    zeilen.forEach(function (z) {
+      var dt = document.createElement('dt'); dt.textContent = z[0];
+      var dd = document.createElement('dd'); dd.textContent = $(z[1]).value.trim() || '–';
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+  }
+  $('weiter').addEventListener('click', function () { if (schrittGueltig()) { schritt++; zeige(); } });
+  $('zurueck').addEventListener('click', function () { schritt--; zeige(); });
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    sets.forEach(function (s) { s.hidden = true; });
+    $('knoepfe').hidden = true; $('danke').hidden = false;
+    $('pbi').style.width = '100%';
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input,select,textarea'), function (f) {
+    f.addEventListener('input', function () { if (f.classList.contains('hat-fehler')) pruefe(f); });
+  });
+  zeige();
+})();
+</script>
+</body>
+</html>

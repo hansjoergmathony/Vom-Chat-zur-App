@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taktwerk – Projektplanung für Freelancer (erfundenes Beispiel)</title>
+<style>
+  :root { --tinte:#1f3a4d; --text:#2b3a46; --muted:#5b6b78; --akzent:#2f7d6d; --akzent-dunkel:#245f53; --hell:#f3f7f6; --linie:#d5e0dd; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui,-apple-system,"Segoe UI",Arial,sans-serif; color:var(--text); line-height:1.6; background:#fff; }
+  .wrap { max-width: 980px; margin:0 auto; padding: 0 20px; }
+  header.hero { background: linear-gradient(135deg,#e6f2ef,#f4f8fb); padding: 56px 0 48px; text-align:center; }
+  .marke { font-weight:700; letter-spacing:.04em; color:var(--akzent-dunkel); }
+  h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); line-height:1.2; color:var(--tinte); margin:12px 0; }
+  .hero p { max-width:600px; margin:0 auto 24px; color:var(--muted); font-size:1.1rem; }
+  .knopf { display:inline-block; background:var(--akzent); color:#fff; padding:14px 28px; border-radius:8px; text-decoration:none; font-weight:600; border:0; font-size:1rem; cursor:pointer; min-height:44px; }
+  .knopf:hover { background:var(--akzent-dunkel); }
+  .knopf:focus-visible, summary:focus-visible, a:focus-visible { outline:3px solid #1d4ed8; outline-offset:2px; }
+  section { padding: 44px 0; }
+  h2 { color:var(--tinte); font-size:1.6rem; margin:0 0 20px; text-align:center; }
+  .reihe { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:18px; }
+  .karte { background:var(--hell); border:1px solid var(--linie); border-radius:10px; padding:20px; }
+  .karte h3 { margin:6px 0; color:var(--tinte); font-size:1.15rem; }
+  .symbol { font-size:1.8rem; }
+  .stimme blockquote { margin:0 0 10px; font-style:italic; }
+  .stimme cite { color:var(--muted); font-size:.9rem; font-style:normal; }
+  .hinweis { text-align:center; color:var(--muted); font-size:.9rem; margin-top:14px; }
+  .preise { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:18px; align-items:stretch; }
+  .stufe { border:1px solid var(--linie); border-radius:10px; padding:22px; text-align:center; background:#fff; display:flex; flex-direction:column; }
+  .stufe.empfohlen { border:2px solid var(--akzent); box-shadow:0 4px 14px rgba(47,125,109,.15); }
+  .stufe h3 { margin:0; color:var(--tinte); }
+  .preis { font-size:2rem; font-weight:700; color:var(--tinte); margin:8px 0; }
+  .preis small { font-size:.9rem; font-weight:400; color:var(--muted); }
+  .stufe ul { list-style:none; padding:0; margin:12px 0 18px; flex:1; }
+  .stufe li { padding:5px 0; border-bottom:1px solid #eef2f1; }
+  .badge { display:inline-block; background:var(--akzent); color:#fff; border-radius:20px; font-size:.75rem; padding:2px 10px; margin-bottom:6px; }
+  details { border:1px solid var(--linie); border-radius:8px; margin-bottom:10px; background:#fff; }
+  summary { cursor:pointer; padding:14px 16px; font-weight:600; color:var(--tinte); }
+  details p { margin:0; padding:0 16px 14px; }
+  footer { background:var(--tinte); color:#d6e2ea; padding:28px 0; font-size:.9rem; text-align:center; }
+  footer a { color:#fff; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="marke">TAKTWERK</div>
+    <h1>Behalte alle Projekte im Blick – ohne Tabellenchaos</h1>
+    <p>Taktwerk ist ein erfundenes Beispiel-Werkzeug für Freelancer: Aufgaben, Fristen und Rechnungen an einem ruhigen Ort.</p>
+    <a class="knopf" href="#preise">Preise ansehen</a>
+  </div>
+</header>
+
+<main>
+<section class="wrap" aria-labelledby="v">
+  <h2 id="v">Drei Gründe für Taktwerk</h2>
+  <div class="reihe">
+    <div class="karte"><div class="symbol" aria-hidden="true">🗓️</div><h3>Fristen im Griff</h3><p>Alle Termine deiner Kunden auf einer Zeitleiste, mit Erinnerung vor dem Stichtag.</p></div>
+    <div class="karte"><div class="symbol" aria-hidden="true">⏱️</div><h3>Zeit erfassen</h3><p>Starte einen Zähler mit einem Klick und sieh am Ende der Woche, wofür die Stunden draufgingen.</p></div>
+    <div class="karte"><div class="symbol" aria-hidden="true">🧾</div><h3>Rechnungen vorbereiten</h3><p>Aus erfassten Stunden entsteht ein Rechnungsentwurf, den du nur noch prüfst.</p></div>
+  </div>
+</section>
+
+<section style="background:var(--hell)">
+  <div class="wrap" aria-labelledby="k">
+    <h2 id="k">Kundenstimmen</h2>
+    <div class="reihe">
+      <figure class="karte stimme" style="margin:0"><blockquote>„Seit ich Taktwerk nutze, vergesse ich keine Abgabe mehr.“</blockquote><cite>– Beispielperson A, Grafikerin (erfundenes Beispiel)</cite></figure>
+      <figure class="karte stimme" style="margin:0"><blockquote>„Die Stundenübersicht spart mir jede Woche eine halbe Stunde.“</blockquote><cite>– Beispielperson B, Texter (erfundenes Beispiel)</cite></figure>
+    </div>
+    <p class="hinweis">Beide Kundenstimmen sind erfunden und dienen nur als Beispiel.</p>
+  </div>
+</section>
+
+<section class="wrap" id="preise" aria-labelledby="p">
+  <h2 id="p">Preise</h2>
+  <div class="preise">
+    <div class="stufe"><h3>Start</h3><div class="preis">0 €<small> / Monat</small></div>
+      <ul><li>3 Projekte</li><li>Zeiterfassung</li><li>Fristenliste</li></ul><a class="knopf" href="#fragen">Kostenlos testen</a></div>
+    <div class="stufe empfohlen"><span class="badge">Beliebt</span><h3>Solo</h3><div class="preis">9 €<small> / Monat</small></div>
+      <ul><li>Unbegrenzt Projekte</li><li>Rechnungsentwürfe</li><li>Wochenbericht</li></ul><a class="knopf" href="#fragen">Solo wählen</a></div>
+    <div class="stufe"><h3>Studio</h3><div class="preis">19 €<small> / Monat</small></div>
+      <ul><li>Alles aus Solo</li><li>Bis zu 5 Personen</li><li>Gemeinsame Kundenliste</li></ul><a class="knopf" href="#fragen">Studio wählen</a></div>
+  </div>
+  <p class="hinweis">Beispielpreise für ein erfundenes Produkt.</p>
+</section>
+
+<section style="background:var(--hell)" id="fragen">
+  <div class="wrap" style="max-width:720px" aria-labelledby="f">
+    <h2 id="f">Häufige Fragen</h2>
+    <details><summary>Brauche ich ein Konto?</summary><p>In diesem Beispiel nicht: Die Seite hat keine Anmeldung und sendet nichts.</p></details>
+    <details><summary>Kann ich jederzeit kündigen?</summary><p>Ja, im Beispiel gilt eine monatliche Kündigung ohne Frist.</p></details>
+    <details><summary>Funktioniert es auf dem Handy?</summary><p>Ja. Verkleinere das Fenster: Die Spalten rutschen untereinander und bleiben lesbar.</p></details>
+    <details><summary>Ist das ein echtes Produkt?</summary><p>Nein. Taktwerk, die Preise und die Stimmen sind erfunden und dienen als Vorlage zum Nachbauen.</p></details>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Taktwerk (erfundenes Beispiel) · Dies ist eine Vorlage, kein echtes Angebot.</div></footer>
+</body>
+</html>

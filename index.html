@@ -1,64 +1,302 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prompts zum Buch: Vom Chat zur App</title>
-<style>
-:root{color-scheme:light dark}
-body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem}
-h1{line-height:1.2}h2{margin-top:2.5rem;border-bottom:2px solid;font-size:1.25rem}h3{font-size:1rem;margin-bottom:.4rem}
-pre{white-space:pre-wrap;background:rgba(127,127,127,.14);padding:.8rem;border-radius:6px;font-size:.9rem}
-button{font:inherit;padding:.35rem .9rem;cursor:pointer}footer{margin-top:3rem;font-size:.85rem;border-top:1px solid;padding-top:1rem}
-</style></head><body>
-<h1>Vom Chat zur App</h1>
-<p>Claude Artefakte in der Praxis</p>
-<p>Alle Prompts zum Buch. Stand: 15.12.2026. Dieses Angebot ist nicht von Anthropic autorisiert, gesponsert oder geprüft.</p>
-<h2 id="k1">Kapitel 1: Einführung &amp; Grundlagen – Was sind Claude Artefakte?</h2>
-<section><h3>Praxisbeispiel 1: Erstellung einer Onboarding-Checkliste (Docs)</h3><pre id="p0">Erstelle mir bitte ein übersichtliches Dokument-Artefakt für das Onboarding neuer Mitarbeiter im Marketing. 
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vom Chat zur App – Prompts und Beispiel-Apps zum Buch</title>
+<meta name="description" content="Begleitseite zum Buch Vom Chat zur App: alle Prompts zum Kopieren und zwölf Beispiel-Apps zum Ausprobieren.">
+<link rel="canonical" href="https://www.vomchatzurapp.de/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="kopf-innen">
+    <a class="marke" href="index.html">
+      <span class="marke-titel">Vom Chat zur App</span>
+      <span class="marke-unter">Claude Artefakte in der Praxis</span>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="index.html" aria-current="page">Prompts</a>
+      <a href="beispiele/">Beispiel-Apps</a>
+      <a href="beispiele/#begleitprojekt">Begleitprojekt</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="inhalt">
+  <section class="hero" id="start">
+    <p class="kicker">Begleitseite zum Buch</p>
+    <h1>Vom Chat zur App</h1>
+    <p class="lead">Hier findest du alle Prompts aus dem Buch. Kopiere einen Auftrag, füge ihn in Claude ein und vergleiche dein Ergebnis. Die Beispiel-Apps kannst du direkt im Browser ausprobieren.</p>
+    <div class="aktionen">
+      <a class="btn btn-haupt" href="#prompts">Zu den Prompts</a>
+      <a class="btn" href="beispiele/">Beispiel-Apps ausprobieren</a>
+    </div>
+    <div class="schritte">
+      <div class="schritt"><strong>1. Prompt kopieren</strong><span class="meta">Wähle das passende Beispiel und kopiere den Auftrag.</span></div>
+      <div class="schritt"><strong>2. In Claude einfügen</strong><span class="meta">Öffne einen neuen Chat und sende den Prompt unverändert.</span></div>
+      <div class="schritt"><strong>3. Ergebnis prüfen</strong><span class="meta">Teste die App und verfeinere sie mit einem kurzen Folgeauftrag.</span></div>
+    </div>
+    <p class="meta">Stand der Prompts: 15.12.2026</p>
+  </section>
+
+  <section class="abschnitt" id="apps">
+    <h2>Zum Ausprobieren</h2>
+    <p>Diese Beispiel-Apps aus Kapitel 10 kannst du direkt öffnen. Dein eigenes Ergebnis in Claude darf etwas anders aussehen.</p>
+    <div class="app-raster">
+      <a class="app-karte" href="beispiele/kreditrechner/"><span class="app-nr">Beispiel 2</span><strong>Kreditrechner</strong><span class="meta">Monatsrate und Zinskosten eines Darlehens ausrechnen.</span></a>
+      <a class="app-karte" href="beispiele/landingpage/"><span class="app-nr">Beispiel 5</span><strong>Landingpage</strong><span class="meta">Ein erfundenes Werkzeug klar und ruhig vorstellen.</span></a>
+      <a class="app-karte" href="beispiele/rezept-wuerfel/"><span class="app-nr">Beispiel 8</span><strong>Rezept-Würfel</strong><span class="meta">Ein zufälliges Rezept wählen und Portionen umrechnen.</span></a>
+      <a class="app-karte" href="beispiele/atempause/"><span class="app-nr">Beispiel 10</span><strong>Atempause</strong><span class="meta">Kurze Atemübungen mit einem ruhigen Kreis.</span></a>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="prompts">
+    <h2>Alle Prompts zum Buch</h2>
+    <div class="suche-kasten">
+      <label for="suche">Prompt suchen</label>
+      <input id="suche" type="search" placeholder="Zum Beispiel Metronom, Kreditrechner oder Fehler" autocomplete="off">
+      <nav class="kapitel-nav" aria-label="Kapitel"><a href="#k1">1</a>
+<a href="#k2">2</a>
+<a href="#k3">3</a>
+<a href="#k4">4</a>
+<a href="#k5">5</a>
+<a href="#k6">6</a>
+<a href="#k7">7</a>
+<a href="#k8">8</a>
+<a href="#k9">9</a>
+<a href="#k10">10</a>
+<a href="#k11">11</a>
+<a href="#k12">12 (für Entwickler)</a>
+<a href="#k13">13 (für Entwickler)</a>
+<a href="#k14">14</a>
+<a href="#anhangc">Anh. C</a>
+<a href="#anhangd">Anh. D</a></nav>
+    </div>
+    <p class="leer meta" id="suche-leer" hidden>Kein Prompt passt zu dieser Suche.</p>
+    <section class="kapitel" id="k1">
+<h2>Kapitel 1: Einführung &amp; Grundlagen – Was sind Claude Artefakte?</h2>
+
+<article class="prompt-karte">
+<h3>Praxisbeispiel 1: Erstellung einer Onboarding-Checkliste (Docs)</h3>
+<p class="vorschau">Erstelle mir bitte ein übersichtliches Dokument-Artefakt für das Onboarding neuer Mitarbeiter im Marketing. Gliedere die Checkliste nach: 1. Vor de…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p0">Erstelle mir bitte ein übersichtliches Dokument-Artefakt für das Onboarding neuer Mitarbeiter im Marketing. 
 Gliedere die Checkliste nach:
 1. Vor dem 1. Arbeitstag (IT-Zugänge, Willkommens-Mail)
 2. Woche 1: Grundlagen &amp; Teamkennenlernen
 3. Monat 1: Erste eigene Projekte
-Formatiere das Ganze mit sauberen Überschriften, Tabellen und Checkboxen.</pre><button type="button" data-p="p0">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 2: Interaktiver Urlaubs-Kostenrechner (Web-App)</h3><pre id="p1">Baue mir ein interaktives Artefakt als Web-App: Einen Urlaubs-Kostenrechner.
+Formatiere das Ganze mit sauberen Überschriften, Tabellen und Checkboxen.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p0">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 2: Interaktiver Urlaubs-Kostenrechner (Web-App)</h3>
+<p class="vorschau">Baue mir ein interaktives Artefakt als Web-App: Einen Urlaubs-Kostenrechner. Ich möchte Eingabefelder für Flugkosten, Hotelkosten pro Nacht, Anzahl…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p1">Baue mir ein interaktives Artefakt als Web-App: Einen Urlaubs-Kostenrechner.
 Ich möchte Eingabefelder für Flugkosten, Hotelkosten pro Nacht, Anzahl der Nächte und Verpflegungsbudget pro Tag haben.
-Die Anwendung soll automatisch die Gesamtsumme berechnen und grafisch als Balkendiagramm aufschlüsseln.</pre><button type="button" data-p="p1">Prompt kopieren</button></section>
-<section><h3>Übungsaufgabe 1.1: Unstrukturierte Notizen umwandeln</h3><pre id="p2">Wandle diese Notizen in ein sauberes Protokoll-Artefakt mit Aufgabenmatrix und Terminen um.
-Meeting 12. Mai: Projekt Alpha verschoben auf Juni. Budget von 10k auf 12k erhöht. Thomas übernimmt Design, Sarah macht Text. Nächster Call am Donnerstag 10 Uhr.</pre><button type="button" data-p="p2">Prompt kopieren</button></section>
-<section><h3>Übungsaufgabe 1.2: Eigene Rechner-App bauen</h3><pre id="p3">Baue ein einfaches Artefakt-Tool: Ein Eingabefeld für Kilometer, das sofort den Wert in Meilen umrechnet (Faktor 0.621371).</pre><button type="button" data-p="p3">Prompt kopieren</button></section>
-<section><h3>Projektstart: Das erste Metronom</h3><pre id="p4">Baue mir ein Metronom als Artefakt.</pre><button type="button" data-p="p4">Prompt kopieren</button></section>
-<h2 id="k2">Kapitel 2: Gut prompten – So bekommst du, was du meinst</h2>
-<section><h3>Schritt 4: Den guten Auftrag aufbewahren</h3><pre id="p5">Fasse die Anforderungen an dieses Artefakt in einem einzigen Auftrag zusammen, mit dem ich es später neu bestellen kann.</pre><button type="button" data-p="p5">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 1: Das Metronom, jetzt mit vier Bausteinen</h3><pre id="p6">Baue mir ein Metronom als interaktives Artefakt.
+Die Anwendung soll automatisch die Gesamtsumme berechnen und grafisch als Balkendiagramm aufschlüsseln.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p1">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Übungsaufgabe 1.1: Unstrukturierte Notizen umwandeln</h3>
+<p class="vorschau">Wandle diese Notizen in ein sauberes Protokoll-Artefakt mit Aufgabenmatrix und Terminen um. Meeting 12. Mai: Projekt Alpha verschoben auf Juni. Bud…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p2">Wandle diese Notizen in ein sauberes Protokoll-Artefakt mit Aufgabenmatrix und Terminen um.
+Meeting 12. Mai: Projekt Alpha verschoben auf Juni. Budget von 10k auf 12k erhöht. Thomas übernimmt Design, Sarah macht Text. Nächster Call am Donnerstag 10 Uhr.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p2">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Übungsaufgabe 1.2: Eigene Rechner-App bauen</h3>
+<p class="vorschau">Baue ein einfaches Artefakt-Tool: Ein Eingabefeld für Kilometer, das sofort den Wert in Meilen umrechnet (Faktor 0.621371).</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p3">Baue ein einfaches Artefakt-Tool: Ein Eingabefeld für Kilometer, das sofort den Wert in Meilen umrechnet (Faktor 0.621371).</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p3">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Projektstart: Das erste Metronom</h3>
+<p class="vorschau">Baue mir ein Metronom als Artefakt.</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p4">Baue mir ein Metronom als Artefakt.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p4">Prompt kopieren</button></div>
+</article>
+</section>
+<section class="kapitel" id="k2">
+<h2>Kapitel 2: Gut prompten – So bekommst du, was du meinst</h2>
+
+<article class="prompt-karte">
+<h3>Schritt 4: Den guten Auftrag aufbewahren</h3>
+<p class="vorschau">Fasse die Anforderungen an dieses Artefakt in einem einzigen Auftrag zusammen, mit dem ich es später neu bestellen kann.</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p5">Fasse die Anforderungen an dieses Artefakt in einem einzigen Auftrag zusammen, mit dem ich es später neu bestellen kann.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p5">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 1: Das Metronom, jetzt mit vier Bausteinen</h3>
+<p class="vorschau">Baue mir ein Metronom als interaktives Artefakt. Ziel: Ich übe allein am Schreibtisch Gitarre und brauche einen verlässlichen Takt. Inhalte: Tempo…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p6">Baue mir ein Metronom als interaktives Artefakt.
 Ziel: Ich übe allein am Schreibtisch Gitarre und brauche einen verlässlichen Takt.
 Inhalte: Tempo von 40 bis 200 Schlägen pro Minute, einstellbar mit Schieberegler und Plus-/Minus-Tasten. Takt wählbar (3/4, 4/4, 6/8). Der erste Schlag jedes Takts klingt anders als die übrigen.
 Oberfläche: Die Tempozahl groß in der Mitte. Zwei große Tasten Start und Stopp. Ein Blinkpunkt zeigt jeden Schlag. Dunkles Design, gut lesbar aus einem Meter Abstand.
-Grenzen: Nur ein Bildschirm, keine Anmeldung, keine Werbung.</pre><button type="button" data-p="p6">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 2: Verfeinern statt neu bestellen</h3><pre id="p7">Ändere bitte nur zwei Dinge: Mach den Klickton weicher und tiefer. Vergrößere die Tasten Start und Stopp auf mindestens die doppelte Größe. Alles andere soll unverändert bleiben.</pre><button type="button" data-p="p7">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 3: Ein Beispiel mitgeben</h3><pre id="p8">Baue mir eine Übungsliste als Tabelle. Jede Zeile hat Datum, Übung, Dauer in Minuten und eine Notiz. Beispielzeile:
+Grenzen: Nur ein Bildschirm, keine Anmeldung, keine Werbung.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p6">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 2: Verfeinern statt neu bestellen</h3>
+<p class="vorschau">Ändere bitte nur zwei Dinge: Mach den Klickton weicher und tiefer. Vergrößere die Tasten Start und Stopp auf mindestens die doppelte Größe. Alles a…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p7">Ändere bitte nur zwei Dinge: Mach den Klickton weicher und tiefer. Vergrößere die Tasten Start und Stopp auf mindestens die doppelte Größe. Alles andere soll unverändert bleiben.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p7">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 3: Ein Beispiel mitgeben</h3>
+<p class="vorschau">Baue mir eine Übungsliste als Tabelle. Jede Zeile hat Datum, Übung, Dauer in Minuten und eine Notiz. Beispielzeile: 12.01. | Tonleiter A-Moll | 15…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p8">Baue mir eine Übungsliste als Tabelle. Jede Zeile hat Datum, Übung, Dauer in Minuten und eine Notiz. Beispielzeile:
 12.01. | Tonleiter A-Moll | 15 | Tempo 80, sauber
-Lege drei solcher Beispielzeilen an, damit ich das Format sehe.</pre><button type="button" data-p="p8">Prompt kopieren</button></section>
-<h2 id="k3">Kapitel 3: Die 7 offiziellen Artefakt-Vorlagen im Detail</h2>
-<section><h3>Praxisbeispiel 1: Investoren-Pitch-Deck (Slides)</h3><pre id="p9">/slides Erstelle eine Präsentation mit 5 Folien für ein nachhaltiges Kaffee-Startup.
+Lege drei solcher Beispielzeilen an, damit ich das Format sehe.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p8">Prompt kopieren</button></div>
+</article>
+</section>
+<section class="kapitel" id="k3">
+<h2>Kapitel 3: Die 7 offiziellen Artefakt-Vorlagen im Detail</h2>
+
+<article class="prompt-karte">
+<h3>Praxisbeispiel 1: Investoren-Pitch-Deck (Slides)</h3>
+<p class="vorschau">/slides Erstelle eine Präsentation mit 5 Folien für ein nachhaltiges Kaffee-Startup. Folie 1: Titel &amp; Mission Folie 2: Das Problem (Einwegbecher) F…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p9">/slides Erstelle eine Präsentation mit 5 Folien für ein nachhaltiges Kaffee-Startup.
 Folie 1: Titel &amp; Mission
 Folie 2: Das Problem (Einwegbecher)
 Folie 3: Unsere Lösung (Pfand-System)
 Folie 4: Marktpotenzial &amp; Zahlen
 Folie 5: Team &amp; Kontakt
-Formatiere das Design modern in Grün- und Erdtönen.</pre><button type="button" data-p="p9">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 2: Wettbewerbs-Matrix (Sheets)</h3><pre id="p10">Erstelle mit Claude Sheets eine detaillierte Wettbewerbs-Matrix für 4 führende Projektmanagement-Tools (Asana, Trello, Monday, Jira).
+Formatiere das Design modern in Grün- und Erdtönen.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p9">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 2: Wettbewerbs-Matrix (Sheets)</h3>
+<p class="vorschau">Erstelle mit Claude Sheets eine detaillierte Wettbewerbs-Matrix für 4 führende Projektmanagement-Tools (Asana, Trello, Monday, Jira). Spalten: Tool…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p10">Erstelle mit Claude Sheets eine detaillierte Wettbewerbs-Matrix für 4 führende Projektmanagement-Tools (Asana, Trello, Monday, Jira).
 Spalten: Tool-Name, Hauptzielgruppe, Preis pro Nutzer, Stärken, Schwächen, Eignung für KMU.
-Nenne zu jedem Preis Quelle und Abrufdatum. Schreibe „unbekannt“, wenn du keinen Beleg hast.</pre><button type="button" data-p="p10">Prompt kopieren</button></section>
-<h2 id="k4">Kapitel 4: Das Artefakt-Ökosystem – Bearbeitung, Versionierung &amp; Export</h2>
-<section><h3>4. Ergebnisse prüfen, bevor du sie weitergibst</h3><pre id="p11">Liste alle Zahlen, Preise, Namen und Zitate aus diesem Artefakt in einer Tabelle auf. Nenne zu jeder Angabe die Quelle. Markiere alles, was du nicht belegen kannst, als „unbelegt“.</pre><button type="button" data-p="p11">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 1: Gezieltes Einkürzen eines Berichts</h3><pre id="p12">Kürze diesen Abschnitt um 50% und konzentriere dich nur auf die Kernzahlen.</pre><button type="button" data-p="p12">Prompt kopieren</button></section>
-<h2 id="k5">Kapitel 5: Wenn etwas nicht klappt – Fehler finden und beheben</h2>
-<section><h3>Schritt 5: Den Fehler genau beschreiben</h3><pre id="p13">Ich klicke auf Start. Erwartet habe ich einen Klick im Takt der eingestellten Geschwindigkeit. Stattdessen blinkt der Punkt, aber es ist nichts zu hören. Prüfe den Code auf die Ursache, erkläre sie in zwei Sätzen und liefere eine korrigierte Version. Aussehen und Funktionen sollen unverändert bleiben.</pre><button type="button" data-p="p13">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 1: Das Metronom bleibt stumm</h3><pre id="p14">Das Metronom blinkt beim Start im richtigen Tempo, aber ich höre keinen Ton. Prüfe, ob der Ton erst nach einem Klick des Nutzers gestartet werden muss, und korrigiere das, falls es die Ursache ist. Sage mir danach in einem Satz, was die Ursache war.</pre><button type="button" data-p="p14">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 2: Eine Fehlerbeschreibung verbessern</h3><pre id="p15">Im Übungslog trage ich Datum, Übung und Minuten ein und klicke auf Speichern. Erwartet habe ich eine neue Zeile in der Tabelle. Stattdessen bleibt die Tabelle leer, und es erscheint keine Fehlermeldung. Prüfe die Speichern-Funktion und korrigiere sie.</pre><button type="button" data-p="p15">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 3: Den Stand in einen neuen Chat mitnehmen</h3><pre id="p16">Fasse den Stand dieses Projekts für einen neuen Chat zusammen: Ziel, vorhandene Funktionen, getroffene Entscheidungen und offene Punkte, jeweils in Stichworten. Gib danach den vollständigen Code der aktuellen Version in einem Block aus.</pre><button type="button" data-p="p16">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 3: Den Stand in einen neuen Chat mitnehmen</h3><pre id="p17">Ich arbeite an einem Artefakt weiter. Hier ist der Stand mit Code: [Zusammenfassung und Code einfügen]. Veröffentliche den Code als Artefakt und ändere nichts, bevor ich es geprüft habe.</pre><button type="button" data-p="p17">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 4: Weniger Limit verbrauchen</h3><pre id="p18">Ändere bitte in einer Runde: Die Tasten sollen doppelt so groß sein, die Tempozahl soll fett erscheinen, und der Klickton soll tiefer klingen. Alles andere bleibt unverändert.</pre><button type="button" data-p="p18">Prompt kopieren</button></section>
-<h2 id="k6">Kapitel 6: Code lesen für Nicht-Programmierer – Was im Artefakt steckt</h2>
-<section><h3>Schritt 2: Die drei Teile erkennen</h3><pre id="p19">&lt;button id=&quot;schneller&quot;&gt;Schneller&lt;/button&gt;
+Nenne zu jedem Preis Quelle und Abrufdatum. Schreibe „unbekannt“, wenn du keinen Beleg hast.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p10">Prompt kopieren</button></div>
+</article>
+</section>
+<section class="kapitel" id="k4">
+<h2>Kapitel 4: Das Artefakt-Ökosystem – Bearbeitung, Versionierung &amp; Export</h2>
+
+<article class="prompt-karte">
+<h3>4. Ergebnisse prüfen, bevor du sie weitergibst</h3>
+<p class="vorschau">Liste alle Zahlen, Preise, Namen und Zitate aus diesem Artefakt in einer Tabelle auf. Nenne zu jeder Angabe die Quelle. Markiere alles, was du nich…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p11">Liste alle Zahlen, Preise, Namen und Zitate aus diesem Artefakt in einer Tabelle auf. Nenne zu jeder Angabe die Quelle. Markiere alles, was du nicht belegen kannst, als „unbelegt“.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p11">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 1: Gezieltes Einkürzen eines Berichts</h3>
+<p class="vorschau">Kürze diesen Abschnitt um 50% und konzentriere dich nur auf die Kernzahlen.</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p12">Kürze diesen Abschnitt um 50% und konzentriere dich nur auf die Kernzahlen.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p12">Prompt kopieren</button></div>
+</article>
+</section>
+<section class="kapitel" id="k5">
+<h2>Kapitel 5: Wenn etwas nicht klappt – Fehler finden und beheben</h2>
+
+<article class="prompt-karte">
+<h3>Schritt 5: Den Fehler genau beschreiben</h3>
+<p class="vorschau">Ich klicke auf Start. Erwartet habe ich einen Klick im Takt der eingestellten Geschwindigkeit. Stattdessen blinkt der Punkt, aber es ist nichts zu…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p13">Ich klicke auf Start. Erwartet habe ich einen Klick im Takt der eingestellten Geschwindigkeit. Stattdessen blinkt der Punkt, aber es ist nichts zu hören. Prüfe den Code auf die Ursache, erkläre sie in zwei Sätzen und liefere eine korrigierte Version. Aussehen und Funktionen sollen unverändert bleiben.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p13">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 1: Das Metronom bleibt stumm</h3>
+<p class="vorschau">Das Metronom blinkt beim Start im richtigen Tempo, aber ich höre keinen Ton. Prüfe, ob der Ton erst nach einem Klick des Nutzers gestartet werden m…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p14">Das Metronom blinkt beim Start im richtigen Tempo, aber ich höre keinen Ton. Prüfe, ob der Ton erst nach einem Klick des Nutzers gestartet werden muss, und korrigiere das, falls es die Ursache ist. Sage mir danach in einem Satz, was die Ursache war.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p14">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 2: Eine Fehlerbeschreibung verbessern</h3>
+<p class="vorschau">Im Übungslog trage ich Datum, Übung und Minuten ein und klicke auf Speichern. Erwartet habe ich eine neue Zeile in der Tabelle. Stattdessen bleibt…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p15">Im Übungslog trage ich Datum, Übung und Minuten ein und klicke auf Speichern. Erwartet habe ich eine neue Zeile in der Tabelle. Stattdessen bleibt die Tabelle leer, und es erscheint keine Fehlermeldung. Prüfe die Speichern-Funktion und korrigiere sie.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p15">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 3: Den Stand in einen neuen Chat mitnehmen</h3>
+<p class="vorschau">Fasse den Stand dieses Projekts für einen neuen Chat zusammen: Ziel, vorhandene Funktionen, getroffene Entscheidungen und offene Punkte, jeweils in…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p16">Fasse den Stand dieses Projekts für einen neuen Chat zusammen: Ziel, vorhandene Funktionen, getroffene Entscheidungen und offene Punkte, jeweils in Stichworten. Gib danach den vollständigen Code der aktuellen Version in einem Block aus.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p16">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 3: Den Stand in einen neuen Chat mitnehmen</h3>
+<p class="vorschau">Ich arbeite an einem Artefakt weiter. Hier ist der Stand mit Code: [Zusammenfassung und Code einfügen]. Veröffentliche den Code als Artefakt und än…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p17">Ich arbeite an einem Artefakt weiter. Hier ist der Stand mit Code: [Zusammenfassung und Code einfügen]. Veröffentliche den Code als Artefakt und ändere nichts, bevor ich es geprüft habe.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p17">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 4: Weniger Limit verbrauchen</h3>
+<p class="vorschau">Ändere bitte in einer Runde: Die Tasten sollen doppelt so groß sein, die Tempozahl soll fett erscheinen, und der Klickton soll tiefer klingen. Alle…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p18">Ändere bitte in einer Runde: Die Tasten sollen doppelt so groß sein, die Tempozahl soll fett erscheinen, und der Klickton soll tiefer klingen. Alles andere bleibt unverändert.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p18">Prompt kopieren</button></div>
+</article>
+</section>
+<section class="kapitel" id="k6">
+<h2>Kapitel 6: Code lesen für Nicht-Programmierer – Was im Artefakt steckt</h2>
+
+<article class="prompt-karte">
+<h3>Schritt 2: Die drei Teile erkennen</h3>
+<p class="vorschau">&lt;button id=&quot;schneller&quot;&gt;Schneller&lt;/button&gt; &lt;p id=&quot;tempo&quot;&gt;120&lt;/p&gt; &lt;style&gt; button { font-size: 2rem; background: navy; color: white; } &lt;/style&gt; &lt;scrip…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p19">&lt;button id=&quot;schneller&quot;&gt;Schneller&lt;/button&gt;
 &lt;p id=&quot;tempo&quot;&gt;120&lt;/p&gt;
 
 &lt;style&gt;
@@ -72,70 +310,386 @@ Nenne zu jedem Preis Quelle und Abrufdatum. Schreibe „unbekannt“, wenn du ke
     tempo = tempo + 5;
     document.getElementById(&quot;tempo&quot;).textContent = tempo;
   });
-&lt;/script&gt;</pre><button type="button" data-p="p19">Code kopieren</button></section>
-<section><h3>Praxisbeispiel 1: Code erklären lassen</h3><pre id="p20">Erkläre mir diesen Code Zeile für Zeile, als hätte ich noch nie programmiert. Sage zu jedem Teil, ob es um Struktur, Aussehen oder Verhalten geht: [Code einfügen]</pre><button type="button" data-p="p20">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 2: Eine Zahl gezielt ändern</h3><pre id="p21">In der Zeile mit tempo = tempo + 5 soll die Zahl 5 durch 10 ersetzt werden. Ändere nur das. Alles andere bleibt unverändert.</pre><button type="button" data-p="p21">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 3: Nach Internet und Speicher suchen</h3><pre id="p22">Suche im Code nach allen Stellen, die Daten aus dem Internet laden oder im Browser speichern, zum Beispiel fetch, Adressen mit https:// und localStorage. Liste jede Stelle mit einer kurzen Beschreibung und erkläre in einem Satz, wozu sie dient. Ändere nichts.</pre><button type="button" data-p="p22">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 4: Ein Wörterbuch für dein Artefakt</h3><pre id="p23">Erstelle eine Tabelle der zehn wichtigsten Wörter in diesem Code mit einer Erklärung in einem Satz und einem Hinweis, wo ich sie im Code finde: [Code einfügen]</pre><button type="button" data-p="p23">Prompt kopieren</button></section>
-<h2 id="k7">Kapitel 7: Claude Desktop Apps – Artefakte als eigenständige Programme („Install as App“)</h2>
-<section><h3>Praxisbeispiel 1: Die Meeting-Ampel</h3><pre id="p24">Baue mir eine interaktive Meeting-Ampel als Web-App mit modernem Dark-Mode UI.
+&lt;/script&gt;</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p19">Code kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 1: Code erklären lassen</h3>
+<p class="vorschau">Erkläre mir diesen Code Zeile für Zeile, als hätte ich noch nie programmiert. Sage zu jedem Teil, ob es um Struktur, Aussehen oder Verhalten geht:…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p20">Erkläre mir diesen Code Zeile für Zeile, als hätte ich noch nie programmiert. Sage zu jedem Teil, ob es um Struktur, Aussehen oder Verhalten geht: [Code einfügen]</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p20">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 2: Eine Zahl gezielt ändern</h3>
+<p class="vorschau">In der Zeile mit tempo = tempo + 5 soll die Zahl 5 durch 10 ersetzt werden. Ändere nur das. Alles andere bleibt unverändert.</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p21">In der Zeile mit tempo = tempo + 5 soll die Zahl 5 durch 10 ersetzt werden. Ändere nur das. Alles andere bleibt unverändert.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p21">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 3: Nach Internet und Speicher suchen</h3>
+<p class="vorschau">Suche im Code nach allen Stellen, die Daten aus dem Internet laden oder im Browser speichern, zum Beispiel fetch, Adressen mit https:// und localSt…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p22">Suche im Code nach allen Stellen, die Daten aus dem Internet laden oder im Browser speichern, zum Beispiel fetch, Adressen mit https:// und localStorage. Liste jede Stelle mit einer kurzen Beschreibung und erkläre in einem Satz, wozu sie dient. Ändere nichts.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p22">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 4: Ein Wörterbuch für dein Artefakt</h3>
+<p class="vorschau">Erstelle eine Tabelle der zehn wichtigsten Wörter in diesem Code mit einer Erklärung in einem Satz und einem Hinweis, wo ich sie im Code finde: [Co…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p23">Erstelle eine Tabelle der zehn wichtigsten Wörter in diesem Code mit einer Erklärung in einem Satz und einem Hinweis, wo ich sie im Code finde: [Code einfügen]</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p23">Prompt kopieren</button></div>
+</article>
+</section>
+<section class="kapitel" id="k7">
+<h2>Kapitel 7: Claude Desktop Apps – Artefakte als eigenständige Programme („Install as App“)</h2>
+
+<article class="prompt-karte">
+<h3>Praxisbeispiel 1: Die Meeting-Ampel</h3>
+<p class="vorschau">Baue mir eine interaktive Meeting-Ampel als Web-App mit modernem Dark-Mode UI. Funktionen: 1. Timer-Auswahl (15 Min, 30 Min, 60 Min). 2. Farbige An…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p24">Baue mir eine interaktive Meeting-Ampel als Web-App mit modernem Dark-Mode UI.
 Funktionen:
 1. Timer-Auswahl (15 Min, 30 Min, 60 Min).
 2. Farbige Anzeige: Bei &gt; 50% verbleibender Zeit GRÜN, bei 10-50% GELB, unter 10% ROT blinkend.
 3. Sound-Signal und optischer Alarm bei Ablauf.
-Passe das Design so an, dass es perfekt als kleine Kompakt-App im Desktop-Fenster funktioniert.</pre><button type="button" data-p="p24">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 2: Ein persönlicher Fokus- &amp; Pomodoro-Timer</h3><pre id="p25">Erstelle ein minimalistisches Pomodoro-Fokus-Widget.
-25 Minuten Fokuszeit, 5 Minuten Pause. Mit Zähler für absolvierte Einheiten am Tag und einem angenehmen Gong-Ton.</pre><button type="button" data-p="p25">Prompt kopieren</button></section>
-<section><h3>Übungsaufgabe 7.1: Deine erste eigene Desktop-App</h3><pre id="p26">Baue eine einfache Notiz-App mit 3 Farbkategorien (Gelb, Blau, Grün) und lokaler Speicherung im Fenster.</pre><button type="button" data-p="p26">Prompt kopieren</button></section>
-<h2 id="k8">Kapitel 8: Sicherheit, Berechtigungen &amp; Team-Governance</h2>
-<section><h3>Praxisbeispiel 1: Erstellung einer datenschutzkonformen Kunden-Tracker-App</h3><pre id="p27">Erstelle ein Artefakt als Kunden-Tracker-Dashboard (Design/React).
+Passe das Design so an, dass es perfekt als kleine Kompakt-App im Desktop-Fenster funktioniert.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p24">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 2: Ein persönlicher Fokus- &amp; Pomodoro-Timer</h3>
+<p class="vorschau">Erstelle ein minimalistisches Pomodoro-Fokus-Widget. 25 Minuten Fokuszeit, 5 Minuten Pause. Mit Zähler für absolvierte Einheiten am Tag und einem a…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p25">Erstelle ein minimalistisches Pomodoro-Fokus-Widget.
+25 Minuten Fokuszeit, 5 Minuten Pause. Mit Zähler für absolvierte Einheiten am Tag und einem angenehmen Gong-Ton.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p25">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Übungsaufgabe 7.1: Deine erste eigene Desktop-App</h3>
+<p class="vorschau">Baue eine einfache Notiz-App mit 3 Farbkategorien (Gelb, Blau, Grün) und lokaler Speicherung im Fenster.</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p26">Baue eine einfache Notiz-App mit 3 Farbkategorien (Gelb, Blau, Grün) und lokaler Speicherung im Fenster.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p26">Prompt kopieren</button></div>
+</article>
+</section>
+<section class="kapitel" id="k8">
+<h2>Kapitel 8: Sicherheit, Berechtigungen &amp; Team-Governance</h2>
+
+<article class="prompt-karte">
+<h3>Praxisbeispiel 1: Erstellung einer datenschutzkonformen Kunden-Tracker-App</h3>
+<p class="vorschau">Erstelle ein Artefakt als Kunden-Tracker-Dashboard (Design/React). Wichtig für Datenschutz: 1. Sämtliche Testdaten müssen anonymisiert sein (z.B. M…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p27">Erstelle ein Artefakt als Kunden-Tracker-Dashboard (Design/React).
 Wichtig für Datenschutz:
 1. Sämtliche Testdaten müssen anonymisiert sein (z.B. Max Mustermann, Firma XYZ).
 2. Füge einen klaren Hinweis-Banner oben ein: &quot;VORSICHT: Keine echten vertraulichen Personendaten eingeben.&quot;
-3. Baue eine Funktion ein, mit der man die lokal eingegebenen Daten per Klick als CSV exportieren und die Ansicht leeren kann.</pre><button type="button" data-p="p27">Prompt kopieren</button></section>
-<h2 id="k9">Kapitel 9: Gestaltung per Prompt – Lesbar, bedienbar, zugänglich</h2>
-<section><h3>Praxisbeispiel 1: Das Metronom lesbar machen</h3><pre id="p28">Ändere am Metronom nur die Gestaltung. Dunkelblauer Hintergrund, weiße Schrift, gelbe Akzentfarbe für den Blinkpunkt. Wähle die Farben mit hohem Kontrast, mindestens 4,5:1 für Text. Die Tempozahl sehr groß, lesbar aus einem Meter Abstand. Funktionen und Aufbau bleiben unverändert.</pre><button type="button" data-p="p28">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 2: Nicht nur Farbe verwenden</h3><pre id="p29">Ändere am Budgetplaner nur die Darstellung der Beträge: Einnahmen mit Pluszeichen und Pfeil nach oben, Ausgaben mit Minuszeichen und Pfeil nach unten, zusätzlich zur Farbe. Alles andere bleibt unverändert.</pre><button type="button" data-p="p29">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 3: Tasten für den Daumen</h3><pre id="p30">Mache die Tasten Start und Pause mindestens doppelt so groß und setze zwischen die Tasten genügend Abstand, damit man sie mit dem Daumen nicht verwechselt. Alles andere bleibt unverändert.</pre><button type="button" data-p="p30">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 4: Einen Stilblock anlegen</h3><pre id="p31">Fasse die Gestaltung dieses Artefakts als Stilblock in fünf Sätzen zusammen: Farben, Schrift, Größen, Abstände und Regeln zur Bedienung. Ich will den Block in künftige Aufträge einfügen.</pre><button type="button" data-p="p31">Prompt kopieren</button></section>
-<h2 id="k10">Kapitel 10: Zwölf starke Beispiel-Apps zum Nachbauen</h2>
+3. Baue eine Funktion ein, mit der man die lokal eingegebenen Daten per Klick als CSV exportieren und die Ansicht leeren kann.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p27">Prompt kopieren</button></div>
+</article>
+</section>
+<section class="kapitel" id="k9">
+<h2>Kapitel 9: Gestaltung per Prompt – Lesbar, bedienbar, zugänglich</h2>
+
+<article class="prompt-karte">
+<h3>Praxisbeispiel 1: Das Metronom lesbar machen</h3>
+<p class="vorschau">Ändere am Metronom nur die Gestaltung. Dunkelblauer Hintergrund, weiße Schrift, gelbe Akzentfarbe für den Blinkpunkt. Wähle die Farben mit hohem Ko…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p28">Ändere am Metronom nur die Gestaltung. Dunkelblauer Hintergrund, weiße Schrift, gelbe Akzentfarbe für den Blinkpunkt. Wähle die Farben mit hohem Kontrast, mindestens 4,5:1 für Text. Die Tempozahl sehr groß, lesbar aus einem Meter Abstand. Funktionen und Aufbau bleiben unverändert.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p28">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 2: Nicht nur Farbe verwenden</h3>
+<p class="vorschau">Ändere am Budgetplaner nur die Darstellung der Beträge: Einnahmen mit Pluszeichen und Pfeil nach oben, Ausgaben mit Minuszeichen und Pfeil nach unt…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p29">Ändere am Budgetplaner nur die Darstellung der Beträge: Einnahmen mit Pluszeichen und Pfeil nach oben, Ausgaben mit Minuszeichen und Pfeil nach unten, zusätzlich zur Farbe. Alles andere bleibt unverändert.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p29">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 3: Tasten für den Daumen</h3>
+<p class="vorschau">Mache die Tasten Start und Pause mindestens doppelt so groß und setze zwischen die Tasten genügend Abstand, damit man sie mit dem Daumen nicht verw…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p30">Mache die Tasten Start und Pause mindestens doppelt so groß und setze zwischen die Tasten genügend Abstand, damit man sie mit dem Daumen nicht verwechselt. Alles andere bleibt unverändert.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p30">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 4: Einen Stilblock anlegen</h3>
+<p class="vorschau">Fasse die Gestaltung dieses Artefakts als Stilblock in fünf Sätzen zusammen: Farben, Schrift, Größen, Abstände und Regeln zur Bedienung. Ich will d…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p31">Fasse die Gestaltung dieses Artefakts als Stilblock in fünf Sätzen zusammen: Farben, Schrift, Größen, Abstände und Regeln zur Bedienung. Ich will den Block in künftige Aufträge einfügen.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p31">Prompt kopieren</button></div>
+</article>
+</section>
+<section class="kapitel" id="k10">
+<h2>Kapitel 10: Zwölf starke Beispiel-Apps zum Nachbauen</h2>
 <p><a href="beispiele/">Übersicht aller Beispiel-Apps mit Proben und Demos</a></p>
-<section><h3>Beispiel-App 1: Umsatz-Diagramm</h3><pre id="p32">Baue mir ein Umsatz-Diagramm als Artefakt. Ziel: Ich vergleiche den Monatsumsatz mit dem Vorjahr. Inhalte: Ein Balkendiagramm mit dem Umsatz pro Monat und eine Linie für den Vorjahreswert, dazu ein Umschalter zwischen Absolutwerten in Euro und prozentualer Veränderung zum Vorjahr. Verwende erfundene Beispieldaten für 24 Monate. Nutze Chart.js oder eine andere Diagrammbibliothek, die im Artefakt verfügbar ist. Oberfläche: Das Diagramm füllt die Breite, der Umschalter steht darüber, die Achsen sind beschriftet. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.</pre><button type="button" data-p="p32">Prompt kopieren</button> <a href="beispiele/umsatz-diagramm/">Zur Beispiel-Seite</a></section>
-<section><h3>Beispiel-App 2: Kreditrechner</h3><pre id="p33">Baue mir einen Kreditrechner als Artefakt. Ziel: Ich rechne die Monatsrate und die Zinskosten eines Darlehens aus. Inhalte: Eingabefelder für Darlehenssumme, Zinssatz pro Jahr, Laufzeit in Jahren und eine optionale monatliche Sondertilgung. Das Artefakt zeigt Monatsrate, Gesamtzinsen, Enddatum und eine Tilgungstabelle mit einer Zeile pro Jahr (Restschuld, Zinsen, Tilgung). Oberfläche: Eingaben oben, Ergebnisse groß darunter, Beträge mit zwei Nachkommastellen und Euro-Zeichen. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, keine Finanzberatung.</pre><button type="button" data-p="p33">Prompt kopieren</button> <a href="beispiele/kreditrechner/">Zur Beispiel-Seite</a></section>
-<section><h3>Beispiel-App 3: Verkaufs-Dashboard</h3><pre id="p34">Baue mir ein Verkaufs-Dashboard als Artefakt. Ziel: Ich verschaffe mir einen Überblick über das erste Quartal. Inhalte: Erfinde Beispieldaten für drei Monate. Das Dashboard zeigt vier Kennzahlen-Karten (Umsatz, Zahl der Abschlüsse, durchschnittlicher Auftragswert, Abschlussquote), ein Liniendiagramm des Monatstrends, eine Tabelle der zehn größten Kunden und ein Trichter-Diagramm der Verkaufsstufen von der Anfrage bis zum Abschluss. Oberfläche: Karten oben, darunter Diagramm und Tabelle. Das Layout soll sich sauber auf A4 drucken und als PDF speichern lassen. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, nur erfundene Kundennamen.</pre><button type="button" data-p="p34">Prompt kopieren</button> <a href="beispiele/verkaufs-dashboard/">Zur Beispiel-Seite</a></section>
-<section><h3>Beispiel-App 4: Budgetplaner</h3><pre id="p35">Baue mir einen Budgetplaner als Artefakt. Ziel: Ich behalte Einnahmen, Ausgaben und Sparen im Blick. Inhalte: Drei Reiter: Übersicht, Ausgaben verwalten und Verlauf. Die Übersicht zeigt ein Tortendiagramm der Ausgaben nach Kategorie und einen Finanzstatus aus der Sparquote (unter 10 Prozent rot, 10 bis 20 Prozent gelb, ab 20 Prozent grün). Unter Ausgaben verwalten füge ich Einträge mit Datum, Kategorie und Betrag hinzu und lösche sie wieder. Der Verlauf zeigt Einnahmen und Ausgaben pro Monat als Balken und die Sparquote als Linie. Alle Anzeigen aktualisieren sich sofort. Verwende erfundene Beispieldaten. Oberfläche: React mit Recharts und shadcn/ui, klare Karten, Einnahmen grün, Ausgaben rot. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, keine echten Kontodaten.</pre><button type="button" data-p="p35">Prompt kopieren</button> <a href="beispiele/budgetplaner/">Zur Beispiel-Seite</a></section>
-<section><h3>Beispiel-App 5: Landingpage</h3><pre id="p36">Baue mir eine Landingpage als Artefakt. Ziel: Ich stelle ein erfundenes Projektmanagement-Werkzeug für Freelancer vor. Inhalte: Ein Kopfbereich mit Überschrift und Knopf, eine Reihe mit drei Vorzügen, zwei Kundenstimmen, ein Preisvergleich mit drei Stufen, häufige Fragen zum Aufklappen und eine Fußzeile. Kennzeichne die Kundenstimmen als erfundenes Beispiel. Oberfläche: Reines HTML und CSS, ruhige Farben, gut lesbar auch am Handy. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, keine echten Firmen- oder Personennamen.</pre><button type="button" data-p="p36">Prompt kopieren</button> <a href="beispiele/landingpage/">Zur Beispiel-Seite</a></section>
-<section><h3>Beispiel-App 6: Beratungsformular</h3><pre id="p37">Baue mir ein Formular in vier Schritten als Artefakt. Ziel: Eine Unternehmensberatung nimmt die Angaben neuer Kunden auf. Inhalte: Vier Schritte (Kontakt, Unternehmen, Anliegen, Zusammenfassung), ein Fortschrittsbalken, die Knöpfe Zurück und Weiter und eine Prüfung der Pflichtfelder in jedem Schritt. Der Knopf Absenden zeigt nur eine Bestätigung. Im Code steht ein Platzhalter für den Endpunkt, an den später gesendet werden könnte. Oberfläche: Eine Spalte, große Felder, Fehlermeldungen in Rot direkt am Feld. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, es wird nichts wirklich versendet.</pre><button type="button" data-p="p37">Prompt kopieren</button> <a href="beispiele/beratungsformular/">Zur Beispiel-Seite</a></section>
-<section><h3>Beispiel-App 7: Fünf-Buchstaben-Rätsel</h3><pre id="p38">Baue mir ein Worträtsel als Artefakt. Ziel: Ich errate ein deutsches Wort mit fünf Buchstaben in sechs Versuchen. Inhalte: Eine eigene Wortliste mit 100 deutschen Wörtern aus genau fünf Buchstaben, ein Raster mit sechs Zeilen, eine Bildschirmtastatur, die nach jedem Versuch die Buchstaben einfärbt (grün: richtig platziert, gelb: im Wort, grau: nicht im Wort), und ein Knopf, der das Ergebnis als Emoji-Quadrate zum Kopieren erzeugt. Eine Statistikseite zeigt Spiele und Siege und speichert ihre Daten in den Parametern der Webadresse. Oberfläche: Große Felder, Tastatur unten, Buchstaben auch ohne Farbe lesbar. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.</pre><button type="button" data-p="p38">Prompt kopieren</button> <a href="beispiele/fuenf-buchstaben-raetsel/">Zur Beispiel-Seite</a></section>
-<section><h3>Beispiel-App 8: Rezept-Würfel</h3><pre id="p39">Baue mir eine App namens Rezept-Würfel als Artefakt. Ziel: Ich lasse mir ein zufälliges Rezept vorschlagen. Inhalte: Mindestens zehn Rezepte aus verschiedenen Küchen mit Name, Herkunft, Kochzeit, Zutaten und Schritten. Ein Knopf wählt ein zufälliges Rezept. Ich ändere die Portionen, und die Mengen rechnen sich um. Ich bewerte das Rezept mit Sternen von 1 bis 5. Oberfläche: Große Rezeptkarte, Portionsregler mit Plus und Minus, Sterne zum Anklicken. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, keine zusätzlichen Bibliotheken.</pre><button type="button" data-p="p39">Prompt kopieren</button> <a href="beispiele/rezept-wuerfel/">Zur Beispiel-Seite</a></section>
-<section><h3>Beispiel-App 9: Pixel-Animator</h3><pre id="p40">Baue mir einen Pixel-Animator als Artefakt. Ziel: Ich zeichne kleine Pixelbilder und lasse sie als Trickfilm laufen. Inhalte: Ein Raster mit 16 mal 16 Feldern, mindestens acht Farben, die Werkzeuge Zeichnen, Radieren und Füllen, mehrere Bilder mit einer Vorschau als Endlosschleife, Kopieren und Einfügen eines Bildes, Spiegeln und eine einstellbare Geschwindigkeit. Speichern und Laden laufen über einen kurzen Textcode, den ich kopieren und wieder einfügen kann. Oberfläche: Raster groß in der Mitte, Werkzeuge und Farben links, Bilderleiste unten. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.</pre><button type="button" data-p="p40">Prompt kopieren</button> <a href="beispiele/pixel-animator/">Zur Beispiel-Seite</a></section>
-<section><h3>Beispiel-App 10: Atempause</h3><pre id="p41">Baue mir eine Atem-App namens Atempause als Artefakt. Ziel: Ich mache kurze Atemübungen. Inhalte: Drei Muster: 4-7-8, Box (viermal vier Sekunden) und gleichmäßiges Atmen, jeweils mit einem animierten Kreis, der beim Einatmen wächst und beim Ausatmen schrumpft. Dazu ein Timer für die Sitzung (1, 3 oder 5 Minuten), Schalter für Hintergrundgeräusche, die das Artefakt selbst erzeugt, eine Stimmungsauswahl vor und nach der Sitzung, ein Zähler für Tage in Folge und Farben, die zur Tageszeit passen. Oberfläche: Ruhige Farben, großer Kreis in der Mitte, Schalter klein am Rand. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, keine Gesundheitsversprechen.</pre><button type="button" data-p="p41">Prompt kopieren</button> <a href="beispiele/atempause/">Zur Beispiel-Seite</a></section>
-<section><h3>Beispiel-App 11: Zen-Garten</h3><pre id="p42">Baue mir einen Zen-Garten als Artefakt. Ziel: Ich gestalte ein ruhiges Gartenbild. Inhalte: Ein Raster mit 16 mal 16 Feldern. Ich platziere mindestens sechs Elemente als SVG-Grafiken (zum Beispiel Steine, Bambus, Moos, Laterne, Bonsai, Brücke), drehe und vergrößere oder verkleinere sie und ziehe mit einem Rechen Muster in den Sand. Dazu Rückgängig und Wiederholen, Speichern und Laden über einen Textcode, ein Wechsel zwischen Tag und Nacht und schaltbare Hintergrundgeräusche. Oberfläche: Garten groß in der Mitte, Elemente als Leiste am Rand, helle Sandfarbe. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.</pre><button type="button" data-p="p42">Prompt kopieren</button> <a href="beispiele/zen-garten/">Zur Beispiel-Seite</a></section>
-<section><h3>Beispiel-App 12: Vokabel-Karteikarten</h3><pre id="p43">Baue mir Vokabel-Karteikarten als Artefakt. Ziel: Ich lerne Wörter in mehreren Sprachen. Inhalte: Mindestens fünf Sprachen (zum Beispiel Englisch, Französisch, Spanisch, Italienisch und Latein) mit je etwa zehn Beispielkarten, geordnet nach Kategorien und Schwierigkeitsstufen. Die Karte dreht sich beim Anklicken um. Nach jeder Karte bewerte ich, wie gut ich sie wusste. Ein vereinfachtes Wiederholungsverfahren nach SuperMemo-2 entscheidet, wann die Karte wiederkommt. Es gibt einen Lernmodus und einen Quizmodus, eine Fortschrittsanzeige und die Möglichkeit, eigene Karten hinzuzufügen. Oberfläche: Große Karte in der Mitte, Bewertungstasten darunter, Sprache und Kategorie oben wählbar. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.</pre><button type="button" data-p="p43">Prompt kopieren</button> <a href="beispiele/vokabel-karteikarten/">Zur Beispiel-Seite</a></section>
-<section><h3>Baustein A: Akkordkarten</h3><pre id="p200">Baue mir Akkordkarten als Artefakt. Ziel: Ich lerne Gitarrenakkorde. Inhalte: Fünf Karten für Em, G, C, D und Am mit Griffbild aus sechs Saiten und vier Bünden. Nutze diese Griffe, von der tiefen E-Saite zur hohen e-Saite, x bedeutet nicht gespielt, 0 bedeutet leer: Em 022000, G 320003, C x32010, D xx0232, Am x02210. Oberfläche: Karten nebeneinander, Name groß über dem Griffbild, schwarze Punkte für gegriffene Töne. Grenzen: Nur Schwarz und Weiß, keine Anmeldung, keine Werbung, keine externen Daten.</pre><button type="button" data-p="p200">Prompt kopieren</button> <a href="begleitprojekt/akkordkarten/">Zur Beispiel-Seite</a></section>
-<section><h3>Baustein B: Übungslog</h3><pre id="p201">Baue mir einen Übungslog als Artefakt. Ziel: Ich halte meine Gitarrenübungen fest. Inhalte: Eingabefelder für Datum, Übung und Minuten sowie eine Notiz. Eine Tabelle zeigt alle Einträge, darunter steht die Summe der Minuten dieser Woche. Speichere die Einträge, falls das in Artefakten möglich ist, und sage mir danach, wo sie liegen und was passiert, wenn ich das Artefakt schließe. Oberfläche: Formular oben, Tabelle darunter, gut lesbar. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.</pre><button type="button" data-p="p201">Prompt kopieren</button> <a href="begleitprojekt/uebungslog/">Zur Beispiel-Seite</a></section>
-<h2 id="k11">Kapitel 11: Blick über den Zaun – Vom Chat zur App bei anderen Anbietern</h2>
-<section><h3>Praxisbeispiel 1: Derselbe Auftrag, zwei Werkzeuge</h3><pre id="p44">Baue mir ein Metronom als interaktive Web-App. Ziel: Ich übe allein am Schreibtisch Gitarre und brauche einen verlässlichen Takt. Inhalte: Tempo von 40 bis 200 Schlägen pro Minute, einstellbar mit Schieberegler und Plus-/Minus-Tasten, Takt wählbar (3/4, 4/4, 6/8). Oberfläche: Die Tempozahl groß in der Mitte, zwei große Tasten Start und Stopp, dunkles Design. Grenzen: Nur ein Bildschirm, keine Anmeldung, keine Werbung.</pre><button type="button" data-p="p44">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 2: Wann Claude, wann etwas anderes?</h3><pre id="p45">Ich möchte folgendes Werkzeug bauen: [Beschreibung]. Ich habe keine Programmierkenntnisse. Nenne mir fünf Fragen, die ich vor der Wahl eines KI-Werkzeugs für diese Aufgabe beantworten sollte, zum Beispiel zu Teilen, Export, Kosten und Datenschutz. Antworte knapp.</pre><button type="button" data-p="p45">Prompt kopieren</button></section>
-<h2 id="k12">Kapitel 12 (für Entwickler): KI-Aufrufe, Konnektoren und lokaler Code</h2>
-<section><h3>Schritt 2: Abgebrochene Ausgaben fortsetzen</h3><pre id="p46">Du bist beim Generieren des Artefakts am Token-Limit abgebrochen.
+<article class="prompt-karte">
+<h3>Beispiel-App 1: Umsatz-Diagramm</h3>
+<p class="vorschau">Baue mir ein Umsatz-Diagramm als Artefakt. Ziel: Ich vergleiche den Monatsumsatz mit dem Vorjahr. Inhalte: Ein Balkendiagramm mit dem Umsatz pro Mo…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p32">Baue mir ein Umsatz-Diagramm als Artefakt. Ziel: Ich vergleiche den Monatsumsatz mit dem Vorjahr. Inhalte: Ein Balkendiagramm mit dem Umsatz pro Monat und eine Linie für den Vorjahreswert, dazu ein Umschalter zwischen Absolutwerten in Euro und prozentualer Veränderung zum Vorjahr. Verwende erfundene Beispieldaten für 24 Monate. Nutze Chart.js oder eine andere Diagrammbibliothek, die im Artefakt verfügbar ist. Oberfläche: Das Diagramm füllt die Breite, der Umschalter steht darüber, die Achsen sind beschriftet. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p32">Prompt kopieren</button><a class="btn" href="beispiele/umsatz-diagramm/">Zur Beispiel-Seite</a></div>
+</article>
+<article class="prompt-karte">
+<h3>Beispiel-App 2: Kreditrechner</h3>
+<p class="vorschau">Baue mir einen Kreditrechner als Artefakt. Ziel: Ich rechne die Monatsrate und die Zinskosten eines Darlehens aus. Inhalte: Eingabefelder für Darle…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p33">Baue mir einen Kreditrechner als Artefakt. Ziel: Ich rechne die Monatsrate und die Zinskosten eines Darlehens aus. Inhalte: Eingabefelder für Darlehenssumme, Zinssatz pro Jahr, Laufzeit in Jahren und eine optionale monatliche Sondertilgung. Das Artefakt zeigt Monatsrate, Gesamtzinsen, Enddatum und eine Tilgungstabelle mit einer Zeile pro Jahr (Restschuld, Zinsen, Tilgung). Oberfläche: Eingaben oben, Ergebnisse groß darunter, Beträge mit zwei Nachkommastellen und Euro-Zeichen. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, keine Finanzberatung.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p33">Prompt kopieren</button><a class="btn" href="beispiele/kreditrechner/">Zur Beispiel-Seite</a></div>
+</article>
+<article class="prompt-karte">
+<h3>Beispiel-App 3: Verkaufs-Dashboard</h3>
+<p class="vorschau">Baue mir ein Verkaufs-Dashboard als Artefakt. Ziel: Ich verschaffe mir einen Überblick über das erste Quartal. Inhalte: Erfinde Beispieldaten für d…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p34">Baue mir ein Verkaufs-Dashboard als Artefakt. Ziel: Ich verschaffe mir einen Überblick über das erste Quartal. Inhalte: Erfinde Beispieldaten für drei Monate. Das Dashboard zeigt vier Kennzahlen-Karten (Umsatz, Zahl der Abschlüsse, durchschnittlicher Auftragswert, Abschlussquote), ein Liniendiagramm des Monatstrends, eine Tabelle der zehn größten Kunden und ein Trichter-Diagramm der Verkaufsstufen von der Anfrage bis zum Abschluss. Oberfläche: Karten oben, darunter Diagramm und Tabelle. Das Layout soll sich sauber auf A4 drucken und als PDF speichern lassen. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, nur erfundene Kundennamen.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p34">Prompt kopieren</button><a class="btn" href="beispiele/verkaufs-dashboard/">Zur Beispiel-Seite</a></div>
+</article>
+<article class="prompt-karte">
+<h3>Beispiel-App 4: Budgetplaner</h3>
+<p class="vorschau">Baue mir einen Budgetplaner als Artefakt. Ziel: Ich behalte Einnahmen, Ausgaben und Sparen im Blick. Inhalte: Drei Reiter: Übersicht, Ausgaben verw…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p35">Baue mir einen Budgetplaner als Artefakt. Ziel: Ich behalte Einnahmen, Ausgaben und Sparen im Blick. Inhalte: Drei Reiter: Übersicht, Ausgaben verwalten und Verlauf. Die Übersicht zeigt ein Tortendiagramm der Ausgaben nach Kategorie und einen Finanzstatus aus der Sparquote (unter 10 Prozent rot, 10 bis 20 Prozent gelb, ab 20 Prozent grün). Unter Ausgaben verwalten füge ich Einträge mit Datum, Kategorie und Betrag hinzu und lösche sie wieder. Der Verlauf zeigt Einnahmen und Ausgaben pro Monat als Balken und die Sparquote als Linie. Alle Anzeigen aktualisieren sich sofort. Verwende erfundene Beispieldaten. Oberfläche: React mit Recharts und shadcn/ui, klare Karten, Einnahmen grün, Ausgaben rot. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, keine echten Kontodaten.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p35">Prompt kopieren</button><a class="btn" href="beispiele/budgetplaner/">Zur Beispiel-Seite</a></div>
+</article>
+<article class="prompt-karte">
+<h3>Beispiel-App 5: Landingpage</h3>
+<p class="vorschau">Baue mir eine Landingpage als Artefakt. Ziel: Ich stelle ein erfundenes Projektmanagement-Werkzeug für Freelancer vor. Inhalte: Ein Kopfbereich mit…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p36">Baue mir eine Landingpage als Artefakt. Ziel: Ich stelle ein erfundenes Projektmanagement-Werkzeug für Freelancer vor. Inhalte: Ein Kopfbereich mit Überschrift und Knopf, eine Reihe mit drei Vorzügen, zwei Kundenstimmen, ein Preisvergleich mit drei Stufen, häufige Fragen zum Aufklappen und eine Fußzeile. Kennzeichne die Kundenstimmen als erfundenes Beispiel. Oberfläche: Reines HTML und CSS, ruhige Farben, gut lesbar auch am Handy. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, keine echten Firmen- oder Personennamen.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p36">Prompt kopieren</button><a class="btn" href="beispiele/landingpage/">Zur Beispiel-Seite</a></div>
+</article>
+<article class="prompt-karte">
+<h3>Beispiel-App 6: Beratungsformular</h3>
+<p class="vorschau">Baue mir ein Formular in vier Schritten als Artefakt. Ziel: Eine Unternehmensberatung nimmt die Angaben neuer Kunden auf. Inhalte: Vier Schritte (K…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p37">Baue mir ein Formular in vier Schritten als Artefakt. Ziel: Eine Unternehmensberatung nimmt die Angaben neuer Kunden auf. Inhalte: Vier Schritte (Kontakt, Unternehmen, Anliegen, Zusammenfassung), ein Fortschrittsbalken, die Knöpfe Zurück und Weiter und eine Prüfung der Pflichtfelder in jedem Schritt. Der Knopf Absenden zeigt nur eine Bestätigung. Im Code steht ein Platzhalter für den Endpunkt, an den später gesendet werden könnte. Oberfläche: Eine Spalte, große Felder, Fehlermeldungen in Rot direkt am Feld. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, es wird nichts wirklich versendet.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p37">Prompt kopieren</button><a class="btn" href="beispiele/beratungsformular/">Zur Beispiel-Seite</a></div>
+</article>
+<article class="prompt-karte">
+<h3>Beispiel-App 7: Fünf-Buchstaben-Rätsel</h3>
+<p class="vorschau">Baue mir ein Worträtsel als Artefakt. Ziel: Ich errate ein deutsches Wort mit fünf Buchstaben in sechs Versuchen. Inhalte: Eine eigene Wortliste mi…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p38">Baue mir ein Worträtsel als Artefakt. Ziel: Ich errate ein deutsches Wort mit fünf Buchstaben in sechs Versuchen. Inhalte: Eine eigene Wortliste mit 100 deutschen Wörtern aus genau fünf Buchstaben, ein Raster mit sechs Zeilen, eine Bildschirmtastatur, die nach jedem Versuch die Buchstaben einfärbt (grün: richtig platziert, gelb: im Wort, grau: nicht im Wort), und ein Knopf, der das Ergebnis als Emoji-Quadrate zum Kopieren erzeugt. Eine Statistikseite zeigt Spiele und Siege und speichert ihre Daten in den Parametern der Webadresse. Oberfläche: Große Felder, Tastatur unten, Buchstaben auch ohne Farbe lesbar. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p38">Prompt kopieren</button><a class="btn" href="beispiele/fuenf-buchstaben-raetsel/">Zur Beispiel-Seite</a></div>
+</article>
+<article class="prompt-karte">
+<h3>Beispiel-App 8: Rezept-Würfel</h3>
+<p class="vorschau">Baue mir eine App namens Rezept-Würfel als Artefakt. Ziel: Ich lasse mir ein zufälliges Rezept vorschlagen. Inhalte: Mindestens zehn Rezepte aus ve…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p39">Baue mir eine App namens Rezept-Würfel als Artefakt. Ziel: Ich lasse mir ein zufälliges Rezept vorschlagen. Inhalte: Mindestens zehn Rezepte aus verschiedenen Küchen mit Name, Herkunft, Kochzeit, Zutaten und Schritten. Ein Knopf wählt ein zufälliges Rezept. Ich ändere die Portionen, und die Mengen rechnen sich um. Ich bewerte das Rezept mit Sternen von 1 bis 5. Oberfläche: Große Rezeptkarte, Portionsregler mit Plus und Minus, Sterne zum Anklicken. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, keine zusätzlichen Bibliotheken.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p39">Prompt kopieren</button><a class="btn" href="beispiele/rezept-wuerfel/">Zur Beispiel-Seite</a></div>
+</article>
+<article class="prompt-karte">
+<h3>Beispiel-App 9: Pixel-Animator</h3>
+<p class="vorschau">Baue mir einen Pixel-Animator als Artefakt. Ziel: Ich zeichne kleine Pixelbilder und lasse sie als Trickfilm laufen. Inhalte: Ein Raster mit 16 mal…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p40">Baue mir einen Pixel-Animator als Artefakt. Ziel: Ich zeichne kleine Pixelbilder und lasse sie als Trickfilm laufen. Inhalte: Ein Raster mit 16 mal 16 Feldern, mindestens acht Farben, die Werkzeuge Zeichnen, Radieren und Füllen, mehrere Bilder mit einer Vorschau als Endlosschleife, Kopieren und Einfügen eines Bildes, Spiegeln und eine einstellbare Geschwindigkeit. Speichern und Laden laufen über einen kurzen Textcode, den ich kopieren und wieder einfügen kann. Oberfläche: Raster groß in der Mitte, Werkzeuge und Farben links, Bilderleiste unten. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p40">Prompt kopieren</button><a class="btn" href="beispiele/pixel-animator/">Zur Beispiel-Seite</a></div>
+</article>
+<article class="prompt-karte">
+<h3>Beispiel-App 10: Atempause</h3>
+<p class="vorschau">Baue mir eine Atem-App namens Atempause als Artefakt. Ziel: Ich mache kurze Atemübungen. Inhalte: Drei Muster: 4-7-8, Box (viermal vier Sekunden) u…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p41">Baue mir eine Atem-App namens Atempause als Artefakt. Ziel: Ich mache kurze Atemübungen. Inhalte: Drei Muster: 4-7-8, Box (viermal vier Sekunden) und gleichmäßiges Atmen, jeweils mit einem animierten Kreis, der beim Einatmen wächst und beim Ausatmen schrumpft. Dazu ein Timer für die Sitzung (1, 3 oder 5 Minuten), Schalter für Hintergrundgeräusche, die das Artefakt selbst erzeugt, eine Stimmungsauswahl vor und nach der Sitzung, ein Zähler für Tage in Folge und Farben, die zur Tageszeit passen. Oberfläche: Ruhige Farben, großer Kreis in der Mitte, Schalter klein am Rand. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten, keine Gesundheitsversprechen.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p41">Prompt kopieren</button><a class="btn" href="beispiele/atempause/">Zur Beispiel-Seite</a></div>
+</article>
+<article class="prompt-karte">
+<h3>Beispiel-App 11: Zen-Garten</h3>
+<p class="vorschau">Baue mir einen Zen-Garten als Artefakt. Ziel: Ich gestalte ein ruhiges Gartenbild. Inhalte: Ein Raster mit 16 mal 16 Feldern. Ich platziere mindest…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p42">Baue mir einen Zen-Garten als Artefakt. Ziel: Ich gestalte ein ruhiges Gartenbild. Inhalte: Ein Raster mit 16 mal 16 Feldern. Ich platziere mindestens sechs Elemente als SVG-Grafiken (zum Beispiel Steine, Bambus, Moos, Laterne, Bonsai, Brücke), drehe und vergrößere oder verkleinere sie und ziehe mit einem Rechen Muster in den Sand. Dazu Rückgängig und Wiederholen, Speichern und Laden über einen Textcode, ein Wechsel zwischen Tag und Nacht und schaltbare Hintergrundgeräusche. Oberfläche: Garten groß in der Mitte, Elemente als Leiste am Rand, helle Sandfarbe. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p42">Prompt kopieren</button><a class="btn" href="beispiele/zen-garten/">Zur Beispiel-Seite</a></div>
+</article>
+<article class="prompt-karte">
+<h3>Beispiel-App 12: Vokabel-Karteikarten</h3>
+<p class="vorschau">Baue mir Vokabel-Karteikarten als Artefakt. Ziel: Ich lerne Wörter in mehreren Sprachen. Inhalte: Mindestens fünf Sprachen (zum Beispiel Englisch,…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p43">Baue mir Vokabel-Karteikarten als Artefakt. Ziel: Ich lerne Wörter in mehreren Sprachen. Inhalte: Mindestens fünf Sprachen (zum Beispiel Englisch, Französisch, Spanisch, Italienisch und Latein) mit je etwa zehn Beispielkarten, geordnet nach Kategorien und Schwierigkeitsstufen. Die Karte dreht sich beim Anklicken um. Nach jeder Karte bewerte ich, wie gut ich sie wusste. Ein vereinfachtes Wiederholungsverfahren nach SuperMemo-2 entscheidet, wann die Karte wiederkommt. Es gibt einen Lernmodus und einen Quizmodus, eine Fortschrittsanzeige und die Möglichkeit, eigene Karten hinzuzufügen. Oberfläche: Große Karte in der Mitte, Bewertungstasten darunter, Sprache und Kategorie oben wählbar. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p43">Prompt kopieren</button><a class="btn" href="beispiele/vokabel-karteikarten/">Zur Beispiel-Seite</a></div>
+</article>
+<article class="prompt-karte">
+<h3>Baustein A: Akkordkarten</h3>
+<p class="vorschau">Baue mir Akkordkarten als Artefakt. Ziel: Ich lerne Gitarrenakkorde. Inhalte: Fünf Karten für Em, G, C, D und Am mit Griffbild aus sechs Saiten und…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p200">Baue mir Akkordkarten als Artefakt. Ziel: Ich lerne Gitarrenakkorde. Inhalte: Fünf Karten für Em, G, C, D und Am mit Griffbild aus sechs Saiten und vier Bünden. Nutze diese Griffe, von der tiefen E-Saite zur hohen e-Saite, x bedeutet nicht gespielt, 0 bedeutet leer: Em 022000, G 320003, C x32010, D xx0232, Am x02210. Oberfläche: Karten nebeneinander, Name groß über dem Griffbild, schwarze Punkte für gegriffene Töne. Grenzen: Nur Schwarz und Weiß, keine Anmeldung, keine Werbung, keine externen Daten.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p200">Prompt kopieren</button><a class="btn" href="begleitprojekt/akkordkarten/">Zur Beispiel-Seite</a></div>
+</article>
+<article class="prompt-karte">
+<h3>Baustein B: Übungslog</h3>
+<p class="vorschau">Baue mir einen Übungslog als Artefakt. Ziel: Ich halte meine Gitarrenübungen fest. Inhalte: Eingabefelder für Datum, Übung und Minuten sowie eine N…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p201">Baue mir einen Übungslog als Artefakt. Ziel: Ich halte meine Gitarrenübungen fest. Inhalte: Eingabefelder für Datum, Übung und Minuten sowie eine Notiz. Eine Tabelle zeigt alle Einträge, darunter steht die Summe der Minuten dieser Woche. Speichere die Einträge, falls das in Artefakten möglich ist, und sage mir danach, wo sie liegen und was passiert, wenn ich das Artefakt schließe. Oberfläche: Formular oben, Tabelle darunter, gut lesbar. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p201">Prompt kopieren</button><a class="btn" href="begleitprojekt/uebungslog/">Zur Beispiel-Seite</a></div>
+</article>
+</section>
+<section class="kapitel" id="k11">
+<h2>Kapitel 11: Blick über den Zaun – Vom Chat zur App bei anderen Anbietern</h2>
+
+<article class="prompt-karte">
+<h3>Praxisbeispiel 1: Derselbe Auftrag, zwei Werkzeuge</h3>
+<p class="vorschau">Baue mir ein Metronom als interaktive Web-App. Ziel: Ich übe allein am Schreibtisch Gitarre und brauche einen verlässlichen Takt. Inhalte: Tempo vo…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p44">Baue mir ein Metronom als interaktive Web-App. Ziel: Ich übe allein am Schreibtisch Gitarre und brauche einen verlässlichen Takt. Inhalte: Tempo von 40 bis 200 Schlägen pro Minute, einstellbar mit Schieberegler und Plus-/Minus-Tasten, Takt wählbar (3/4, 4/4, 6/8). Oberfläche: Die Tempozahl groß in der Mitte, zwei große Tasten Start und Stopp, dunkles Design. Grenzen: Nur ein Bildschirm, keine Anmeldung, keine Werbung.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p44">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 2: Wann Claude, wann etwas anderes?</h3>
+<p class="vorschau">Ich möchte folgendes Werkzeug bauen: [Beschreibung]. Ich habe keine Programmierkenntnisse. Nenne mir fünf Fragen, die ich vor der Wahl eines KI-Wer…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p45">Ich möchte folgendes Werkzeug bauen: [Beschreibung]. Ich habe keine Programmierkenntnisse. Nenne mir fünf Fragen, die ich vor der Wahl eines KI-Werkzeugs für diese Aufgabe beantworten sollte, zum Beispiel zu Teilen, Export, Kosten und Datenschutz. Antworte knapp.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p45">Prompt kopieren</button></div>
+</article>
+</section>
+<section class="kapitel" id="k12">
+<h2>Kapitel 12 (für Entwickler): KI-Aufrufe, Konnektoren und lokaler Code</h2>
+
+<article class="prompt-karte">
+<h3>Schritt 2: Abgebrochene Ausgaben fortsetzen</h3>
+<p class="vorschau">Du bist beim Generieren des Artefakts am Token-Limit abgebrochen. Bitte setze die Erstellung exakt ab folgender Zeile fort: [FÜGE HIER DIE LETZTEN…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p46">Du bist beim Generieren des Artefakts am Token-Limit abgebrochen.
 Bitte setze die Erstellung exakt ab folgender Zeile fort:
 [FÜGE HIER DIE LETZTEN 2 ZEILEN CODE EIN]
-Gib nur den fehlenden Restcode aus und füge ihn nahtlos in das bestehende Artefakt ein.</pre><button type="button" data-p="p46">Prompt kopieren</button></section>
-<section><h3>Schritt 4: Lokal weiterentwickeln</h3><pre id="p47">npx run-claude-artifact meine-app.tsx</pre><button type="button" data-p="p47">Befehl kopieren</button></section>
-<section><h3>Praxisbeispiel 1: Ein Dokument-Analyzer</h3><pre id="p48">Baue mir ein React-Artefakt (Design) als Dokument-Analyzer.
+Gib nur den fehlenden Restcode aus und füge ihn nahtlos in das bestehende Artefakt ein.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p46">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Schritt 4: Lokal weiterentwickeln</h3>
+<p class="vorschau">npx run-claude-artifact meine-app.tsx</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p47">npx run-claude-artifact meine-app.tsx</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p47">Befehl kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 1: Ein Dokument-Analyzer</h3>
+<p class="vorschau">Baue mir ein React-Artefakt (Design) als Dokument-Analyzer. Das Tool soll ein großes Textfeld haben, in das ich einen Artikel einfügen kann. Beim K…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p48">Baue mir ein React-Artefakt (Design) als Dokument-Analyzer.
 Das Tool soll ein großes Textfeld haben, in das ich einen Artikel einfügen kann.
 Beim Klick auf &quot;KI-Analyse starten&quot; soll das Tool Claude direkt aus dem Artefakt aufrufen (ohne API-Schlüssel) und eine Zusammenfassung und eine Stimmungsanalyse (Positiv/Neutral/Negativ) zurückliefern.
-Zeige beim Warten einen Hinweis und bei Fehlern eine verständliche Meldung.</pre><button type="button" data-p="p48">Prompt kopieren</button></section>
-<h2 id="k13">Kapitel 13 (für Entwickler): Von der Claude-App zur eigenen App</h2>
-<section><h3>Stufe 1: Das Artefakt als eigene Datei – Schritt 1: Artefakt exportieren</h3><pre id="p49">Gib mir den vollständigen Code dieses Artefakts als eine einzige HTML-Datei, die ohne Claude, ohne Konto und ohne Internetzugriff im Browser läuft.</pre><button type="button" data-p="p49">Prompt kopieren</button></section>
-<section><h3>Stufe 1: Das Artefakt als eigene Datei – Schritt 2: Claude-Abhängigkeiten entfernen</h3><pre id="p50">Prüfe diese App auf Abhängigkeiten von Claude: Claude-Aufrufe, Konnektoren und den Artefakt-Speicher. Ersetze sie so, dass die App allein im Browser läuft. Speichere Daten in localStorage und biete einen Export als Datei an. Verwende keine Bibliotheken von externen Adressen. Liste am Ende auf, was du geändert hast.</pre><button type="button" data-p="p50">Prompt kopieren</button></section>
-<section><h3>Stufe 2: Installierbare Web-App (PWA) – Schritt 1: Manifest und Icons anlegen lassen</h3><pre id="p51">Mache aus dieser App eine installierbare Web-App (PWA): Lege eine manifest.json mit Namen, start_url, display &quot;standalone&quot; und Icons in 192 und 512 Pixeln an, binde sie in index.html ein und ergänze einen Service Worker, der die Dateien für den Offline- Betrieb speichert.</pre><button type="button" data-p="p51">Prompt kopieren</button></section>
-<section><h3>Stufe 2: Installierbare Web-App (PWA) – Schritt 2: Lokal testen</h3><pre id="p52">python3 -m http.server 8080</pre><button type="button" data-p="p52">Befehl kopieren</button></section>
-<section><h3>Stufe 3: Desktop-Programm mit Electron – Schritt 1: Projekt anlegen</h3><pre id="p53">mkdir uebungsbegleiter &amp;&amp; cd uebungsbegleiter
+Zeige beim Warten einen Hinweis und bei Fehlern eine verständliche Meldung.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p48">Prompt kopieren</button></div>
+</article>
+</section>
+<section class="kapitel" id="k13">
+<h2>Kapitel 13 (für Entwickler): Von der Claude-App zur eigenen App</h2>
+
+<article class="prompt-karte">
+<h3>Stufe 1: Das Artefakt als eigene Datei – Schritt 1: Artefakt exportieren</h3>
+<p class="vorschau">Gib mir den vollständigen Code dieses Artefakts als eine einzige HTML-Datei, die ohne Claude, ohne Konto und ohne Internetzugriff im Browser läuft.</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p49">Gib mir den vollständigen Code dieses Artefakts als eine einzige HTML-Datei, die ohne Claude, ohne Konto und ohne Internetzugriff im Browser läuft.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p49">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Stufe 1: Das Artefakt als eigene Datei – Schritt 2: Claude-Abhängigkeiten entfernen</h3>
+<p class="vorschau">Prüfe diese App auf Abhängigkeiten von Claude: Claude-Aufrufe, Konnektoren und den Artefakt-Speicher. Ersetze sie so, dass die App allein im Browse…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p50">Prüfe diese App auf Abhängigkeiten von Claude: Claude-Aufrufe, Konnektoren und den Artefakt-Speicher. Ersetze sie so, dass die App allein im Browser läuft. Speichere Daten in localStorage und biete einen Export als Datei an. Verwende keine Bibliotheken von externen Adressen. Liste am Ende auf, was du geändert hast.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p50">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Stufe 2: Installierbare Web-App (PWA) – Schritt 1: Manifest und Icons anlegen lassen</h3>
+<p class="vorschau">Mache aus dieser App eine installierbare Web-App (PWA): Lege eine manifest.json mit Namen, start_url, display &quot;standalone&quot; und Icons in 192 und 512…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p51">Mache aus dieser App eine installierbare Web-App (PWA): Lege eine manifest.json mit Namen, start_url, display &quot;standalone&quot; und Icons in 192 und 512 Pixeln an, binde sie in index.html ein und ergänze einen Service Worker, der die Dateien für den Offline- Betrieb speichert.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p51">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Stufe 2: Installierbare Web-App (PWA) – Schritt 2: Lokal testen</h3>
+<p class="vorschau">python3 -m http.server 8080</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p52">python3 -m http.server 8080</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p52">Befehl kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Stufe 3: Desktop-Programm mit Electron – Schritt 1: Projekt anlegen</h3>
+<p class="vorschau">mkdir uebungsbegleiter &amp;&amp; cd uebungsbegleiter npm init npm install electron --save-dev</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p53">mkdir uebungsbegleiter &amp;&amp; cd uebungsbegleiter
 npm init
-npm install electron --save-dev</pre><button type="button" data-p="p53">Befehl kopieren</button></section>
-<section><h3>Stufe 3: Desktop-Programm mit Electron – Schritt 2: Dateien ergänzen</h3><pre id="p54">const { app, BrowserWindow } = require(&#x27;electron&#x27;)
+npm install electron --save-dev</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p53">Befehl kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Stufe 3: Desktop-Programm mit Electron – Schritt 2: Dateien ergänzen</h3>
+<p class="vorschau">const { app, BrowserWindow } = require('electron') const createWindow = () =&gt; { const win = new BrowserWindow({ width: 800, height: 600 }) win.load…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p54">const { app, BrowserWindow } = require(&#x27;electron&#x27;)
 
 const createWindow = () =&gt; {
   const win = new BrowserWindow({ width: 800, height: 600 })
@@ -151,40 +705,248 @@ app.whenReady().then(() =&gt; {
 
 app.on(&#x27;window-all-closed&#x27;, () =&gt; {
   if (process.platform !== &#x27;darwin&#x27;) app.quit()
-})</pre><button type="button" data-p="p54">Befehl kopieren</button></section>
-<section><h3>Stufe 3: Desktop-Programm mit Electron – Schritt 3: Starten</h3><pre id="p55">npm run start</pre><button type="button" data-p="p55">Befehl kopieren</button></section>
-<section><h3>Stufe 3: Desktop-Programm mit Electron – Schritt 4: Programm erzeugen</h3><pre id="p56">npx create-electron-app@latest import
-npm run make</pre><button type="button" data-p="p56">Befehl kopieren</button></section>
-<h2 id="k14">Kapitel 14: Vom Artefakt zu Claude Code – Das Projekt wächst</h2>
-<section><h3>Schritt 1: Claude Code installieren</h3><pre id="p57">curl -fsSL https://claude.ai/install.sh | bash</pre><button type="button" data-p="p57">Prompt kopieren</button></section>
-<section><h3>Schritt 1: Claude Code installieren</h3><pre id="p58">irm https://claude.ai/install.ps1 | iex</pre><button type="button" data-p="p58">Prompt kopieren</button></section>
-<section><h3>Schritt 1: Claude Code installieren</h3><pre id="p59">claude --version</pre><button type="button" data-p="p59">Prompt kopieren</button></section>
-<section><h3>Schritt 2: In deinem Projektordner starten</h3><pre id="p60">cd mein-projekt</pre><button type="button" data-p="p60">Prompt kopieren</button></section>
-<section><h3>Schritt 2: In deinem Projektordner starten</h3><pre id="p61">claude</pre><button type="button" data-p="p61">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 1: Das Projekt verstehen</h3><pre id="p62">Gib mir einen Überblick über dieses Projekt: Welche Dateien gibt es, was macht jede, und wo steht die Logik des Metronoms? Ändere noch nichts.</pre><button type="button" data-p="p62">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 2: Eine Funktion im Plan-Modus ergänzen</h3><pre id="p63">Füge dem Übungslog eine Schaltfläche hinzu, die alle Einträge als CSV-Datei herunterlädt. Erstelle zuerst einen Plan und warte auf meine Bestätigung. Ändere nur, was dafür nötig ist.</pre><button type="button" data-p="p63">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 3: Einfache Tests schreiben lassen</h3><pre id="p64">Schreibe einfache Tests für die Berechnung der Wochensumme im Übungslog, führe sie aus und behebe Fehler, die dabei auftreten. Erkläre mir danach in drei Sätzen, was die Tests prüfen.</pre><button type="button" data-p="p64">Prompt kopieren</button></section>
-<section><h3>Praxisbeispiel 4: Änderungen festhalten</h3><pre id="p65">Fasse meine Änderungen zusammen und lege sie mit einer verständlichen Beschreibung als Commit an.</pre><button type="button" data-p="p65">Prompt kopieren</button></section>
-<h2 id="anhangc">Anhang C: Prompt-Bausteine zum Wiederverwenden</h2>
-<section><h3>1. Neues Werkzeug bestellen (Kapitel 2)</h3><pre id="p66">Baue mir [Werkzeug] als interaktives Artefakt. Ziel: [Wofür und für wen]. Inhalte: [Was es können soll]. Oberfläche: [Aussehen und Bedienung]. Grenzen: [Was es nicht tun soll, zum Beispiel keine Anmeldung und keine Werbung].</pre><button type="button" data-p="p66">Prompt kopieren</button></section>
-<section><h3>2. Gezielt ändern (Kapitel 2)</h3><pre id="p67">Ändere bitte nur diese Dinge: [Änderung 1], [Änderung 2]. Alles andere soll unverändert bleiben.</pre><button type="button" data-p="p67">Prompt kopieren</button></section>
-<section><h3>3. Einen Fehler melden (Kapitel 5)</h3><pre id="p68">Ich [Was du getan hast]. Erwartet habe ich [Erwartung]. Stattdessen [Beobachtung, bei einer Fehlermeldung wörtlich]. Prüfe den Code auf die Ursache, erkläre sie in zwei Sätzen und liefere eine korrigierte Version. Aussehen und Funktionen sollen unverändert bleiben.</pre><button type="button" data-p="p68">Prompt kopieren</button></section>
-<section><h3>4. Vor dem Start nachfragen lassen (Kapitel 2)</h3><pre id="p69">Ich möchte [Vorhaben]. Stelle mir bis zu drei Fragen, bevor du anfängst, und beginne erst nach meinen Antworten.</pre><button type="button" data-p="p69">Prompt kopieren</button></section>
-<section><h3>5. Den Stand in einen neuen Chat mitnehmen (Kapitel 5)</h3><pre id="p70">Fasse den Stand dieses Projekts für einen neuen Chat zusammen: Ziel, vorhandene Funktionen, getroffene Entscheidungen und offene Punkte, jeweils in Stichworten. Gib danach den vollständigen Code der aktuellen Version in einem Block aus.</pre><button type="button" data-p="p70">Prompt kopieren</button></section>
-<section><h3>6. Ein Ergebnis prüfen lassen (Kapitel 10)</h3><pre id="p71">Prüfe dieses Artefakt auf Rechenfehler, fehlende Eingabeprüfungen und Stellen, an denen Daten verloren gehen können. Liste die Funde auf und ändere noch nichts.</pre><button type="button" data-p="p71">Prompt kopieren</button></section>
-<section><h3>7. Vertrauliche Angaben ersetzen (Kapitel 8)</h3><pre id="p72">Ersetze im Artefakt alle echten Namen, Adressen und Beträge durch Platzhalter wie NAME, ADRESSE und BETRAG. Ändere sonst nichts.</pre><button type="button" data-p="p72">Prompt kopieren</button></section>
-<h2 id="anhangd">Anhang D: Musterlösungen zu ausgewählten Übungen</h2>
-<section><h3>Übungsaufgabe 2.1: Vorher und nachher</h3><pre id="p73">Baue mir einen Kochzeit-Rechner.</pre><button type="button" data-p="p73">Prompt kopieren</button></section>
-<section><h3>Übungsaufgabe 2.1: Vorher und nachher</h3><pre id="p74">Baue mir einen Kochzeit-Rechner als interaktives Artefakt. Ziel: Ich koche Eier und Nudeln und will wissen, wann ich nachsehen muss. Inhalte: Ich wähle Eier (weich, mittel, hart) oder Nudeln (Spaghetti, Penne) und starte einen Countdown mit der passenden Zeit. Am Ende ertönt ein Signal. Oberfläche: Zwei große Auswahltasten, die Restzeit groß in der Mitte. Grenzen: Ein Bildschirm, keine Anmeldung, keine Werbung.</pre><button type="button" data-p="p74">Prompt kopieren</button></section>
-<section><h3>Übungsaufgabe 2.2: Eine Runde verfeinern</h3><pre id="p75">Ändere bitte nur zwei Dinge: Mach die Auswahltasten doppelt so groß und zeige die Restzeit in Minuten und Sekunden. Alles andere bleibt unverändert.</pre><button type="button" data-p="p75">Prompt kopieren</button></section>
-<section><h3>Übungsaufgabe 5.1: Eine Fehlerbeschreibung schreiben</h3><pre id="p76">Ich ändere das Tempo mit dem Schieberegler, während das Metronom läuft. Erwartet habe ich, dass der Takt ohne Pause im neuen Tempo weiterläuft. Stattdessen setzt der Ton kurz aus und kommt erst nach einigen Sekunden wieder. Prüfe den Code auf die Ursache, erkläre sie in zwei Sätzen und liefere eine korrigierte Version. Aussehen und Funktionen sollen unverändert bleiben.</pre><button type="button" data-p="p76">Prompt kopieren</button></section>
-<section><h3>Übungsaufgabe 10.2: Eine Beispiel-App auf ein anderes Thema übertragen</h3><pre id="p77">Baue mir ein Lerntagebuch als Artefakt. Ziel: Ich halte fest, was ich gelernt habe. Inhalte: Eingabefelder für Datum, Lernthema und Minuten sowie eine Notiz. Eine Tabelle zeigt alle Einträge, darunter steht die Summe der Minuten dieser Woche. Oberfläche: Formular oben, Tabelle darunter, gut lesbar. Grenzen: Keine Anmeldung, keine Werbung.</pre><button type="button" data-p="p77">Prompt kopieren</button></section>
-<section><h3>Übungsaufgabe 10.3: Zwei Beispiel-Apps verbinden</h3><pre id="p78">Erweitere die Atempause: Wenn eine Sitzung beendet ist, soll automatisch ein Eintrag in einer Tabelle unter dem Kreis entstehen mit Datum, Atemmuster und Minuten. Unter der Tabelle steht die Summe der Minuten. Alles andere bleibt unverändert.</pre><button type="button" data-p="p78">Prompt kopieren</button></section>
-<footer><p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p></footer>
-<script>
-document.addEventListener('click',function(ev){var b=ev.target.closest('button[data-p]');if(!b)return;
-var el=document.getElementById(b.dataset.p),old=b.textContent;
-function done(m){b.textContent=m;setTimeout(function(){b.textContent=old},1800)}
-function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);done('Markiert – jetzt Strg+C bzw. Cmd+C')}
-if(navigator.clipboard){navigator.clipboard.writeText(el.textContent).then(function(){done('Kopiert')},sel)}else sel()});
-</script></body></html>
+})</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p54">Befehl kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Stufe 3: Desktop-Programm mit Electron – Schritt 3: Starten</h3>
+<p class="vorschau">npm run start</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p55">npm run start</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p55">Befehl kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Stufe 3: Desktop-Programm mit Electron – Schritt 4: Programm erzeugen</h3>
+<p class="vorschau">npx create-electron-app@latest import npm run make</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p56">npx create-electron-app@latest import
+npm run make</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p56">Befehl kopieren</button></div>
+</article>
+</section>
+<section class="kapitel" id="k14">
+<h2>Kapitel 14: Vom Artefakt zu Claude Code – Das Projekt wächst</h2>
+
+<article class="prompt-karte">
+<h3>Schritt 1: Claude Code installieren</h3>
+<p class="vorschau">curl -fsSL https://claude.ai/install.sh | bash</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p57">curl -fsSL https://claude.ai/install.sh | bash</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p57">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Schritt 1: Claude Code installieren</h3>
+<p class="vorschau">irm https://claude.ai/install.ps1 | iex</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p58">irm https://claude.ai/install.ps1 | iex</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p58">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Schritt 1: Claude Code installieren</h3>
+<p class="vorschau">claude --version</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p59">claude --version</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p59">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Schritt 2: In deinem Projektordner starten</h3>
+<p class="vorschau">cd mein-projekt</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p60">cd mein-projekt</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p60">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Schritt 2: In deinem Projektordner starten</h3>
+<p class="vorschau">claude</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p61">claude</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p61">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 1: Das Projekt verstehen</h3>
+<p class="vorschau">Gib mir einen Überblick über dieses Projekt: Welche Dateien gibt es, was macht jede, und wo steht die Logik des Metronoms? Ändere noch nichts.</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p62">Gib mir einen Überblick über dieses Projekt: Welche Dateien gibt es, was macht jede, und wo steht die Logik des Metronoms? Ändere noch nichts.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p62">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 2: Eine Funktion im Plan-Modus ergänzen</h3>
+<p class="vorschau">Füge dem Übungslog eine Schaltfläche hinzu, die alle Einträge als CSV-Datei herunterlädt. Erstelle zuerst einen Plan und warte auf meine Bestätigun…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p63">Füge dem Übungslog eine Schaltfläche hinzu, die alle Einträge als CSV-Datei herunterlädt. Erstelle zuerst einen Plan und warte auf meine Bestätigung. Ändere nur, was dafür nötig ist.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p63">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 3: Einfache Tests schreiben lassen</h3>
+<p class="vorschau">Schreibe einfache Tests für die Berechnung der Wochensumme im Übungslog, führe sie aus und behebe Fehler, die dabei auftreten. Erkläre mir danach i…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p64">Schreibe einfache Tests für die Berechnung der Wochensumme im Übungslog, führe sie aus und behebe Fehler, die dabei auftreten. Erkläre mir danach in drei Sätzen, was die Tests prüfen.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p64">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Praxisbeispiel 4: Änderungen festhalten</h3>
+<p class="vorschau">Fasse meine Änderungen zusammen und lege sie mit einer verständlichen Beschreibung als Commit an.</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p65">Fasse meine Änderungen zusammen und lege sie mit einer verständlichen Beschreibung als Commit an.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p65">Prompt kopieren</button></div>
+</article>
+</section>
+<section class="kapitel" id="anhangc">
+<h2>Anhang C: Prompt-Bausteine zum Wiederverwenden</h2>
+
+<article class="prompt-karte">
+<h3>1. Neues Werkzeug bestellen (Kapitel 2)</h3>
+<p class="vorschau">Baue mir [Werkzeug] als interaktives Artefakt. Ziel: [Wofür und für wen]. Inhalte: [Was es können soll]. Oberfläche: [Aussehen und Bedienung]. Gren…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p66">Baue mir [Werkzeug] als interaktives Artefakt. Ziel: [Wofür und für wen]. Inhalte: [Was es können soll]. Oberfläche: [Aussehen und Bedienung]. Grenzen: [Was es nicht tun soll, zum Beispiel keine Anmeldung und keine Werbung].</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p66">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>2. Gezielt ändern (Kapitel 2)</h3>
+<p class="vorschau">Ändere bitte nur diese Dinge: [Änderung 1], [Änderung 2]. Alles andere soll unverändert bleiben.</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p67">Ändere bitte nur diese Dinge: [Änderung 1], [Änderung 2]. Alles andere soll unverändert bleiben.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p67">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>3. Einen Fehler melden (Kapitel 5)</h3>
+<p class="vorschau">Ich [Was du getan hast]. Erwartet habe ich [Erwartung]. Stattdessen [Beobachtung, bei einer Fehlermeldung wörtlich]. Prüfe den Code auf die Ursache…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p68">Ich [Was du getan hast]. Erwartet habe ich [Erwartung]. Stattdessen [Beobachtung, bei einer Fehlermeldung wörtlich]. Prüfe den Code auf die Ursache, erkläre sie in zwei Sätzen und liefere eine korrigierte Version. Aussehen und Funktionen sollen unverändert bleiben.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p68">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>4. Vor dem Start nachfragen lassen (Kapitel 2)</h3>
+<p class="vorschau">Ich möchte [Vorhaben]. Stelle mir bis zu drei Fragen, bevor du anfängst, und beginne erst nach meinen Antworten.</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p69">Ich möchte [Vorhaben]. Stelle mir bis zu drei Fragen, bevor du anfängst, und beginne erst nach meinen Antworten.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p69">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>5. Den Stand in einen neuen Chat mitnehmen (Kapitel 5)</h3>
+<p class="vorschau">Fasse den Stand dieses Projekts für einen neuen Chat zusammen: Ziel, vorhandene Funktionen, getroffene Entscheidungen und offene Punkte, jeweils in…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p70">Fasse den Stand dieses Projekts für einen neuen Chat zusammen: Ziel, vorhandene Funktionen, getroffene Entscheidungen und offene Punkte, jeweils in Stichworten. Gib danach den vollständigen Code der aktuellen Version in einem Block aus.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p70">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>6. Ein Ergebnis prüfen lassen (Kapitel 10)</h3>
+<p class="vorschau">Prüfe dieses Artefakt auf Rechenfehler, fehlende Eingabeprüfungen und Stellen, an denen Daten verloren gehen können. Liste die Funde auf und ändere…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p71">Prüfe dieses Artefakt auf Rechenfehler, fehlende Eingabeprüfungen und Stellen, an denen Daten verloren gehen können. Liste die Funde auf und ändere noch nichts.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p71">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>7. Vertrauliche Angaben ersetzen (Kapitel 8)</h3>
+<p class="vorschau">Ersetze im Artefakt alle echten Namen, Adressen und Beträge durch Platzhalter wie NAME, ADRESSE und BETRAG. Ändere sonst nichts.</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p72">Ersetze im Artefakt alle echten Namen, Adressen und Beträge durch Platzhalter wie NAME, ADRESSE und BETRAG. Ändere sonst nichts.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p72">Prompt kopieren</button></div>
+</article>
+</section>
+<section class="kapitel" id="anhangd">
+<h2>Anhang D: Musterlösungen zu ausgewählten Übungen</h2>
+
+<article class="prompt-karte">
+<h3>Übungsaufgabe 2.1: Vorher und nachher</h3>
+<p class="vorschau">Baue mir einen Kochzeit-Rechner.</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p73">Baue mir einen Kochzeit-Rechner.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p73">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Übungsaufgabe 2.1: Vorher und nachher</h3>
+<p class="vorschau">Baue mir einen Kochzeit-Rechner als interaktives Artefakt. Ziel: Ich koche Eier und Nudeln und will wissen, wann ich nachsehen muss. Inhalte: Ich w…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p74">Baue mir einen Kochzeit-Rechner als interaktives Artefakt. Ziel: Ich koche Eier und Nudeln und will wissen, wann ich nachsehen muss. Inhalte: Ich wähle Eier (weich, mittel, hart) oder Nudeln (Spaghetti, Penne) und starte einen Countdown mit der passenden Zeit. Am Ende ertönt ein Signal. Oberfläche: Zwei große Auswahltasten, die Restzeit groß in der Mitte. Grenzen: Ein Bildschirm, keine Anmeldung, keine Werbung.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p74">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Übungsaufgabe 2.2: Eine Runde verfeinern</h3>
+<p class="vorschau">Ändere bitte nur zwei Dinge: Mach die Auswahltasten doppelt so groß und zeige die Restzeit in Minuten und Sekunden. Alles andere bleibt unverändert.</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p75">Ändere bitte nur zwei Dinge: Mach die Auswahltasten doppelt so groß und zeige die Restzeit in Minuten und Sekunden. Alles andere bleibt unverändert.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p75">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Übungsaufgabe 5.1: Eine Fehlerbeschreibung schreiben</h3>
+<p class="vorschau">Ich ändere das Tempo mit dem Schieberegler, während das Metronom läuft. Erwartet habe ich, dass der Takt ohne Pause im neuen Tempo weiterläuft. Sta…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p76">Ich ändere das Tempo mit dem Schieberegler, während das Metronom läuft. Erwartet habe ich, dass der Takt ohne Pause im neuen Tempo weiterläuft. Stattdessen setzt der Ton kurz aus und kommt erst nach einigen Sekunden wieder. Prüfe den Code auf die Ursache, erkläre sie in zwei Sätzen und liefere eine korrigierte Version. Aussehen und Funktionen sollen unverändert bleiben.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p76">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Übungsaufgabe 10.2: Eine Beispiel-App auf ein anderes Thema übertragen</h3>
+<p class="vorschau">Baue mir ein Lerntagebuch als Artefakt. Ziel: Ich halte fest, was ich gelernt habe. Inhalte: Eingabefelder für Datum, Lernthema und Minuten sowie e…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p77">Baue mir ein Lerntagebuch als Artefakt. Ziel: Ich halte fest, was ich gelernt habe. Inhalte: Eingabefelder für Datum, Lernthema und Minuten sowie eine Notiz. Eine Tabelle zeigt alle Einträge, darunter steht die Summe der Minuten dieser Woche. Oberfläche: Formular oben, Tabelle darunter, gut lesbar. Grenzen: Keine Anmeldung, keine Werbung.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p77">Prompt kopieren</button></div>
+</article>
+<article class="prompt-karte">
+<h3>Übungsaufgabe 10.3: Zwei Beispiel-Apps verbinden</h3>
+<p class="vorschau">Erweitere die Atempause: Wenn eine Sitzung beendet ist, soll automatisch ein Eintrag in einer Tabelle unter dem Kreis entstehen mit Datum, Atemmust…</p>
+<details>
+<summary>Ganzen Prompt zeigen</summary>
+<pre id="p78">Erweitere die Atempause: Wenn eine Sitzung beendet ist, soll automatisch ein Eintrag in einer Tabelle unter dem Kreis entstehen mit Datum, Atemmuster und Minuten. Unter der Tabelle steht die Summe der Minuten. Alles andere bleibt unverändert.</pre>
+</details>
+<div class="karte-aktionen"><button type="button" data-p="p78">Prompt kopieren</button></div>
+</article>
+</section>
+  </section>
+</main>
+<footer class="fuss">
+  <div class="fuss-innen">
+    <p>Dieses Angebot ist nicht von Anthropic autorisiert, gesponsert oder geprüft.</p>
+    <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

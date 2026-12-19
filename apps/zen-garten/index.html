@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zen-Garten</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui,-apple-system,"Segoe UI",Arial,sans-serif; background:#efe7d8; color:#3b3226; transition:background .6s,color .6s; }
+  body.nacht { background:#1d2433; color:#dfe6f3; }
+  main { max-width:960px; margin:0 auto; padding:12px; }
+  h1 { font-size:1.2rem; margin:0 0 8px; }
+  .layout { display:grid; grid-template-columns: 1fr 120px; gap:12px; align-items:start; }
+  @media (max-width:620px) { .layout { grid-template-columns:1fr; } .leiste { flex-direction:row !important; flex-wrap:wrap; } }
+  #garten { width:100%; max-width:640px; aspect-ratio:1; display:block; margin:0 auto; border-radius:10px; touch-action:none; cursor:crosshair; }
+  .leiste { display:flex; flex-direction:column; gap:6px; }
+  button { font:inherit; color:inherit; background:rgba(255,255,255,.6); border:2px solid rgba(60,50,38,.35); border-radius:8px; padding:6px 8px; cursor:pointer; min-height:44px; display:flex; align-items:center; gap:6px; justify-content:center; }
+  body.nacht button { background:rgba(255,255,255,.1); border-color:rgba(223,230,243,.35); }
+  button[aria-pressed="true"] { border-color:#1d6fb8; background:rgba(29,111,184,.25); }
+  button:focus-visible, input:focus-visible, textarea:focus-visible { outline:3px solid #1d6fb8; outline-offset:2px; }
+  button:disabled { opacity:.45; cursor:default; }
+  .leiste svg { width:30px; height:30px; flex:0 0 auto; }
+  .reihe { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; justify-content:center; }
+  .reihe button { min-width:44px; }
+  textarea { width:100%; height:64px; margin-top:8px; font:12px/1.3 ui-monospace,Menlo,Consolas,monospace; border-radius:6px; padding:6px; border:1px solid #8a7d68; }
+  #meldung { min-height:1.4em; font-size:.9rem; margin-top:4px; }
+  .schalter { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:8px; font-size:.9rem; }
+  .schalter label { display:flex; gap:5px; align-items:center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Zen-Garten</h1>
+  <div class="layout">
+    <svg id="garten" viewBox="0 0 160 160" aria-label="Zen-Garten, 16 mal 16 Felder" role="img"></svg>
+    <div class="leiste" id="leiste" role="group" aria-label="Elemente"></div>
+  </div>
+
+  <div class="reihe" role="group" aria-label="Bearbeiten">
+    <button type="button" id="drehL" title="Links drehen">⟲ Drehen</button>
+    <button type="button" id="drehR" title="Rechts drehen">⟳ Drehen</button>
+    <button type="button" id="gross">＋ Größer</button>
+    <button type="button" id="klein">－ Kleiner</button>
+    <button type="button" id="weg">Entfernen</button>
+  </div>
+  <div class="reihe" role="group" aria-label="Verlauf">
+    <button type="button" id="zurueck">↶ Rückgängig</button>
+    <button type="button" id="wieder">↷ Wiederholen</button>
+    <button type="button" id="tagnacht" aria-pressed="false">🌙 Nacht</button>
+    <button type="button" id="leer">Sand glätten</button>
+  </div>
+  <div class="schalter" aria-label="Hintergrundgeräusche">
+    <label><input type="checkbox" id="gWind"> Wind</label>
+    <label><input type="checkbox" id="gWasser"> Wasser</label>
+  </div>
+  <div class="reihe" role="group" aria-label="Speichern und Laden">
+    <button type="button" id="codeErzeugen">Code erzeugen</button>
+    <button type="button" id="codeLaden">Code laden</button>
+  </div>
+  <textarea id="code" aria-label="Textcode" placeholder="Hier steht der Textcode. Zum Laden einen Code einfügen."></textarea>
+  <div id="meldung" role="status" aria-live="polite"></div>
+</main>
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg', N = 16, C = 10;
+  var $ = function (id) { return document.getElementById(id); };
+  // Elemente: SVG-Inhalt um (0,0), passend in ein 10x10-Feld
+  var ELEMENTE = {
+    stein:    { n: 'Stein',    g: '<ellipse cx="0" cy="1" rx="4.2" ry="3" fill="#8b8b86"/><ellipse cx="-1" cy="0" rx="2" ry="1.2" fill="#b3b3ac"/>' },
+    bambus:   { n: 'Bambus',   g: '<rect x="-0.8" y="-4.5" width="1.6" height="9" rx=".6" fill="#5c9a4a"/><rect x="-1" y="-1.5" width="2" height=".5" fill="#3d6e30"/><rect x="-1" y="1.8" width="2" height=".5" fill="#3d6e30"/><path d="M0.8,-3 q3,-1 4,-3 M-0.8,0 q-3,-1 -4,-3" stroke="#5c9a4a" stroke-width=".8" fill="none"/>' },
+    moos:     { n: 'Moos',     g: '<circle cx="-1.5" cy="0.5" r="2.5" fill="#6aa84f"/><circle cx="1.5" cy="1" r="2.8" fill="#4f8a3c"/><circle cx="0" cy="-1" r="2.2" fill="#7bbd5f"/>' },
+    laterne:  { n: 'Laterne',  g: '<rect x="-3" y="-4.5" width="6" height="1.2" fill="#6b6b66"/><rect x="-2" y="-3.3" width="4" height="4" fill="#f5d98b" stroke="#6b6b66" stroke-width=".5"/><rect x="-1" y="0.7" width="2" height="3.8" fill="#8b8b86"/><rect x="-3" y="4" width="6" height=".9" fill="#6b6b66"/>' },
+    bonsai:   { n: 'Bonsai',   g: '<path d="M0,4.5 q-.5,-3 .5,-5" stroke="#6d4c33" stroke-width="1.4" fill="none"/><ellipse cx="0" cy="-2.2" rx="4" ry="2.4" fill="#3f8a45"/><ellipse cx="-2" cy="-.4" rx="2.2" ry="1.4" fill="#4fa356"/><rect x="-2.8" y="4" width="5.6" height="1.2" fill="#8d5b3a"/>' },
+    bruecke:  { n: 'Brücke',   g: '<path d="M-4.7,2 Q0,-4 4.7,2" stroke="#a0522d" stroke-width="1.8" fill="none"/><path d="M-4.7,2 Q0,-4 4.7,2" stroke="#d2874f" stroke-width=".6" fill="none" transform="translate(0,-.6)"/><line x1="-4.7" y1="2" x2="-4.7" y2="4" stroke="#6d3b1d" stroke-width="1"/><line x1="4.7" y1="2" x2="4.7" y2="4" stroke="#6d3b1d" stroke-width="1"/>' }
+  };
+  var zustand = { o: [], r: [] }; // o: Objekte {t,x,y,w,s}, r: Rechenspuren [feld, richtung]
+  var verlauf = [], pos = -1;
+  var modus = 'stein', gewaehlt = -1, nacht = false;
+  var svg = $('garten');
+
+  function kopie(z) { return JSON.parse(JSON.stringify(z)); }
+  function merke() { verlauf = verlauf.slice(0, pos + 1); verlauf.push(kopie(zustand)); pos = verlauf.length - 1; knoepfe(); }
+  function knoepfe() { $('zurueck').disabled = pos <= 0; $('wieder').disabled = pos >= verlauf.length - 1; }
+
+  function el(name, attrs, parent) { var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function zeichne() {
+    svg.innerHTML = '';
+    el('rect', { x: 0, y: 0, width: 160, height: 160, fill: nacht ? '#8c8a82' : '#eadfc4' }, svg);
+    // Rechenspuren
+    var g = el('g', { stroke: nacht ? '#6d6b64' : '#c9b98f', 'stroke-width': .6, 'stroke-linecap': 'round' }, svg);
+    zustand.r.forEach(function (s) {
+      var x = (s[0] % N) * C, y = Math.floor(s[0] / N) * C;
+      for (var i = 2; i < 10; i += 3) {
+        if (s[1] === 'h') el('line', { x1: x + .6, y1: y + i, x2: x + C - .6, y2: y + i }, g);
+        else el('line', { x1: x + i, y1: y + .6, x2: x + i, y2: y + C - .6 }, g);
+      }
+    });
+    // Gitter
+    var gr = el('g', { stroke: nacht ? 'rgba(255,255,255,.07)' : 'rgba(0,0,0,.06)', 'stroke-width': .3 }, svg);
+    for (var k = 0; k <= N; k++) { el('line', { x1: k * C, y1: 0, x2: k * C, y2: 160 }, gr); el('line', { x1: 0, y1: k * C, x2: 160, y2: k * C }, gr); }
+    // Objekte
+    zustand.o.forEach(function (o, i) {
+      var gg = el('g', { transform: 'translate(' + (o.x * C + C / 2) + ',' + (o.y * C + C / 2) + ') rotate(' + o.w + ') scale(' + (o.s * 1.3) + ')', 'data-i': i }, svg);
+      gg.innerHTML = ELEMENTE[o.t].g;
+      if (i === gewaehlt) el('rect', { x: -5, y: -5, width: 10, height: 10, fill: 'none', stroke: '#1d6fb8', 'stroke-width': .5, 'stroke-dasharray': '1.5 1' }, gg);
+    });
+    if (nacht) el('rect', { x: 0, y: 0, width: 160, height: 160, fill: '#0b1330', opacity: .28, 'pointer-events': 'none' }, svg);
+  }
+
+  // Leiste
+  function baueLeiste() {
+    var l = $('leiste'); l.innerHTML = '';
+    Object.keys(ELEMENTE).forEach(function (k) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-m', k); b.setAttribute('aria-pressed', k === modus ? 'true' : 'false');
+      b.innerHTML = '<svg viewBox="-5 -5 10 10" aria-hidden="true">' + ELEMENTE[k].g + '</svg><span>' + ELEMENTE[k].n + '</span>';
+      b.addEventListener('click', function () { setzeModus(k); });
+      l.appendChild(b);
+    });
+    ['rechen:Rechen', 'waehlen:Wählen'].forEach(function (p) {
+      var kv = p.split(':'), b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-m', kv[0]); b.setAttribute('aria-pressed', 'false');
+      b.textContent = (kv[0] === 'rechen' ? '〰 ' : '☝ ') + kv[1]; b.addEventListener('click', function () { setzeModus(kv[0]); }); l.appendChild(b);
+    });
+  }
+  function setzeModus(m) {
+    modus = m;
+    Array.prototype.forEach.call($('leiste').children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-m') === m ? 'true' : 'false'); });
+  }
+
+  // Eingabe im Garten
+  function zelle(e) {
+    var r = svg.getBoundingClientRect();
+    var x = Math.floor((e.clientX - r.left) / r.width * N), y = Math.floor((e.clientY - r.top) / r.height * N);
+    return (x < 0 || y < 0 || x >= N || y >= N) ? null : { x: x, y: y };
+  }
+  function objektBei(c) { for (var i = zustand.o.length - 1; i >= 0; i--) if (zustand.o[i].x === c.x && zustand.o[i].y === c.y) return i; return -1; }
+  var zieht = false, letzte = null, geaendert = false, verschiebe = -1;
+  svg.addEventListener('pointerdown', function (e) {
+    var c = zelle(e); if (!c) return;
+    svg.setPointerCapture(e.pointerId);
+    if (modus === 'rechen') { zieht = true; geaendert = false; letzte = c; harke(c, c); zeichne(); return; }
+    if (modus === 'waehlen') { var i = objektBei(c); gewaehlt = i; verschiebe = i; zeichne(); return; }
+    // Element platzieren
+    zustand.o.push({ t: modus, x: c.x, y: c.y, w: 0, s: 1 }); gewaehlt = zustand.o.length - 1; merke(); zeichne();
+  });
+  svg.addEventListener('pointermove', function (e) {
+    var c = zelle(e); if (!c) return;
+    if (zieht) { if (c.x !== letzte.x || c.y !== letzte.y) { harke(letzte, c); letzte = c; zeichne(); } }
+    else if (verschiebe >= 0 && (zustand.o[verschiebe].x !== c.x || zustand.o[verschiebe].y !== c.y)) { zustand.o[verschiebe].x = c.x; zustand.o[verschiebe].y = c.y; geaendert = true; zeichne(); }
+  });
+  function ende() { if (zieht && geaendert) merke(); if (verschiebe >= 0 && geaendert) merke(); zieht = false; verschiebe = -1; geaendert = false; }
+  svg.addEventListener('pointerup', ende); svg.addEventListener('pointercancel', ende);
+  function harke(von, nach) {
+    var richtung = Math.abs(nach.x - von.x) >= Math.abs(nach.y - von.y) ? 'h' : 'v';
+    if (von === nach) richtung = 'h';
+    var f = nach.y * N + nach.x, i;
+    for (i = 0; i < zustand.r.length; i++) if (zustand.r[i][0] === f) break;
+    if (i < zustand.r.length) { if (zustand.r[i][1] === richtung) return; zustand.r[i][1] = richtung; } else zustand.r.push([f, richtung]);
+    geaendert = true;
+  }
+
+  // Bearbeiten
+  function aufGewaehlt(fn) { if (gewaehlt < 0 || !zustand.o[gewaehlt]) return; fn(zustand.o[gewaehlt]); merke(); zeichne(); }
+  $('drehL').addEventListener('click', function () { aufGewaehlt(function (o) { o.w = (o.w + 315) % 360; }); });
+  $('drehR').addEventListener('click', function () { aufGewaehlt(function (o) { o.w = (o.w + 45) % 360; }); });
+  $('gross').addEventListener('click', function () { aufGewaehlt(function (o) { o.s = Math.min(2.5, Math.round((o.s + .25) * 100) / 100); }); });
+  $('klein').addEventListener('click', function () { aufGewaehlt(function (o) { o.s = Math.max(.5, Math.round((o.s - .25) * 100) / 100); }); });
+  $('weg').addEventListener('click', function () { if (gewaehlt >= 0 && zustand.o[gewaehlt]) { zustand.o.splice(gewaehlt, 1); gewaehlt = -1; merke(); zeichne(); } });
+  $('leer').addEventListener('click', function () { if (zustand.r.length) { zustand.r = []; merke(); zeichne(); } });
+
+  function springe(p) { pos = p; zustand = kopie(verlauf[pos]); gewaehlt = -1; knoepfe(); zeichne(); }
+  $('zurueck').addEventListener('click', function () { if (pos > 0) springe(pos - 1); });
+  $('wieder').addEventListener('click', function () { if (pos < verlauf.length - 1) springe(pos + 1); });
+  $('tagnacht').addEventListener('click', function () {
+    nacht = !nacht; document.body.classList.toggle('nacht', nacht);
+    this.setAttribute('aria-pressed', nacht ? 'true' : 'false'); this.textContent = nacht ? '☀ Tag' : '🌙 Nacht'; zeichne();
+  });
+
+  // Speichern und Laden: ZG1; + Base64 von JSON
+  function erzeuge() { return 'ZG1;' + btoa(JSON.stringify(zustand)); }
+  function lade(text) {
+    var t = text.trim();
+    if (t.indexOf('ZG1;') !== 0) return false;
+    try {
+      var z = JSON.parse(atob(t.slice(4)));
+      if (!z || !Array.isArray(z.o) || !Array.isArray(z.r)) return false;
+      for (var i = 0; i < z.o.length; i++) { var o = z.o[i]; if (!ELEMENTE[o.t] || !(o.x >= 0 && o.x < N && o.y >= 0 && o.y < N) || typeof o.w !== 'number' || !(o.s >= .5 && o.s <= 2.5)) return false; }
+      for (var j = 0; j < z.r.length; j++) { var r = z.r[j]; if (!(r[0] >= 0 && r[0] < N * N) || (r[1] !== 'h' && r[1] !== 'v')) return false; }
+      zustand = { o: z.o, r: z.r }; gewaehlt = -1; merke(); zeichne(); return true;
+    } catch (e) { return false; }
+  }
+  function meldung(t) { $('meldung').textContent = t; }
+  $('codeErzeugen').addEventListener('click', function () {
+    var c = erzeuge(); $('code').value = c;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c).then(function () { meldung('Code erzeugt und kopiert.'); }, function () { meldung('Code erzeugt. Bitte selbst kopieren.'); });
+    else meldung('Code erzeugt. Bitte selbst kopieren.');
+  });
+  $('codeLaden').addEventListener('click', function () { meldung(lade($('code').value) ? 'Geladen.' : 'Der Code ist ungültig.'); });
+
+  // Geräusche (selbst erzeugt)
+  var ac = null, quellen = {};
+  function ctx() { if (!ac) { var A = window.AudioContext || window.webkitAudioContext; if (A) ac = new A(); } if (ac && ac.state === 'suspended') ac.resume(); }
+  function rausch() {
+    var len = ac.sampleRate * 2, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0), last = 0;
+    for (var i = 0; i < len; i++) { var w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; }
+    var s = ac.createBufferSource(); s.buffer = buf; s.loop = true; return s;
+  }
+  function an(name) {
+    ctx(); if (!ac || quellen[name]) return;
+    var s = rausch(), f = ac.createBiquadFilter(), g = ac.createGain(), nodes = [s];
+    if (name === 'wind') { f.type = 'bandpass'; f.frequency.value = 400; f.Q.value = .6; g.gain.value = .22; var l = ac.createOscillator(), lg = ac.createGain(); l.frequency.value = .15; lg.gain.value = 120; l.connect(lg); lg.connect(f.frequency); l.start(); nodes.push(l); }
+    else { f.type = 'highpass'; f.frequency.value = 900; g.gain.value = .12; }
+    s.connect(f); f.connect(g); g.connect(ac.destination); s.start(); quellen[name] = { g: g, nodes: nodes };
+  }
+  function aus(name) { var q = quellen[name]; if (!q) return; q.nodes.forEach(function (n) { try { n.stop(); } catch (e) {} }); q.g.disconnect(); delete quellen[name]; }
+  $('gWind').addEventListener('change', function () { if (this.checked) an('wind'); else aus('wind'); });
+  $('gWasser').addEventListener('change', function () { if (this.checked) an('wasser'); else aus('wasser'); });
+
+  baueLeiste(); merke(); zeichne();
+})();
+</script>
+</body>
+</html>

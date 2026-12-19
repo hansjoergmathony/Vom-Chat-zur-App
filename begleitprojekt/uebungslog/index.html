@@ -1,32 +1,52 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Übungslog – Vom Chat zur App</title>
+<meta name="description" content="Übungslog: Ich halte meine Gitarrenübungen fest.">
 <link rel="canonical" href="https://www.vomchatzurapp.de/begleitprojekt/uebungslog/">
-<style>:root{color-scheme:light dark}
-body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem}
-h1{line-height:1.2}h2{margin-top:2rem;border-bottom:2px solid;font-size:1.2rem}
-pre{white-space:pre-wrap;background:rgba(127,127,127,.14);padding:.8rem;border-radius:6px;font-size:.9rem}
-button,.btn{font:inherit;padding:.35rem .9rem;cursor:pointer}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid rgba(127,127,127,.4);padding:.4rem .5rem;text-align:left;vertical-align:top}
-.meta{font-size:.9rem;opacity:.85}.box{border:2px solid;border-radius:6px;padding:.6rem .9rem;margin:1rem 0}
-iframe{width:100%;height:32rem;border:1px solid rgba(127,127,127,.5);border-radius:6px}
-footer{margin-top:3rem;font-size:.85rem;border-top:1px solid;padding-top:1rem}</style></head><body>
-<p class="meta"><a href="../../index.html">Alle Prompts zum Buch</a> · <a href="../../beispiele/">Beispiel-Apps</a></p>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="kopf-innen">
+    <a class="marke" href="../../index.html">
+      <span class="marke-titel">Vom Chat zur App</span>
+      <span class="marke-unter">Claude Artefakte in der Praxis</span>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="../../index.html">Prompts</a>
+      <a href="../../beispiele/">Beispiel-Apps</a>
+      <a href="../../beispiele/#begleitprojekt" aria-current="page">Begleitprojekt</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="inhalt">
+<p class="meta"><a href="../../beispiele/">Alle Beispiel-Apps</a></p>
 <h1>Baustein B: Übungslog</h1>
-<p class="meta">Begleitprojekt Übungsbegleiter · Stufe: Einsteiger · Technik: HTML</p>
-<h2>Ziel</h2><p>Ich halte meine Gitarrenübungen fest.</p>
-<h2>Ausprobieren</h2><p class="meta">Die Demo folgt.</p>
+<p class="kennzeichen"><span>Begleitprojekt Übungsbegleiter</span><span>Stufe: Einsteiger</span><span>Technik: HTML</span></p>
+<section class="abschnitt"><h2>Ziel</h2><p>Ich halte meine Gitarrenübungen fest.</p></section>
+<section class="abschnitt"><h2>Ausprobieren</h2><p class="meta">Die Demo folgt.</p></section>
+<section class="abschnitt">
 <h2>Prompt</h2>
-<pre id="prompt">Baue mir einen Übungslog als Artefakt. Ziel: Ich halte meine Gitarrenübungen fest. Inhalte: Eingabefelder für Datum, Übung und Minuten sowie eine Notiz. Eine Tabelle zeigt alle Einträge, darunter steht die Summe der Minuten dieser Woche. Speichere die Einträge, falls das in Artefakten möglich ist, und sage mir danach, wo sie liegen und was passiert, wenn ich das Artefakt schließe. Oberfläche: Formular oben, Tabelle darunter, gut lesbar. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.</pre><button type="button" data-p="prompt">Prompt kopieren</button>
-<details><summary>Aufbau nach den vier Bausteinen</summary><dl><dt><strong>Auftrag</strong></dt><dd>Baue mir einen Übungslog als Artefakt.</dd><dt><strong>Ziel</strong></dt><dd>Ich halte meine Gitarrenübungen fest.</dd><dt><strong>Inhalte</strong></dt><dd>Eingabefelder für Datum, Übung und Minuten sowie eine Notiz. Eine Tabelle zeigt alle Einträge, darunter steht die Summe der Minuten dieser Woche. Speichere die Einträge, falls das in Artefakten möglich ist, und sage mir danach, wo sie liegen und was passiert, wenn ich das Artefakt schließe.</dd><dt><strong>Oberfläche</strong></dt><dd>Formular oben, Tabelle darunter, gut lesbar.</dd><dt><strong>Grenzen</strong></dt><dd>Keine Anmeldung, keine Werbung, keine externen Daten.</dd></dl></details>
-<h2>Probe</h2><p class="meta">Entwurf, noch nicht mit dem Prompt getestet.</p><ul><li>Einen Eintrag speichern: Er erscheint in der Tabelle, die Wochensumme stimmt.</li></ul>
+<article class="prompt-karte">
+<pre id="prompt">Baue mir einen Übungslog als Artefakt. Ziel: Ich halte meine Gitarrenübungen fest. Inhalte: Eingabefelder für Datum, Übung und Minuten sowie eine Notiz. Eine Tabelle zeigt alle Einträge, darunter steht die Summe der Minuten dieser Woche. Speichere die Einträge, falls das in Artefakten möglich ist, und sage mir danach, wo sie liegen und was passiert, wenn ich das Artefakt schließe. Oberfläche: Formular oben, Tabelle darunter, gut lesbar. Grenzen: Keine Anmeldung, keine Werbung, keine externen Daten.</pre>
+<div class="karte-aktionen"><button type="button" data-p="prompt">Prompt kopieren</button></div>
+</article>
+<details class="bausteine kasten"><summary>Aufbau nach den vier Bausteinen</summary><dl><dt><strong>Auftrag</strong></dt><dd>Baue mir einen Übungslog als Artefakt.</dd><dt><strong>Ziel</strong></dt><dd>Ich halte meine Gitarrenübungen fest.</dd><dt><strong>Inhalte</strong></dt><dd>Eingabefelder für Datum, Übung und Minuten sowie eine Notiz. Eine Tabelle zeigt alle Einträge, darunter steht die Summe der Minuten dieser Woche. Speichere die Einträge, falls das in Artefakten möglich ist, und sage mir danach, wo sie liegen und was passiert, wenn ich das Artefakt schließe.</dd><dt><strong>Oberfläche</strong></dt><dd>Formular oben, Tabelle darunter, gut lesbar.</dd><dt><strong>Grenzen</strong></dt><dd>Keine Anmeldung, keine Werbung, keine externen Daten.</dd></dl></details>
+</section>
+<section class="abschnitt"><h2>Probe</h2><p class="meta">Entwurf, noch nicht mit dem Prompt getestet.</p><ul><li>Einen Eintrag speichern: Er erscheint in der Tabelle, die Wochensumme stimmt.</li></ul></section>
 <p class="meta">Stand der Seite: 17.12.2026</p>
-<footer><p>Dieses Angebot ist nicht von Anthropic autorisiert, gesponsert oder geprüft.</p>
-<p><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></p></footer>
-<script>
-document.addEventListener('click',function(ev){var b=ev.target.closest('button[data-p]');if(!b)return;
-var el=document.getElementById(b.dataset.p),old=b.textContent;
-function done(m){b.textContent=m;setTimeout(function(){b.textContent=old},1800)}
-function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);done('Markiert – jetzt Strg+C bzw. Cmd+C')}
-if(navigator.clipboard){navigator.clipboard.writeText(el.textContent).then(function(){done('Kopiert')},sel)}else sel()});
-</script></body></html>
+</main>
+<footer class="fuss">
+  <div class="fuss-innen">
+    <p>Dieses Angebot ist nicht von Anthropic autorisiert, gesponsert oder geprüft.</p>
+    <p><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></p>
+  </div>
+</footer>
+<script src="../../site.js"></script>
+</body>
+</html>
