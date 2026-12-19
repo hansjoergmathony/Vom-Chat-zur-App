@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akkordkarten</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; background:#fff; color:#000; line-height:1.4; }
+  main { max-width:980px; margin:0 auto; padding:20px 16px 36px; }
+  h1 { font-size:1.5rem; margin:0 0 6px; }
+  .hint { margin:0 0 16px; }
+  .karten { display:flex; flex-wrap:wrap; gap:14px; }
+  .karte { border:2px solid #000; padding:12px 12px 8px; width:168px; text-align:center; }
+  .karte h2 { margin:0 0 8px; font-size:1.8rem; }
+  svg { display:block; width:100%; height:auto; }
+  .griff { margin:8px 0 0; font-variant-numeric:tabular-nums; letter-spacing:.08em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Akkordkarten</h1>
+  <p class="hint">Fünf Grundakkorde. x heißt nicht spielen, 0 heißt leere Saite. Die Saiten laufen von der tiefen E-Saite links zur hohen e-Saite rechts.</p>
+  <div class="karten" id="karten"></div>
+</main>
+<script>
+(function () {
+  var akkorde = [
+    { name:'Em', griff:'022000' },
+    { name:'G', griff:'320003' },
+    { name:'C', griff:'x32010' },
+    { name:'D', griff:'xx0232' },
+    { name:'Am', griff:'x02210' }
+  ];
+
+  function diagramm(griff) {
+    var left = 28, top = 36, bundH = 36, saiteB = 22;
+    var svg = '<svg viewBox="0 0 160 200" role="img" aria-label="Griffbild '+griff+'">';
+    svg += '<rect x="'+left+'" y="'+top+'" width="'+(5*saiteB)+'" height="'+(4*bundH)+'" fill="#fff" stroke="#000" stroke-width="2"/>';
+    for (var b = 1; b < 4; b++) {
+      var y = top + b * bundH;
+      svg += '<line x1="'+left+'" y1="'+y+'" x2="'+(left+5*saiteB)+'" y2="'+y+'" stroke="#000" stroke-width="2"/>';
+    }
+    for (var s = 0; s < 6; s++) {
+      var x = left + s * saiteB;
+      svg += '<line x1="'+x+'" y1="'+top+'" x2="'+x+'" y2="'+(top+4*bundH)+'" stroke="#000" stroke-width="2"/>';
+      var z = griff[s];
+      if (z === 'x') svg += '<text x="'+x+'" y="24" text-anchor="middle" font-size="16" font-weight="700">x</text>';
+      else if (z === '0') svg += '<circle cx="'+x+'" cy="18" r="6" fill="#fff" stroke="#000" stroke-width="2"/>';
+      else {
+        var bund = parseInt(z, 10);
+        var cy = top + (bund - 0.5) * bundH;
+        svg += '<circle cx="'+x+'" cy="'+cy+'" r="8" fill="#000"/>';
+      }
+    }
+    svg += '</svg>';
+    return svg;
+  }
+
+  var ziel = document.getElementById('karten');
+  akkorde.forEach(function (a) {
+    var karte = document.createElement('article');
+    karte.className = 'karte';
+    karte.innerHTML = '<h2>'+a.name+'</h2>'+diagramm(a.griff)+'<p class="griff">'+a.griff+'</p>';
+    ziel.appendChild(karte);
+  });
+})();
+</script>
+</body>
+</html>

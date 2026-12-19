@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budgetplaner</title>
+<style>
+  :root { --text:#1f2933; --muted:#52606d; --line:#cbd2d9; --bg:#f5f7fa; --card:#fff; --ein:#157347; --aus:#b42318; --accent:#1d4ed8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.5; }
+  main { max-width:860px; margin:0 auto; padding:20px 16px 40px; }
+  h1 { font-size:1.5rem; margin:0 0 4px; }
+  .hint { color:var(--muted); margin:0 0 14px; }
+  .reiter { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .reiter button { font:inherit; min-height:44px; padding:8px 14px; border-radius:8px; border:2px solid var(--accent); background:#fff; color:var(--accent); font-weight:650; cursor:pointer; }
+  .reiter button[aria-selected="true"] { background:var(--accent); color:#fff; }
+  .reiter button:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .karten { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; }
+  .kachel, .karte { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .kachel .name { color:var(--muted); font-size:.9rem; }
+  .kachel .wert { font-size:1.5rem; font-weight:750; font-variant-numeric:tabular-nums; }
+  .ein { color:var(--ein); }
+  .aus { color:var(--aus); }
+  .status { display:inline-block; margin-top:6px; padding:4px 10px; border-radius:999px; font-weight:700; }
+  .status.rot { background:#fde8e6; color:#8f1d14; }
+  .status.gelb { background:#fff4d6; color:#8a5a00; }
+  .status.gruen { background:#e5f6ec; color:#0f5c32; }
+  .zwei { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  form { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+  label { display:flex; flex-direction:column; gap:4px; font-weight:650; font-size:.92rem; }
+  input, select { font:inherit; min-height:44px; padding:8px 10px; border:1px solid #9aa5b1; border-radius:8px; }
+  .primaer, .loeschen { font:inherit; min-height:44px; border-radius:8px; cursor:pointer; font-weight:650; }
+  .primaer { background:var(--accent); color:#fff; border:0; padding:8px 14px; align-self:end; }
+  .loeschen { background:#fff; color:var(--aus); border:1px solid var(--aus); padding:4px 10px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { padding:8px; border-bottom:1px solid #e4e7eb; text-align:left; }
+  td.betrag { text-align:right; font-variant-numeric:tabular-nums; }
+  svg { display:block; width:100%; height:auto; }
+  .note { color:var(--muted); font-size:.85rem; margin-top:14px; }
+  [hidden] { display:none !important; }
+  @media (max-width:700px) { .zwei { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Budgetplaner</h1>
+  <p class="hint">Behalte Einnahmen, Ausgaben und Sparen im Blick. Die Beispieldaten sind erfunden. Keine echten Kontodaten eingeben.</p>
+  <div class="reiter" role="tablist" aria-label="Bereiche">
+    <button type="button" role="tab" id="tab-uebersicht" aria-selected="true" aria-controls="uebersicht">Übersicht</button>
+    <button type="button" role="tab" id="tab-ausgaben" aria-selected="false" aria-controls="ausgaben">Ausgaben verwalten</button>
+    <button type="button" role="tab" id="tab-verlauf" aria-selected="false" aria-controls="verlauf">Verlauf</button>
+  </div>
+
+  <section id="uebersicht" role="tabpanel">
+    <div class="karten">
+      <div class="kachel"><div class="name">Einnahmen</div><div class="wert ein" id="sum-ein">–</div></div>
+      <div class="kachel"><div class="name">Ausgaben</div><div class="wert aus" id="sum-aus">–</div></div>
+      <div class="kachel"><div class="name">Sparquote</div><div class="wert" id="quote">–</div><div class="status" id="status">–</div></div>
+    </div>
+    <div class="zwei">
+      <div class="karte"><svg id="torte" viewBox="0 0 280 220" role="img" aria-label="Ausgaben nach Kategorie"></svg></div>
+      <div class="karte" id="legende"></div>
+    </div>
+  </section>
+
+  <section id="ausgaben" role="tabpanel" hidden>
+    <form id="form">
+      <label>Datum<input id="datum" type="date" required></label>
+      <label>Art
+        <select id="art"><option value="ausgabe">Ausgabe</option><option value="einnahme">Einnahme</option></select>
+      </label>
+      <label>Kategorie<input id="kategorie" required maxlength="40" placeholder="z. B. Lebensmittel"></label>
+      <label>Betrag (€)<input id="betrag" type="number" min="0.01" step="0.01" required></label>
+      <button class="primaer" type="submit">Eintrag hinzufügen</button>
+    </form>
+    <div class="karte" style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Datum</th><th>Art</th><th>Kategorie</th><th>Betrag</th><th></th></tr></thead>
+        <tbody id="liste"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="verlauf" role="tabpanel" hidden>
+    <div class="karte">
+      <svg id="verlauf-svg" viewBox="0 0 640 280" role="img" aria-label="Einnahmen, Ausgaben und Sparquote pro Monat"></svg>
+      <p class="hint" style="margin:8px 0 0">Grün: Einnahmen. Rot: Ausgaben. Blaue Linie: Sparquote.</p>
+    </div>
+  </section>
+  <p class="note">Probe: Einnahmen 2.000 €, Ausgaben 1.500 € ergeben 25 % Sparquote und Finanzstatus grün. Die Einträge bleiben in diesem Browser gespeichert. Keine Finanzberatung.</p>
+</main>
+<script>
+(function () {
+  var KEY = 'vcza-budgetplaner';
+  var beispiel = [
+    { id:'b1', datum:'2026-10-01', art:'einnahme', kategorie:'Gehalt', betrag:2000 },
+    { id:'b2', datum:'2026-10-03', art:'ausgabe', kategorie:'Miete', betrag:800 },
+    { id:'b3', datum:'2026-10-08', art:'ausgabe', kategorie:'Lebensmittel', betrag:400 },
+    { id:'b4', datum:'2026-10-12', art:'ausgabe', kategorie:'Verkehr', betrag:300 },
+    { id:'b5', datum:'2026-11-01', art:'einnahme', kategorie:'Gehalt', betrag:2000 },
+    { id:'b6', datum:'2026-11-04', art:'ausgabe', kategorie:'Miete', betrag:800 },
+    { id:'b7', datum:'2026-11-09', art:'ausgabe', kategorie:'Lebensmittel', betrag:360 },
+    { id:'b8', datum:'2026-11-18', art:'ausgabe', kategorie:'Freizeit', betrag:140 },
+    { id:'b9', datum:'2026-12-01', art:'einnahme', kategorie:'Gehalt', betrag:2000 },
+    { id:'b10', datum:'2026-12-02', art:'ausgabe', kategorie:'Miete', betrag:800 },
+    { id:'b11', datum:'2026-12-07', art:'ausgabe', kategorie:'Lebensmittel', betrag:420 },
+    { id:'b12', datum:'2026-12-15', art:'ausgabe', kategorie:'Verkehr', betrag:280 }
+  ];
+  var farben = ['#1d4ed8','#0f766e','#b45309','#7c3aed','#be123c','#365314'];
+  var euro = new Intl.NumberFormat('de-DE', { style:'currency', currency:'EUR' });
+  var proz = new Intl.NumberFormat('de-DE', { style:'percent', maximumFractionDigits:0 });
+  var eintraege = laden();
+
+  function laden() {
+    try {
+      var roh = localStorage.getItem(KEY);
+      if (roh) return JSON.parse(roh);
+    } catch (e) {}
+    return beispiel.slice();
+  }
+  function speichern() { try { localStorage.setItem(KEY, JSON.stringify(eintraege)); } catch (e) {} }
+
+  function summe(art, liste) {
+    return (liste || eintraege).filter(function (e) { return e.art === art; }).reduce(function (s, e) { return s + e.betrag; }, 0);
+  }
+  function aktuellerMonat() {
+    var m = eintraege.map(function (e) { return e.datum.slice(0, 7); }).sort();
+    return m[m.length - 1];
+  }
+  function monatseintraege(monat) {
+    return eintraege.filter(function (e) { return e.datum.slice(0, 7) === monat; });
+  }
+
+  function zeichneTorte(ausgaben) {
+    var gruppen = {};
+    ausgaben.forEach(function (e) { gruppen[e.kategorie] = (gruppen[e.kategorie] || 0) + e.betrag; });
+    var teile = Object.keys(gruppen).map(function (k) { return { name:k, wert:gruppen[k] }; });
+    var total = teile.reduce(function (s, t) { return s + t.wert; }, 0) || 1;
+    var svg = document.getElementById('torte');
+    var html = '';
+    var start = -Math.PI / 2;
+    teile.forEach(function (t, i) {
+      var winkel = t.wert / total * Math.PI * 2;
+      var ende = start + winkel;
+      var x1 = 110 + Math.cos(start) * 80, y1 = 110 + Math.sin(start) * 80;
+      var x2 = 110 + Math.cos(ende) * 80, y2 = 110 + Math.sin(ende) * 80;
+      var gross = winkel > Math.PI ? 1 : 0;
+      html += '<path d="M110,110 L'+x1+','+y1+' A80,80 0 '+gross+' 1 '+x2+','+y2+' Z" fill="'+farben[i % farben.length]+'"><title>'+t.name+': '+euro.format(t.wert)+'</title></path>';
+      start = ende;
+    });
+    svg.innerHTML = html || '<text x="140" y="110" text-anchor="middle" fill="#52606d">Keine Ausgaben</text>';
+    document.getElementById('legende').innerHTML = teile.map(function (t, i) {
+      return '<p><span style="display:inline-block;width:12px;height:12px;background:'+farben[i % farben.length]+';margin-right:8px"></span>'+t.name+': '+euro.format(t.wert)+'</p>';
+    }).join('') || '<p>Keine Ausgaben in diesem Monat.</p>';
+  }
+
+  function zeichneVerlauf() {
+    var monate = Array.from(new Set(eintraege.map(function (e) { return e.datum.slice(0, 7); }))).sort();
+    var svg = document.getElementById('verlauf-svg');
+    var l = 48, t = 16, b = 36, w = 640, h = 280, iw = w - l - 16, ih = h - t - b;
+    var max = 1;
+    var reihen = monate.map(function (m) {
+      var liste = monatseintraege(m);
+      var ein = summe('einnahme', liste), aus = summe('ausgabe', liste);
+      max = Math.max(max, ein, aus);
+      return { m:m, ein:ein, aus:aus, quote: ein ? (ein - aus) / ein : 0 };
+    });
+    var html = '';
+    reihen.forEach(function (r, i) {
+      var x = l + (i + 0.5) * (iw / Math.max(reihen.length, 1));
+      var bw = Math.min(28, iw / Math.max(reihen.length, 1) * 0.28);
+      var hEin = r.ein / max * ih, hAus = r.aus / max * ih;
+      html += '<rect x="'+(x-bw-2)+'" y="'+(t+ih-hEin)+'" width="'+bw+'" height="'+hEin+'" fill="#157347"/>';
+      html += '<rect x="'+(x+2)+'" y="'+(t+ih-hAus)+'" width="'+bw+'" height="'+hAus+'" fill="#b42318"/>';
+      html += '<text x="'+x+'" y="'+(h-12)+'" text-anchor="middle" font-size="12" fill="#52606d">'+r.m+'</text>';
+    });
+    if (reihen.length) {
+      var pts = reihen.map(function (r, i) {
+        var x = l + (i + 0.5) * (iw / reihen.length);
+        var y = t + ih - Math.max(0, Math.min(1, r.quote)) * ih;
+        return x + ',' + y;
+      }).join(' ');
+      html += '<polyline fill="none" stroke="#1d4ed8" stroke-width="3" points="'+pts+'"/>';
+    }
+    svg.innerHTML = html;
+  }
+
+  function listeZeichnen() {
+    var tb = document.getElementById('liste');
+    tb.innerHTML = '';
+    eintraege.slice().sort(function (a, b) { return a.datum < b.datum ? 1 : -1; }).forEach(function (e) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td></td><td></td><td></td><td class="betrag"></td><td></td>';
+      tr.children[0].textContent = e.datum.split('-').reverse().join('.');
+      tr.children[1].textContent = e.art === 'einnahme' ? 'Einnahme' : 'Ausgabe';
+      tr.children[2].textContent = e.kategorie;
+      tr.children[3].textContent = (e.art === 'einnahme' ? '+ ' : '− ') + euro.format(e.betrag);
+      tr.children[3].className = 'betrag ' + (e.art === 'einnahme' ? 'ein' : 'aus');
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'loeschen'; btn.textContent = 'Löschen';
+      btn.addEventListener('click', function () {
+        eintraege = eintraege.filter(function (x) { return x.id !== e.id; });
+        speichern(); aktualisieren();
+      });
+      tr.children[4].appendChild(btn);
+      tb.appendChild(tr);
+    });
+  }
+
+  function aktualisieren() {
+    var monat = aktuellerMonat();
+    var liste = monat ? monatseintraege(monat) : [];
+    var ein = summe('einnahme', liste), aus = summe('ausgabe', liste);
+    var quote = ein ? (ein - aus) / ein : 0;
+    document.getElementById('sum-ein').textContent = '+ ' + euro.format(ein);
+    document.getElementById('sum-aus').textContent = '− ' + euro.format(aus);
+    document.getElementById('quote').textContent = proz.format(quote);
+    var status = document.getElementById('status');
+    if (quote < 0.1) { status.textContent = 'Finanzstatus rot'; status.className = 'status rot'; }
+    else if (quote < 0.2) { status.textContent = 'Finanzstatus gelb'; status.className = 'status gelb'; }
+    else { status.textContent = 'Finanzstatus grün'; status.className = 'status gruen'; }
+    zeichneTorte(liste.filter(function (e) { return e.art === 'ausgabe'; }));
+    zeichneVerlauf();
+    listeZeichnen();
+  }
+
+  function reiter(id) {
+    ['uebersicht', 'ausgaben', 'verlauf'].forEach(function (name) {
+      document.getElementById(name).hidden = name !== id;
+      document.getElementById('tab-' + name).setAttribute('aria-selected', name === id ? 'true' : 'false');
+    });
+  }
+  document.getElementById('tab-uebersicht').addEventListener('click', function () { reiter('uebersicht'); });
+  document.getElementById('tab-ausgaben').addEventListener('click', function () { reiter('ausgaben'); });
+  document.getElementById('tab-verlauf').addEventListener('click', function () { reiter('verlauf'); });
+  document.getElementById('form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    eintraege.push({
+      id: 'n' + Date.now(),
+      datum: document.getElementById('datum').value,
+      art: document.getElementById('art').value,
+      kategorie: document.getElementById('kategorie').value.trim(),
+      betrag: parseFloat(document.getElementById('betrag').value)
+    });
+    speichern();
+    ev.target.reset();
+    document.getElementById('datum').valueAsDate = new Date();
+    aktualisieren();
+  });
+  document.getElementById('datum').valueAsDate = new Date();
+  aktualisieren();
+})();
+</script>
+</body>
+</html>

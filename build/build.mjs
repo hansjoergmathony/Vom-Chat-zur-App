@@ -75,7 +75,7 @@ function detail(it, bereich) {
     ? `<section class="abschnitt">
 <h2>Ausprobieren</h2>
 <p class="meta">Referenzergebnis${it.getestet ? ', erzeugt am ' + esc(it.getestet.datum) + ' mit ' + esc(it.getestet.modell) : ''}. Dein Ergebnis wird abweichen.</p>
-<div class="demo-rahmen"><iframe src="../../apps/${it.slug}/index.html" title="Demo: ${esc(it.name)}" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe></div>
+<div class="demo-rahmen"><iframe src="../../apps/${it.slug}/index.html" title="Demo: ${esc(it.name)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms"></iframe></div>
 <p><a class="btn" href="../../apps/${it.slug}/index.html" target="_blank" rel="noopener">In neuem Tab öffnen</a></p>
 <p class="meta">Dies ist ein Beispielergebnis. Wenn du den Auftrag selbst bei Claude eingibst, sieht deines etwas anders aus.</p>
 <p class="meta">Der Code der Demo-Apps wurde mit Claude (Anthropic) erzeugt und vom Autor zusammengestellt und geprüft. Er steht unter der MIT-Lizenz.</p>

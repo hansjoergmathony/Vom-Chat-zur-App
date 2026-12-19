@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übungslog</title>
+<style>
+  :root { --text:#1f2933; --muted:#52606d; --line:#cbd2d9; --bg:#f5f7fa; --accent:#1d4ed8; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.5; }
+  main { max-width:760px; margin:0 auto; padding:20px 16px 40px; }
+  h1 { font-size:1.5rem; margin:0 0 4px; }
+  .hint { color:var(--muted); margin:0 0 16px; }
+  form { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  label { display:flex; flex-direction:column; gap:5px; font-weight:650; }
+  input, textarea { font:inherit; min-height:44px; padding:8px 10px; border:1px solid #9aa5b1; border-radius:8px; }
+  textarea { min-height:72px; grid-column:1 / -1; }
+  .voll { grid-column:1 / -1; }
+  button { font:inherit; min-height:44px; border:0; border-radius:8px; background:var(--accent); color:#fff; font-weight:700; cursor:pointer; padding:8px 16px; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .tabelle { overflow-x:auto; margin-top:16px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { padding:9px 10px; border-bottom:1px solid #e4e7eb; text-align:left; vertical-align:top; }
+  td.min { text-align:right; font-variant-numeric:tabular-nums; }
+  .summe { margin:12px 0 0; font-size:1.15rem; font-weight:750; }
+  .speicher { background:#eef4ff; border:1px solid #c7d7fe; border-radius:12px; padding:12px 14px; margin-top:16px; }
+  .fehler { color:#b42318; font-weight:650; min-height:1.4em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Übungslog</h1>
+  <p class="hint">Halte fest, wann und wie lange du Gitarre geübt hast.</p>
+  <form id="form">
+    <label>Datum<input id="datum" type="date" required></label>
+    <label>Übung<input id="uebung" required maxlength="80" placeholder="z. B. Tonleiter A-Moll"></label>
+    <label>Minuten<input id="minuten" type="number" min="1" max="600" step="1" required></label>
+    <label class="voll">Notiz<textarea id="notiz" maxlength="200" placeholder="optional"></textarea></label>
+    <button type="submit">Speichern</button>
+  </form>
+  <p class="fehler" id="fehler" role="alert"></p>
+  <div class="tabelle">
+    <table>
+      <thead><tr><th>Datum</th><th>Übung</th><th>Minuten</th><th>Notiz</th></tr></thead>
+      <tbody id="liste"></tbody>
+    </table>
+  </div>
+  <p class="summe" id="summe">Summe dieser Woche: 0 Minuten</p>
+  <div class="speicher">
+    <strong>Wo die Einträge liegen</strong>
+    <p>Die Einträge werden in diesem Browser unter dem Schlüssel <code>vcza-uebungslog</code> gespeichert. Wenn du das Artefakt schließt und später wieder öffnest, sind sie noch da, solange du denselben Browser und dasselbe Gerät verwendest. Wenn du die Browserdaten löschst, sind die Einträge weg. Es wird nichts ins Internet gesendet.</p>
+  </div>
+</main>
+<script>
+(function () {
+  var KEY = 'vcza-uebungslog';
+  var eintraege = laden();
+
+  function laden() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; }
+  }
+  function speichern() {
+    try { localStorage.setItem(KEY, JSON.stringify(eintraege)); } catch (e) {
+      document.getElementById('fehler').textContent = 'Speichern im Browser ist gerade nicht möglich.';
+    }
+  }
+  function wochenstart(d) {
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var tag = (x.getDay() + 6) % 7;
+    x.setDate(x.getDate() - tag);
+    return x;
+  }
+  function dieseWoche(iso) {
+    var d = new Date(iso + 'T00:00:00');
+    var start = wochenstart(new Date());
+    var ende = new Date(start); ende.setDate(start.getDate() + 7);
+    return d >= start && d < ende;
+  }
+  function zeichnen() {
+    var tb = document.getElementById('liste');
+    tb.innerHTML = '';
+    var summe = 0;
+    eintraege.slice().sort(function (a, b) { return a.datum < b.datum ? 1 : -1; }).forEach(function (e) {
+      var tr = document.createElement('tr');
+      [e.datum.split('-').reverse().join('.'), e.uebung, String(e.minuten), e.notiz || '–'].forEach(function (txt, i) {
+        var td = document.createElement('td');
+        td.textContent = txt;
+        if (i === 2) td.className = 'min';
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+      if (dieseWoche(e.datum)) summe += e.minuten;
+    });
+    if (!eintraege.length) {
+      var leer = document.createElement('tr');
+      leer.innerHTML = '<td colspan="4">Noch keine Einträge.</td>';
+      tb.appendChild(leer);
+    }
+    document.getElementById('summe').textContent = 'Summe dieser Woche: ' + summe + ' Minuten';
+  }
+
+  document.getElementById('datum').valueAsDate = new Date();
+  document.getElementById('form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var datum = document.getElementById('datum').value;
+    var uebung = document.getElementById('uebung').value.trim();
+    var minuten = parseInt(document.getElementById('minuten').value, 10);
+    var notiz = document.getElementById('notiz').value.trim();
+    var fehler = '';
+    if (!datum) fehler = 'Bitte ein Datum wählen.';
+    else if (!uebung) fehler = 'Bitte eine Übung eintragen.';
+    else if (!(minuten > 0)) fehler = 'Bitte die Minuten als Zahl größer als 0 eintragen.';
+    document.getElementById('fehler').textContent = fehler;
+    if (fehler) return;
+    eintraege.push({ datum:datum, uebung:uebung, minuten:minuten, notiz:notiz });
+    speichern();
+    ev.target.reset();
+    document.getElementById('datum').valueAsDate = new Date();
+    zeichnen();
+  });
+  zeichnen();
+})();
+</script>
+</body>
+</html>
