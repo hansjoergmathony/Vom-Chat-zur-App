@@ -43,7 +43,7 @@ body {
   background: var(--bg);
 }
 
-img, iframe { max-width: 100%; }
+img, iframe { max-width: 100%; height: auto; }
 
 a { color: var(--accent-dunkel); }
 
@@ -136,7 +136,8 @@ a:hover { color: var(--accent); }
 }
 
 .hero-cover {
-  margin: 0;
+  margin: 0 auto;
+  width: min(15.5rem, 100%);
 }
 
 .hero-cover a { display: block; }

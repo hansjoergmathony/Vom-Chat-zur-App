@@ -39,7 +39,7 @@ function page({ title, canonical, up, body, withCopy, aktuell, beschreibung }) {
 <meta name="description" content="${esc(beschreibung)}">
 <link rel="canonical" href="${esc(canonical)}">
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${up}styles.css">
+<link rel="stylesheet" href="${up}styles.css?v=20261219b">
 </head>
 <body>
 ${kopf(up, aktuell)}
